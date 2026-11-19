@@ -409,6 +409,8 @@ const balances = (ledger: Ledger): string =>
         )
         .join('\n');
 
+const onCard = (): string => 'Shown to the person as a card to apply.';
+
 type Speaker = (
   call: ToolCall,
   ledger: Ledger,
@@ -431,6 +433,7 @@ const SPEAKERS: Record<ToolCall['tool'], Speaker> = {
   categorise: proposed,
   setBudget: proposed,
   listDrafts: (_call, ledger, settings) => waiting(ledger, settings).text,
+  postDrafts: onCard,
 };
 
 const spoken = (

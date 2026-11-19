@@ -1,5 +1,8 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
 
+import { fromMicros } from '@/lib/money';
+import { baseAmount } from '@/lib/money/base-amount';
+
 import { haystack, type Ledger, type ToolSettings } from './tool-answers';
 import type { ToolCall, ToolName } from './tools';
 
@@ -79,7 +82,39 @@ const recategorised: Builder = (call, ledger) => {
   };
 };
 
+const posted: Builder = (call, ledger, settings) => {
+  const wanted = (call.text ?? '').toLocaleLowerCase();
+  const chosen = ledger.drafts.filter(
+    (row) => !wanted || haystack(row).includes(wanted),
+  );
+  if (chosen.length === 0) return null;
+
+  const total = chosen.reduce(
+    (sum, row) => sum + fromMicros(baseAmount(row, settings.baseCurrency)),
+    0,
+  );
+
+  return {
+    title: call.text ?? '',
+    targets: chosen.map((row) => row.id),
+    changes: [
+      {
+        label: 'ai.changes.transactions',
+        before: null,
+        after: String(chosen.length),
+      },
+      {
+        label: 'budgets.amount',
+        before: null,
+        after: money(total, settings.baseCurrency),
+        tone: total >= 0 ? 'income' : 'expense',
+      },
+    ],
+  };
+};
+
 const BUILDERS: Partial<Record<ToolName, Builder>> = {
+  postDrafts: posted,
   setBudget: budgetChange,
   categorise: recategorised,
 };

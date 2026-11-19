@@ -57,7 +57,9 @@ export const ProposalCard = ({
 
   return (
     <View className="gap-2 pt-3">
-      <Text variant="subheading">{proposal.title}</Text>
+      {proposal.title ? (
+        <Text variant="subheading">{proposal.title}</Text>
+      ) : null}
 
       {proposal.changes.map((change) => (
         <ChangeRow key={change.label} change={change} />

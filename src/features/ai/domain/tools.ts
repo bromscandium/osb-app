@@ -14,6 +14,7 @@ export const toolNames = [
   'categorise',
   'setBudget',
   'listDrafts',
+  'postDrafts',
 ] as const;
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
@@ -181,6 +182,18 @@ export const TOOLS: readonly ToolSpec[] = [
       'Transactions still waiting as drafts, with their account, newest first.',
     params: '{}',
     parameters: shape({}),
+  },
+  {
+    name: 'postDrafts',
+    purpose:
+      'Turn drafts into real transactions: those matching a word, or all of them when no word is given. The person confirms it on a card.',
+    params: '{"text": "silpo"}',
+    parameters: shape({
+      text: {
+        type: 'string',
+        description: 'A word from the drafts to post, or nothing for all.',
+      },
+    }),
   },
 ];
 
