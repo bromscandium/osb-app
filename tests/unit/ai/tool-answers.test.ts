@@ -254,7 +254,7 @@ describe('comparePeriods', () => {
 
     expect(answer).toContain('120.00 EUR');
     expect(answer).toContain('100.00 EUR');
-    expect(answer).toContain('20.00 EUR more');
+    expect(answer).toContain('20.00 EUR (20%) more');
   });
 });
 

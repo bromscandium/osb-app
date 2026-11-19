@@ -270,13 +270,16 @@ const compared = (
   });
 
   const change = fromMicros(result.change);
+  const earlier = Math.abs(fromMicros(result.spentBefore));
+  const share =
+    earlier > 0 ? ` (${Math.round((Math.abs(change) / earlier) * 100)}%)` : '';
 
   return [
     `Spent ${money(Math.abs(fromMicros(result.spent)), settings.baseCurrency)} from ${from} to ${to}.`,
     `The period before: ${money(Math.abs(fromMicros(result.spentBefore)), settings.baseCurrency)}.`,
     change < 0
-      ? `That is ${money(Math.abs(change), settings.baseCurrency)} more.`
-      : `That is ${money(change, settings.baseCurrency)} less.`,
+      ? `That is ${money(Math.abs(change), settings.baseCurrency)}${share} more.`
+      : `That is ${money(change, settings.baseCurrency)}${share} less.`,
   ].join('\n');
 };
 
