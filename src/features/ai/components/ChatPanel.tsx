@@ -2,7 +2,7 @@ import { budgetName } from '@/features/budgets/domain/budget-name';
 import { useQuery } from '@tanstack/react-query';
 import { useLiveData } from '@/hooks/useLiveData';
 import { useIsFocused } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Animated,
@@ -15,7 +15,9 @@ import {
 import { useToast } from '@/components/overlays/Toast';
 import { LAYOUT } from '@/config/spacing';
 import { READY, readReady } from '@/features/ai/domain/choice';
+import { dayHeading } from '@/features/transactions/domain/grouping';
 import {
+  dayStarts,
   sendsDigest,
   type ChatMessage,
   type ChatMode,
@@ -89,6 +91,7 @@ import { tagListQuery } from '@/lib/db/repositories/tags';
 import { useDictation } from '@/features/ai/hooks/useDictation';
 import {
   Composer,
+  DayDivider,
   Greeting,
   ModeMenu,
   StepNote,
@@ -586,6 +589,10 @@ export const ChatPanel = () => {
     void send(message.request, 'auto', true);
   };
 
+  const shown = messages.slice(-SHOWN_MESSAGES);
+  const starts = dayStarts(shown);
+  const formatDay = dayHeading(i18n.language);
+
   const proposing = useProposals(
     categories ?? [],
     accounts ?? [],
@@ -614,22 +621,27 @@ export const ChatPanel = () => {
           setLanded(true);
         }}
       >
-        {messages.slice(-SHOWN_MESSAGES).map((message) => (
-          <ChatBubble
-            key={message.id}
-            message={message}
-            categories={categories ?? []}
-            accounts={accounts ?? []}
-            rateTo={rateTo}
-            facesFor={facesFor}
-            onAllowOnce={allowOnce}
-            onAlwaysAuto={alwaysAuto}
-            onKeep={(draft, messageId) => void keep(draft, messageId)}
-            onApply={(proposal, messageId) =>
-              void proposing.apply(proposal, messageId)
-            }
-            onCancel={proposing.cancel}
-          />
+        {shown.map((message) => (
+          <Fragment key={message.id}>
+            {starts.has(message.id) ? (
+              <DayDivider label={formatDay(starts.get(message.id) ?? '')} />
+            ) : null}
+
+            <ChatBubble
+              message={message}
+              categories={categories ?? []}
+              accounts={accounts ?? []}
+              rateTo={rateTo}
+              facesFor={facesFor}
+              onAllowOnce={allowOnce}
+              onAlwaysAuto={alwaysAuto}
+              onKeep={(draft, messageId) => void keep(draft, messageId)}
+              onApply={(proposal, messageId) =>
+                void proposing.apply(proposal, messageId)
+              }
+              onCancel={proposing.cancel}
+            />
+          </Fragment>
         ))}
 
         {step ? <StepNote step={step} /> : null}

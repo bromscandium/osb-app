@@ -17,6 +17,14 @@ import { useTheme } from '@/lib/theme';
 
 const STEP_DELAY = 180;
 
+export const DayDivider = ({ label }: { label: string }) => (
+  <View className="my-2 flex-row items-center gap-3">
+    <View className="h-px flex-1 bg-border" />
+    <Text variant="caption">{label}</Text>
+    <View className="h-px flex-1 bg-border" />
+  </View>
+);
+
 export const StepNote = ({ step }: { step: 'thinking' | 'looking' }) => {
   const { t } = useTranslation();
 

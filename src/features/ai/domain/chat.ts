@@ -1,5 +1,7 @@
 import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
+import { dayOf } from '@/lib/time';
+
 import type { EntryReply } from './entry';
 import type { Proposal } from './proposal';
 
@@ -69,3 +71,20 @@ export const AUTO_RULE = [
   'If it is a transaction, answer with the JSON object and nothing else.',
   'If it is a question, answer it in prose from the summary.',
 ].join(' ');
+
+export const dayStarts = (
+  messages: readonly ChatMessage[],
+): ReadonlyMap<string, string> => {
+  const starts = new Map<string, string>();
+  let last: string | null = null;
+
+  for (const message of messages) {
+    if (!message.at) continue;
+
+    const day = dayOf(message.at);
+    if (day !== last) starts.set(message.id, day);
+    last = day;
+  }
+
+  return starts;
+};
