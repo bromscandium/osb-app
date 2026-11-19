@@ -31,6 +31,7 @@ import {
   securityToggles,
   type SecurityToggle,
 } from '@/features/security/domain/toggles';
+import { readsOtherApps } from '@/lib/platform';
 
 const SETTERS = {
   biometrics: setBiometricsEnabled,
@@ -114,7 +115,11 @@ const SecurityScreen = () => {
   const lockEnabled = settings?.lockEnabled ?? false;
   const toggles = securityToggles(settings, biometrics);
   const biometricToggle = toggles.find((toggle) => toggle.key === 'biometrics');
-  const others = toggles.filter((toggle) => toggle !== biometricToggle);
+  const others = toggles.filter(
+    (toggle) =>
+      toggle !== biometricToggle &&
+      (readsOtherApps || toggle.key !== 'widgetLock'),
+  );
 
   return (
     <DrawerScreen scroll title={t('settings.security')}>
