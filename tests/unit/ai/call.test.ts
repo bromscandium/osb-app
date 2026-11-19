@@ -182,10 +182,15 @@ describe('gemini', () => {
     expect(seen[0]?.headers.get('x-goog-api-key')).toBe('key');
 
     const body = (await seen[0]?.json()) as {
-      tools: { functionDeclarations: { name: string }[] }[];
+      tools: {
+        functionDeclarations: { name: string; parameters?: unknown }[];
+      }[];
       contents: { parts: unknown[] }[];
     };
     expect(body.tools[0]?.functionDeclarations[0]?.name).toBe('spent');
+    expect('parameters' in (body.tools[0]?.functionDeclarations[0] ?? {})).toBe(
+      false,
+    );
     expect(body.contents[0]?.parts).toHaveLength(2);
   });
 
