@@ -73,8 +73,7 @@ const tagIdFor = async (
   const held = named(lookups.tags, name);
   const newName = argText(call, 'newName');
 
-  if (!held)
-    return createTag({ name: newName ?? name, color: null, icon: null });
+  if (!held) return createTag({ name: newName ?? name, color: null });
 
   if (newName) await renameTag(held.id, newName);
 
