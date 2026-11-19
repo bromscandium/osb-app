@@ -5,6 +5,7 @@ import { useToast } from '@/components/overlays/Toast';
 import { readReady } from '@/features/ai/domain/choice';
 import { readReceipt, receiptSystem } from '@/features/ai/domain/receipt';
 import type { Receipt } from '@/features/ai/domain/receipt';
+import { receiptPicture } from '@/features/ai/domain/receipt-picture';
 import { photoAsPicture } from '@/features/attachments/domain/store';
 
 const MOST_TOKENS = 1200;
@@ -23,7 +24,9 @@ export const useReceiptRead = () => {
         return null;
       }
 
-      const picture = await photoAsPicture(uri);
+      const picture = await receiptPicture(uri).catch(() =>
+        photoAsPicture(uri),
+      );
       const said = picture
         ? await ready.choice.vendor.ask(ready.key, ready.choice.model, {
             system: receiptSystem(),

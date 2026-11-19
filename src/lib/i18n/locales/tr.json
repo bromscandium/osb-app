@@ -29,7 +29,8 @@
     "archive": "Arşivle",
     "notImplemented": "Henüz yapılmadı",
     "showAll": "Tümünü göster",
-    "clear": "Temizle"
+    "clear": "Temizle",
+    "loadFailed": "Yüklenemedi"
   },
   "tabs": {
     "transactions": "İşlemler",
@@ -181,7 +182,9 @@
     "receiptShoot": "Fotoğraf çek",
     "receiptPick": "Fotoğraf seç",
     "itemsTotal": "Kalemler toplamı",
-    "fee": "Ücret"
+    "fee": "Ücret",
+    "scanReceipts": "Fotoğrafları fiş olarak oku",
+    "assistantDigest": "Sohbette günlük özet"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -197,7 +200,6 @@
     "currency": "Para birimi",
     "openingBalance": "Açılış bakiyesi",
     "hidden": "Listelerde gizle",
-    "hiddenHint": "Toplamlara yine sayılır, yalnızca varsayılan olarak görünmez.",
     "notFound": "Bu hesap artık yok",
     "archive": "Hesabı arşivle",
     "errors": {
@@ -418,9 +420,8 @@
     "linked": "Hesap bağlandı",
     "linkFailed": "Bu hesap bağlanamadı",
     "loadAccounts": "Hesapları yükle",
-    "banksTab": "Bankalar",
-    "cryptosTab": "Kriptolar",
-    "draftFirst": "Taslak olarak kaydet"
+    "draftFirst": "Taslak olarak kaydet",
+    "notConnected": "Bağlı değil"
   },
   "appearance": {
     "empty": "Sistem temasını izler",
@@ -1140,8 +1141,8 @@
   },
   "notifications": {
     "title": "Bildirimler",
-    "tabSystem": "Bildirimler",
-    "tabInApp": "Uygulama içinde",
+    "tabSystem": "Telefon",
+    "tabInApp": "Uygulama",
     "budgetNear": "Bütçe tükenmek üzere",
     "budgetOver": "Bütçe aşıldı",
     "recurringDue": "Düzenli ödeme vakti",
@@ -1166,7 +1167,10 @@
     "channelSync": "Eşitleme",
     "channelSyncHint": "Bankanın deftere kendi yazdıkları.",
     "confirmations": "Onayları uygulamada göster",
-    "general": "Genel"
+    "general": "Genel",
+    "dailyDigest": "Günlük özet",
+    "channelDailyDigest": "Günlük özet",
+    "channelDailyDigestHint": "Dün, yarın ve taslaklar 9:00'da."
   },
   "notices": {
     "title": "Banka bildirimleri",
@@ -1200,6 +1204,12 @@
     "work": "İş",
     "brands": "Markalar",
     "currency": "Para birimleri",
-    "things": "Diğer"
+    "things": "Diğer",
+    "phone": "Telefonda",
+    "rescan": "Telefonu yeniden tara"
+  },
+  "digest": {
+    "yesterday": "Dün",
+    "tomorrow": "Yarın"
   }
 }

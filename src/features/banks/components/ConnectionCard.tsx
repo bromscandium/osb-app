@@ -1,24 +1,22 @@
-import { syncBackgroundTask } from '@/features/background/register';
+import { Text } from '@/components/ui/Text';
+import type { TranslationKey } from '@/lib/i18n/keys';
+import { withTries } from '@/lib/async/tries';
 import { useLiveQuery } from '@/lib/db/live';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Confirm } from '@/components/overlays/Confirm';
+import { IconButton } from '@/components/ui/IconButton';
 import { useToast } from '@/components/overlays/Toast';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
-import {
-  forgetCredentials,
-  readCredentials,
-} from '@/features/banks/domain/credentials';
+import { readCredentials } from '@/features/banks/domain/credentials';
 import { institutionById } from '@/features/banks/domain/institutions';
 import { Icon } from '@/components/icons/Icon';
 import { useTheme } from '@/lib/theme';
 import { FAILURE_LABELS, listAccounts } from '@/features/banks/domain/sync';
 import {
   CONNECTION_GONE,
-  deleteConnection,
   linkAccount,
   linkedAccountsQuery,
   unlinkAccount,
@@ -27,11 +25,11 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { reasonFor } from '@/lib/errors';
 import type { ExternalAccount } from '@/lib/providers/types';
 import {
-  forgetReported,
   readReported,
   rememberReported,
 } from '@/features/banks/domain/reported';
 import { AccountLinkOverlay } from './AccountLinkOverlay';
+import { ConnectionSheet } from './ConnectionSheet';
 
 export interface ConnectionRow {
   id: string;
@@ -48,6 +46,28 @@ interface Props {
   onReady: (connectionId: string) => void;
 }
 
+interface Problem {
+  key: TranslationKey;
+  error: boolean;
+}
+
+const NOT_CONNECTED = 'credentials';
+
+const problemFor = (error: unknown): Problem => {
+  const kind = error instanceof Error ? error.message : '';
+
+  if (kind === NOT_CONNECTED)
+    return { key: 'connections.notConnected', error: false };
+
+  return {
+    key:
+      kind in FAILURE_LABELS
+        ? FAILURE_LABELS[kind as keyof typeof FAILURE_LABELS]
+        : 'common.loadFailed',
+    error: true,
+  };
+};
+
 export const ConnectionCard = ({ connection, onReady }: Props) => {
   const { t } = useTranslation();
   const toast = useToast();
@@ -60,12 +80,13 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
   const [busy, setBusy] = useState(false);
   const [reported, setReported] = useState<ExternalAccount[] | null>(null);
   const [linking, setLinking] = useState<ExternalAccount | null>(null);
-  const [removing, setRemoving] = useState(false);
+  const [tuning, setTuning] = useState(false);
   const [tried, setTried] = useState(false);
+  const [problem, setProblem] = useState<Problem | null>(null);
 
   useEffect(() => {
-    if (tried) onReady(connection.id);
-  }, [tried, onReady, connection.id]);
+    if (tried && linked && own) onReady(connection.id);
+  }, [tried, linked, own, onReady, connection.id]);
 
   const credentials = async (): Promise<Record<string, string> | null> => {
     const state = await readCredentials(connection.id, connection.providerId);
@@ -98,24 +119,41 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
     }
 
     setReported(found.value);
+    setProblem(null);
     await rememberReported(connection.id, found.value);
 
     if (found.value.length === 0) toast(t('connections.noAccountsReported'));
   };
 
+  const fetchReported = async (): Promise<ExternalAccount[]> => {
+    const state = await readCredentials(connection.id, connection.providerId);
+    if (state.kind !== 'open') throw new Error(NOT_CONNECTED);
+
+    const found = await listAccounts(connection.providerId, {
+      ...state.values,
+    });
+    if (!found.ok) throw new Error(found.error.kind);
+
+    await rememberReported(connection.id, found.value);
+
+    return found.value;
+  };
+
   useEffect(() => {
     let alive = true;
 
-    void readReported(connection.id).then((held) => {
+    const settle = (held: ExternalAccount[] | null, error?: unknown) => {
       if (!alive) return;
-      if (held && held.length > 0) {
-        setReported(held);
-        setTried(true);
-        return;
-      }
+      if (held) setReported(held);
+      else setProblem(problemFor(error));
+      setTried(true);
+    };
 
-      void load().finally(() => setTried(true));
-    });
+    void withTries(async () => {
+      const held = await readReported(connection.id);
+
+      return held && held.length > 0 ? held : fetchReported();
+    }, 2).then(settle, (error: unknown) => settle(null, error));
 
     return () => {
       alive = false;
@@ -129,40 +167,48 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
   return (
     <Section
       title={connection.label}
+      large
       leading={
         <Icon
           name={institution?.icon ?? 'Landmark'}
-          size={18}
+          size={26}
           color={theme.primary}
         />
       }
       action={
-        <View className="flex-row items-center">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('connections.loadAccounts')}
+        <View className="flex-row items-center gap-2">
+          <IconButton
+            icon="Settings"
+            label={t('settings.title')}
+            tone={theme.mutedForeground}
+            onPress={() => setTuning(true)}
+          />
+          <IconButton
+            icon="RefreshCw"
+            label={t('connections.loadAccounts')}
+            tone={theme.primary}
             disabled={busy}
             onPress={() => void load()}
-            className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon
-              name="RefreshCw"
-              size={18}
-              color={busy ? theme.mutedForeground : theme.foreground}
-            />
-          </Pressable>
-
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('connections.disconnect')}
-            onPress={() => setRemoving(true)}
-            className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon name="Trash2" size={18} color={theme.destructive} />
-          </Pressable>
+          />
         </View>
       }
     >
+      {reported === null && problem ? (
+        <Text
+          variant="caption"
+          tone={problem.error ? 'destructive' : 'muted'}
+          className="pt-2"
+        >
+          {t(problem.key)}
+        </Text>
+      ) : null}
+
+      {reported?.length === 0 ? (
+        <Text variant="caption" className="pt-2">
+          {t('connections.noAccountsReported')}
+        </Text>
+      ) : null}
+
       {reported === null ? null : (
         <View className="pt-2">
           {reported.map((account, at) => {
@@ -216,17 +262,13 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
         }}
       />
 
-      <Confirm
-        visible={removing}
-        destructive
-        onCancel={() => setRemoving(false)}
-        onConfirm={async () => {
-          setRemoving(false);
-          await forgetCredentials(connection.id);
-          await forgetReported(connection.id);
-          await deleteConnection(connection.id);
-          await syncBackgroundTask();
-        }}
+      <ConnectionSheet
+        connectionId={connection.id}
+        institutionId={connection.institutionId}
+        providerId={connection.providerId}
+        label={connection.label}
+        visible={tuning}
+        onClose={() => setTuning(false)}
       />
     </Section>
   );

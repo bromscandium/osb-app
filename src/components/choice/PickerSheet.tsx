@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import type { OptionSection } from '@/components/choice/OptionList';
 import { asIconName, type IconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
@@ -88,7 +89,7 @@ export const PickerSheet = <T extends string>({
 
               <ShadedRow className="-mx-4 py-3" inset={16}>
                 {section.data.map((option, at) => (
-                  <Pressable
+                  <Press
                     key={option.value}
                     accessibilityRole="button"
                     accessibilityLabel={option.label}
@@ -119,7 +120,7 @@ export const PickerSheet = <T extends string>({
                     ) : (
                       <EntityBadge
                         name={option.label}
-                        icon={asIconName(option.icon ?? null)}
+                        icon={option.icon ?? null}
                         color={option.color ?? null}
                         fallback={fallbackIcon}
                       />
@@ -132,7 +133,7 @@ export const PickerSheet = <T extends string>({
                     >
                       {option.label.trim()}
                     </Text>
-                  </Pressable>
+                  </Press>
                 ))}
               </ShadedRow>
             </Stack>

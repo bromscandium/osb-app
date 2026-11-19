@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Pressable } from 'react-native';
+import { Animated, Easing } from 'react-native';
 import { useUiScale } from '@/hooks/useSquare';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { Loader } from '@/components/feedback/Loader';
 import { cn } from '@/lib/cn';
@@ -83,7 +84,7 @@ export const MicButton = ({
         overflow: 'hidden',
       }}
     >
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel={label}
         accessibilityState={{ selected: listening }}
@@ -122,7 +123,7 @@ export const MicButton = ({
             />
           </Animated.View>
         )}
-      </Pressable>
+      </Press>
     </Animated.View>
   );
 };

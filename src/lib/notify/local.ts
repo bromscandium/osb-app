@@ -105,11 +105,13 @@ export const scheduleNotice = async (
   notice: Notice,
   when: Date,
   channelId: NoticeChannelId,
+  identifier?: string,
 ): Promise<string | null> => {
   if (when.getTime() <= Date.now()) return null;
   if (!(await allowed())) return null;
 
   return Notifications.scheduleNotificationAsync({
+    ...(identifier ? { identifier } : {}),
     content: contentOf(notice, channelId),
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,

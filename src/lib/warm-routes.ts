@@ -16,7 +16,6 @@ const PAGES: readonly Load[] = [
   () => import('@/features/help/screens/HelpSectionsScreen'),
   () => import('@/features/ai/screens/AiSetupScreen'),
   () => import('@/features/settings/screens/AboutScreen'),
-  () => import('@/features/settings/screens/ApiKeysScreen'),
   () => import('@/features/accounts/screens/AccountTypesScreen'),
   () => import('@/features/budgets/screens/BudgetsScreen'),
   () => import('@/features/recurring/screens/RecurringScreen'),

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { PairBadge, type BadgeSide } from '@/components/rows/PairBadge';
 import { Text } from '@/components/ui/Text';
 import { formatMoney, microsFromRaw, type Micros } from '@/lib/money';
@@ -41,7 +42,7 @@ export const BudgetRow = ({
   const over = progress > 1;
 
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityLabel={name}
       onPress={onPress}
@@ -70,6 +71,6 @@ export const BudgetRow = ({
           </Text>
         </View>
       </View>
-    </Pressable>
+    </Press>
   );
 };

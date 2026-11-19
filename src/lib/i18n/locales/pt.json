@@ -29,7 +29,8 @@
     "archive": "Arquivar",
     "notImplemented": "Ainda por fazer",
     "showAll": "Mostrar tudo",
-    "clear": "Limpar"
+    "clear": "Limpar",
+    "loadFailed": "Não foi possível carregar"
   },
   "tabs": {
     "transactions": "Movimentos",
@@ -183,7 +184,9 @@
     "receiptShoot": "Tirar uma foto",
     "receiptPick": "Escolher uma foto",
     "itemsTotal": "Total dos itens",
-    "fee": "Taxa"
+    "fee": "Taxa",
+    "scanReceipts": "Ler fotos como recibos",
+    "assistantDigest": "Resumo diário no chat"
   },
   "accounts": {
     "title": "Contas",
@@ -199,7 +202,6 @@
     "currency": "Moeda",
     "openingBalance": "Saldo inicial",
     "hidden": "Ocultar das listas",
-    "hiddenHint": "Continua a contar nos totais, apenas não aparece por omissão.",
     "notFound": "Esta conta já não existe",
     "archive": "Arquivar conta",
     "errors": {
@@ -423,9 +425,8 @@
     "linked": "Conta associada",
     "linkFailed": "Não foi possível associar esta conta",
     "loadAccounts": "Carregar contas",
-    "banksTab": "Bancos",
-    "cryptosTab": "Cripto",
-    "draftFirst": "Guardar como rascunho"
+    "draftFirst": "Guardar como rascunho",
+    "notConnected": "Não conectado"
   },
   "appearance": {
     "empty": "Segue o tema do sistema",
@@ -1153,8 +1154,8 @@
   },
   "notifications": {
     "title": "Notificações",
-    "tabSystem": "Notificações",
-    "tabInApp": "Na aplicação",
+    "tabSystem": "Telefone",
+    "tabInApp": "Aplicativo",
     "budgetNear": "Orçamento quase esgotado",
     "budgetOver": "Orçamento excedido",
     "recurringDue": "Pagamento recorrente pendente",
@@ -1180,7 +1181,10 @@
     "channelSync": "Sincronização",
     "channelSyncHint": "O que o banco escreveu no livro sozinho.",
     "confirmations": "Mostrar confirmações na aplicação",
-    "general": "Geral"
+    "general": "Geral",
+    "dailyDigest": "Resumo diário",
+    "channelDailyDigest": "Resumo diário",
+    "channelDailyDigestHint": "Ontem, amanhã e rascunhos às 9:00."
   },
   "notices": {
     "title": "Notificações do banco",
@@ -1214,6 +1218,12 @@
     "work": "Trabalho",
     "brands": "Marcas",
     "currency": "Moedas",
-    "things": "Outros"
+    "things": "Outros",
+    "phone": "No telefone",
+    "rescan": "Procurar no telefone de novo"
+  },
+  "digest": {
+    "yesterday": "Ontem",
+    "tomorrow": "Amanhã"
   }
 }

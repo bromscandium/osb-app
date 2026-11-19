@@ -11,6 +11,7 @@ interface Props {
   hint?: string;
   footer?: string;
   leading?: React.ReactNode;
+  large?: boolean;
   action?: React.ReactNode;
   children: React.ReactNode;
 }
@@ -20,18 +21,24 @@ export const Section = ({
   hint,
   footer,
   leading,
+  large = false,
   action,
   children,
 }: Props) => (
   <Card>
     {title || hint ? (
-      <View className="flex-row items-start gap-2 pb-4">
+      <View
+        className={cn(
+          'flex-row gap-2 pb-4',
+          large ? 'items-center' : 'items-start',
+        )}
+      >
         <View className={cn('flex-1', LAYOUT.inlineGap)}>
           {title ? (
             <View className="flex-row items-center gap-2">
               {leading}
 
-              <Text variant="label" className="flex-1">
+              <Text variant={large ? 'heading' : 'label'} className="flex-1">
                 {title}
               </Text>
             </View>

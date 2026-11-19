@@ -29,7 +29,8 @@
     "archive": "Archivovať",
     "notImplemented": "Zatiaľ neurobené",
     "showAll": "Zobraziť všetko",
-    "clear": "Vymazať"
+    "clear": "Vymazať",
+    "loadFailed": "Nepodarilo sa načítať"
   },
   "tabs": {
     "transactions": "Transakcie",
@@ -185,7 +186,9 @@
     "receiptShoot": "Odfotiť",
     "receiptPick": "Vybrať fotku",
     "itemsTotal": "Spolu za položky",
-    "fee": "Poplatok"
+    "fee": "Poplatok",
+    "scanReceipts": "Čítať fotky ako bločky",
+    "assistantDigest": "Denný prehľad v chate"
   },
   "accounts": {
     "title": "Účty",
@@ -201,7 +204,6 @@
     "currency": "Mena",
     "openingBalance": "Počiatočný zostatok",
     "hidden": "Skryť v zoznamoch",
-    "hiddenHint": "Do súčtov sa ráta ďalej, len sa štandardne nezobrazuje.",
     "notFound": "Tento účet už neexistuje",
     "archive": "Archivovať účet",
     "errors": {
@@ -428,9 +430,8 @@
     "linked": "Účet prepojený",
     "linkFailed": "Účet sa nepodarilo prepojiť",
     "loadAccounts": "Načítať účty",
-    "banksTab": "Banky",
-    "cryptosTab": "Kryptomeny",
-    "draftFirst": "Ukladať ako koncept"
+    "draftFirst": "Ukladať ako koncept",
+    "notConnected": "Nepripojené"
   },
   "appearance": {
     "empty": "Riadi sa motívom systému",
@@ -1166,8 +1167,8 @@
   },
   "notifications": {
     "title": "Upozornenia",
-    "tabSystem": "Oznámenia",
-    "tabInApp": "V aplikácii",
+    "tabSystem": "Telefón",
+    "tabInApp": "Aplikácia",
     "budgetNear": "Rozpočet takmer vyčerpaný",
     "budgetOver": "Rozpočet prekročený",
     "recurringDue": "Splatnosť opakovanej platby",
@@ -1194,7 +1195,10 @@
     "channelSync": "Synchronizácia",
     "channelSyncHint": "Čo banka zapísala do knihy sama.",
     "confirmations": "Zobrazovať potvrdenia v aplikácii",
-    "general": "Všeobecné"
+    "general": "Všeobecné",
+    "dailyDigest": "Denný prehľad",
+    "channelDailyDigest": "Denný prehľad",
+    "channelDailyDigestHint": "Včera, zajtra a koncepty o 9:00."
   },
   "notices": {
     "title": "Bankové upozornenia",
@@ -1228,6 +1232,12 @@
     "work": "Práca",
     "brands": "Značky",
     "currency": "Meny",
-    "things": "Ostatné"
+    "things": "Ostatné",
+    "phone": "V telefóne",
+    "rescan": "Znova prehľadať telefón"
+  },
+  "digest": {
+    "yesterday": "Včera",
+    "tomorrow": "Zajtra"
   }
 }

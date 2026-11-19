@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 import { noticeChannels, type NoticeChannel } from '../domain/kinds';
@@ -11,7 +12,9 @@ interface Props {
   onChange: (channel: NoticeChannel, value: boolean) => void;
 }
 
-const COLUMN = 'w-20 items-center';
+const COLUMN = 'items-center';
+const LEAD = { width: '50%' } as const;
+const SIDE = { width: '25%' } as const;
 
 export const NoticeHeadings = ({
   title,
@@ -20,20 +23,14 @@ export const NoticeHeadings = ({
   title: string;
   labels: string[];
 }) => (
-  <View className="flex-row items-end gap-2 pb-1">
-    <Text variant="label" className="flex-1">
+  <View className="flex-row items-end pb-1">
+    <Text variant="label" style={LEAD}>
       {title}
     </Text>
 
     {labels.map((label) => (
-      <View key={label} className={COLUMN}>
-        <Text
-          variant="caption"
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.7}
-          className="w-full text-center"
-        >
+      <View key={label} className={COLUMN} style={SIDE}>
+        <Text variant="caption" className="w-full text-center">
           {label}
         </Text>
       </View>
@@ -47,8 +44,8 @@ export const NoticeRow = ({
   disabled = {},
   onChange,
 }: Props) => (
-  <View className="flex-row items-center gap-2 py-2">
-    <View className="flex-1">
+  <View className="flex-row items-center py-2">
+    <View style={LEAD}>
       <Text variant="label">{label}</Text>
     </View>
 
@@ -56,17 +53,18 @@ export const NoticeRow = ({
       const off = disabled[channel] ?? false;
 
       return (
-        <Pressable
+        <Press
           key={channel}
           accessibilityRole="checkbox"
           accessibilityLabel={label}
           accessibilityState={{ checked: values[channel], disabled: off }}
           disabled={off}
           onPress={() => onChange(channel, !values[channel])}
+          style={SIDE}
           className={`${COLUMN} py-1 active:opacity-70`}
         >
           <Choice checked={values[channel]} disabled={off} />
-        </Pressable>
+        </Press>
       );
     })}
   </View>

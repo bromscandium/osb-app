@@ -1,6 +1,7 @@
 import Check from 'lucide-react-native/icons/check';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 import {
@@ -49,7 +50,7 @@ export const AccentGrid = ({
           }).primary;
 
           return (
-            <Pressable
+            <Press
               key={name}
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
@@ -67,7 +68,7 @@ export const AccentGrid = ({
               <Text variant="label" tone={active ? 'primary' : 'default'}>
                 {label(name)}
               </Text>
-            </Pressable>
+            </Press>
           );
         })}
       </View>
@@ -79,7 +80,7 @@ export const AccentGrid = ({
               const active = Math.round(hue) === Math.round(customHue);
 
               return (
-                <Pressable
+                <Press
                   key={hue}
                   accessibilityRole="button"
                   accessibilityLabel={String(Math.round(hue))}
@@ -94,7 +95,7 @@ export const AccentGrid = ({
                   {active ? (
                     <Check color={theme.background} size={16} strokeWidth={3} />
                   ) : null}
-                </Pressable>
+                </Press>
               );
             })}
           </View>
@@ -115,7 +116,7 @@ export const AccentGrid = ({
                     lightness === customLightness;
 
                   return (
-                    <Pressable
+                    <Press
                       key={`${saturation}-${lightness}`}
                       accessibilityRole="button"
                       accessibilityLabel={swatch}
@@ -131,7 +132,7 @@ export const AccentGrid = ({
                           strokeWidth={3}
                         />
                       ) : null}
-                    </Pressable>
+                    </Press>
                   );
                 })}
               </View>

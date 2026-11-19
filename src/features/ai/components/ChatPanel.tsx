@@ -96,6 +96,7 @@ import {
   ModeMenu,
   StepNote,
 } from '@/features/ai/components/ChatPanelParts';
+import { DailyDigestCard } from '@/features/digest/components/DailyDigestCard';
 import {
   entryOf,
   isSplit,
@@ -652,6 +653,7 @@ export const ChatPanel = () => {
 
         {step ? <StepNote step={step} /> : null}
 
+        {messages.length === 0 ? <DailyDigestCard /> : null}
         {messages.length === 0 ? <Greeting /> : null}
       </ScrollView>
 

@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, View } from 'react-native';
+import { Modal, ScrollView, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { useTheme } from '@/lib/theme';
 
@@ -32,10 +33,12 @@ export const AttachmentStrip = ({ photos, onRemove }: Props) => {
         animationType="fade"
         onRequestClose={() => setOpen(null)}
       >
-        <Pressable
+        <Press
           accessibilityRole="button"
           accessibilityLabel={t('common.close')}
           onPress={() => setOpen(null)}
+          scale={1}
+          dim={1}
           className="flex-1 bg-black/70 p-8"
         >
           {open ? (
@@ -45,7 +48,7 @@ export const AttachmentStrip = ({ photos, onRemove }: Props) => {
               style={{ flex: 1, marginVertical: 48 }}
             />
           ) : null}
-        </Pressable>
+        </Press>
       </Modal>
 
       {photos.length > 0 ? (
@@ -53,7 +56,7 @@ export const AttachmentStrip = ({ photos, onRemove }: Props) => {
           <View className="flex-row gap-2">
             {photos.map((photo) => (
               <View key={photo.id}>
-                <Pressable
+                <Press
                   accessibilityRole="imagebutton"
                   onPress={() => setOpen(photo)}
                   className="active:opacity-70"
@@ -64,16 +67,16 @@ export const AttachmentStrip = ({ photos, onRemove }: Props) => {
                     contentFit="cover"
                     style={{ width: TILE, height: TILE, borderRadius: 8 }}
                   />
-                </Pressable>
+                </Press>
 
-                <Pressable
+                <Press
                   accessibilityRole="button"
                   accessibilityLabel={t('transactions.removePhoto')}
                   onPress={() => onRemove(photo)}
                   className="absolute right-1 top-1 h-7 w-7 items-center justify-center rounded-full bg-black/60 active:opacity-70"
                 >
                   <Icon name="Trash2" size={14} color={theme.destructive} />
-                </Pressable>
+                </Press>
               </View>
             ))}
           </View>

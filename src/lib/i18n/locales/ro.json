@@ -29,7 +29,8 @@
     "archive": "Arhivează",
     "notImplemented": "Încă nefăcut",
     "showAll": "Arată tot",
-    "clear": "Șterge"
+    "clear": "Șterge",
+    "loadFailed": "Nu s-a putut încărca"
   },
   "tabs": {
     "transactions": "Tranzacții",
@@ -183,7 +184,9 @@
     "receiptShoot": "Fă o poză",
     "receiptPick": "Alege o poză",
     "itemsTotal": "Total articole",
-    "fee": "Comision"
+    "fee": "Comision",
+    "scanReceipts": "Citește fotografiile ca bonuri",
+    "assistantDigest": "Rezumat zilnic în chat"
   },
   "accounts": {
     "title": "Conturi",
@@ -199,7 +202,6 @@
     "currency": "Monedă",
     "openingBalance": "Sold inițial",
     "hidden": "Ascunde din liste",
-    "hiddenHint": "Se numără în continuare la totaluri, doar că nu apare implicit.",
     "notFound": "Acest cont nu mai există",
     "archive": "Arhivează contul",
     "errors": {
@@ -423,9 +425,8 @@
     "linked": "Cont conectat",
     "linkFailed": "Contul nu a putut fi conectat",
     "loadAccounts": "Încarcă conturile",
-    "banksTab": "Bănci",
-    "cryptosTab": "Cripto",
-    "draftFirst": "Salvează ca ciornă"
+    "draftFirst": "Salvează ca ciornă",
+    "notConnected": "Neconectat"
   },
   "appearance": {
     "empty": "Urmează tema sistemului",
@@ -1153,8 +1154,8 @@
   },
   "notifications": {
     "title": "Notificări",
-    "tabSystem": "Notificări",
-    "tabInApp": "În aplicație",
+    "tabSystem": "Telefon",
+    "tabInApp": "Aplicație",
     "budgetNear": "Buget aproape epuizat",
     "budgetOver": "Buget depășit",
     "recurringDue": "Plată recurentă scadentă",
@@ -1180,7 +1181,10 @@
     "channelSync": "Sincronizare",
     "channelSyncHint": "Ce a scris banca în registru singură.",
     "confirmations": "Arată confirmările în aplicație",
-    "general": "General"
+    "general": "General",
+    "dailyDigest": "Rezumat zilnic",
+    "channelDailyDigest": "Rezumat zilnic",
+    "channelDailyDigestHint": "Ieri, mâine și ciorne la 9:00."
   },
   "notices": {
     "title": "Notificări bancare",
@@ -1214,6 +1218,12 @@
     "work": "Muncă",
     "brands": "Mărci",
     "currency": "Valute",
-    "things": "Altele"
+    "things": "Altele",
+    "phone": "Pe telefon",
+    "rescan": "Scanează din nou telefonul"
+  },
+  "digest": {
+    "yesterday": "Ieri",
+    "tomorrow": "Mâine"
   }
 }

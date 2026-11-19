@@ -109,7 +109,7 @@ const PasswordScreen = () => {
         onConfirm={(entered) => void remove(entered)}
       />
 
-      <View className={`flex-1 ${LAYOUT.sectionGap} ${LAYOUT.screenX}`}>
+      <View className={`flex-1 ${LAYOUT.sectionGap}`}>
         <Section title={t('security.method')}>
           <OptionList
             selected={kind}
@@ -125,13 +125,11 @@ const PasswordScreen = () => {
           />
         </Section>
 
-        <SecretRules kind={kind} minimum={MIN_PASSPHRASE} />
-
         <Section>
           <Stack gap="field">
             {changing ? (
               <SecretField
-                label={t('security.enterCurrent')}
+                placeholder={t('security.enterCurrent')}
                 revealLabel={t('security.reveal')}
                 hideLabel={t('security.hide')}
                 value={current}
@@ -142,7 +140,7 @@ const PasswordScreen = () => {
             ) : null}
 
             <SecretField
-              label={t('security.enterNew')}
+              placeholder={t('security.enterNew')}
               revealLabel={t('security.reveal')}
               hideLabel={t('security.hide')}
               value={secret}
@@ -153,7 +151,7 @@ const PasswordScreen = () => {
             />
 
             <SecretField
-              label={t('security.confirmNew')}
+              placeholder={t('security.confirmNew')}
               revealLabel={t('security.reveal')}
               hideLabel={t('security.hide')}
               value={confirmation}
@@ -162,11 +160,7 @@ const PasswordScreen = () => {
               maxLength={64}
             />
 
-            {secret.length > 0 && secret.length < MIN_PASSPHRASE ? (
-              <Text variant="caption" tone="destructive">
-                {t('security.errors.tooShort', { count: MIN_PASSPHRASE })}
-              </Text>
-            ) : null}
+            <SecretRules kind={kind} minimum={MIN_PASSPHRASE} secret={secret} />
 
             {confirmation.length > 0 && secret !== confirmation ? (
               <Text variant="caption" tone="destructive">

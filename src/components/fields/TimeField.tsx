@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { useSquare } from '@/hooks/useSquare';
 
+import { Press } from '@/components/ui/Press';
 import { Wheel, WHEEL_HEIGHT } from '@/components/fields/Wheel';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
@@ -89,7 +90,7 @@ export const TimeField = ({
     <View className="gap-1">
       <FieldLabel label={label} quiet={quiet} />
 
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={() => {
@@ -102,7 +103,7 @@ export const TimeField = ({
         <Text className="flex-1" numberOfLines={1}>
           {formatTime(selected, locale, { clock, timeZone })}
         </Text>
-      </Pressable>
+      </Press>
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>

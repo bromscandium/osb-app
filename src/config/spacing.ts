@@ -27,3 +27,5 @@ export const SPACE = {
   inline: 8,
   gutter: 16,
 } as const;
+
+export const TAB_HEIGHT = 48;

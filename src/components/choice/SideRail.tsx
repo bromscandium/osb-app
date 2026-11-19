@@ -24,7 +24,7 @@ interface Props<T extends string> {
   bottomInset?: number;
 }
 
-export const RAIL_WIDTH = 74;
+export const RAIL_WIDTH = 88;
 
 const SWIPE = 40;
 const BUTTON = 62;
@@ -37,7 +37,6 @@ interface Slot {
 
 const useHighlight = (slot: Slot | undefined) => {
   const [y] = useState(() => new Animated.Value(0));
-  const [height] = useState(() => new Animated.Value(0));
   const placed = useRef(false);
 
   useEffect(() => {
@@ -45,18 +44,18 @@ const useHighlight = (slot: Slot | undefined) => {
 
     if (!placed.current) {
       y.setValue(slot.y);
-      height.setValue(slot.height);
       placed.current = true;
       return;
     }
 
-    Animated.parallel([
-      Animated.spring(y, { toValue: slot.y, useNativeDriver: true }),
-      Animated.spring(height, { toValue: slot.height, useNativeDriver: true }),
-    ]).start();
-  }, [slot, y, height]);
+    Animated.spring(y, {
+      toValue: slot.y,
+      overshootClamping: true,
+      useNativeDriver: true,
+    }).start();
+  }, [slot, y]);
 
-  return { y, height, ready: slot !== undefined };
+  return { y, height: slot?.height ?? 0, ready: slot !== undefined };
 };
 
 export const SideRail = <T extends string>({
@@ -111,13 +110,9 @@ export const SideRail = <T extends string>({
               top: 0,
               left: 0,
               right: 0,
-              height: 1,
+              height: highlight.height,
               backgroundColor: `${theme.primary}1F`,
-              transformOrigin: 'top',
-              transform: [
-                { translateY: highlight.y },
-                { scaleY: highlight.height },
-              ],
+              transform: [{ translateY: highlight.y }],
             }}
           />
         ) : null}

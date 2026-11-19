@@ -29,7 +29,8 @@
     "archive": "Archive",
     "notImplemented": "Not built yet",
     "showAll": "Show all",
-    "clear": "Clear"
+    "clear": "Clear",
+    "loadFailed": "Could not load this"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -181,7 +182,9 @@
     "receiptShoot": "Take a photo",
     "receiptPick": "Choose a photo",
     "itemsTotal": "Items total",
-    "fee": "Fee"
+    "fee": "Fee",
+    "scanReceipts": "Scan photos as receipts",
+    "assistantDigest": "Daily digest in chat"
   },
   "accounts": {
     "title": "Accounts",
@@ -197,7 +200,6 @@
     "currency": "Currency",
     "openingBalance": "Opening balance",
     "hidden": "Hide from lists",
-    "hiddenHint": "Still counted in totals, just not shown by default.",
     "notFound": "This account no longer exists",
     "archive": "Archive account",
     "errors": {
@@ -418,9 +420,8 @@
     "linked": "Account linked",
     "linkFailed": "Could not link this account",
     "loadAccounts": "Load accounts",
-    "banksTab": "Banks",
-    "cryptosTab": "Cryptos",
-    "draftFirst": "Save as draft"
+    "draftFirst": "Save as draft",
+    "notConnected": "Not connected"
   },
   "appearance": {
     "empty": "Follows the system theme",
@@ -1140,8 +1141,8 @@
   },
   "notifications": {
     "title": "Notifications",
-    "tabSystem": "Notifications",
-    "tabInApp": "In the app",
+    "tabSystem": "Phone",
+    "tabInApp": "App",
     "budgetNear": "Budget nearly spent",
     "budgetOver": "Budget overspent",
     "recurringDue": "Recurring payment due",
@@ -1166,7 +1167,10 @@
     "channelSync": "Sync",
     "channelSyncHint": "What a bank wrote into the ledger on its own.",
     "confirmations": "Show confirmations in the app",
-    "general": "General"
+    "general": "General",
+    "dailyDigest": "Daily digest",
+    "channelDailyDigest": "Daily digest",
+    "channelDailyDigestHint": "Yesterday, tomorrow and drafts at 9:00."
   },
   "notices": {
     "title": "Bank notifications",
@@ -1200,6 +1204,12 @@
     "work": "Work",
     "brands": "Brands",
     "currency": "Currencies",
-    "things": "Other"
+    "things": "Other",
+    "phone": "On the phone",
+    "rescan": "Scan the phone again"
+  },
+  "digest": {
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow"
   }
 }

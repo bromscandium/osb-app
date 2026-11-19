@@ -29,7 +29,8 @@
     "archive": "Archiveren",
     "notImplemented": "Nog niet gebouwd",
     "showAll": "Alles tonen",
-    "clear": "Wissen"
+    "clear": "Wissen",
+    "loadFailed": "Kon niet worden geladen"
   },
   "tabs": {
     "transactions": "Boekingen",
@@ -181,7 +182,9 @@
     "receiptShoot": "Foto maken",
     "receiptPick": "Foto kiezen",
     "itemsTotal": "Totaal artikelen",
-    "fee": "Kosten"
+    "fee": "Kosten",
+    "scanReceipts": "Foto’s als bonnetjes lezen",
+    "assistantDigest": "Dagoverzicht in de chat"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -197,7 +200,6 @@
     "currency": "Valuta",
     "openingBalance": "Beginsaldo",
     "hidden": "Verbergen in lijsten",
-    "hiddenHint": "Telt nog steeds mee in totalen, wordt alleen niet standaard getoond.",
     "notFound": "Deze rekening bestaat niet meer",
     "archive": "Rekening archiveren",
     "errors": {
@@ -418,9 +420,8 @@
     "linked": "Rekening gekoppeld",
     "linkFailed": "Kon deze rekening niet koppelen",
     "loadAccounts": "Rekeningen laden",
-    "banksTab": "Banken",
-    "cryptosTab": "Crypto's",
-    "draftFirst": "Opslaan als concept"
+    "draftFirst": "Opslaan als concept",
+    "notConnected": "Niet verbonden"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",
@@ -1140,8 +1141,8 @@
   },
   "notifications": {
     "title": "Meldingen",
-    "tabSystem": "Meldingen",
-    "tabInApp": "In de app",
+    "tabSystem": "Telefoon",
+    "tabInApp": "Applicatie",
     "budgetNear": "Budget bijna bereikt",
     "budgetOver": "Budget overschreden",
     "recurringDue": "Terugkerende betaling verschuldigd",
@@ -1166,7 +1167,10 @@
     "channelSync": "Synchronisatie",
     "channelSyncHint": "Wat een bank zelf in het boek schreef.",
     "confirmations": "Bevestigingen in de app tonen",
-    "general": "Algemeen"
+    "general": "Algemeen",
+    "dailyDigest": "Dagoverzicht",
+    "channelDailyDigest": "Dagoverzicht",
+    "channelDailyDigestHint": "Gisteren, morgen en concepten om 9:00."
   },
   "notices": {
     "title": "Bankmeldingen",
@@ -1200,6 +1204,12 @@
     "work": "Werk",
     "brands": "Merken",
     "currency": "Valuta",
-    "things": "Overig"
+    "things": "Overig",
+    "phone": "Op de telefoon",
+    "rescan": "Telefoon opnieuw doorzoeken"
+  },
+  "digest": {
+    "yesterday": "Gisteren",
+    "tomorrow": "Morgen"
   }
 }

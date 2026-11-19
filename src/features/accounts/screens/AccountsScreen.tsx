@@ -3,11 +3,12 @@ import { useSettled } from '@/hooks/useSettled';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Press } from '@/components/ui/Press';
 import { groupByType, withTotals } from '../domain/grouping';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
 import { FadeIn } from '@/components/motion/FadeIn';
@@ -27,6 +28,14 @@ import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 
 const FILL = { flex: 1 } as const;
+const HIDDEN = { flex: 1, opacity: 0 } as const;
+const COVER = {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+} as const;
 
 const GROUP_LABELS = {
   asset: 'accounts.assets',
@@ -43,6 +52,8 @@ const AccountsScreen = () => {
   const router = useRouter();
   const locale = i18n.language;
   const settled = useSettled();
+  const [drawnFor, setDrawnFor] = useState<boolean | null>(null);
+  const drawn = drawnFor === showArchived;
 
   const { data } = useLiveData(
     () => accountListQuery(),
@@ -142,6 +153,8 @@ const AccountsScreen = () => {
           />
         ) : (
           <ScreenSectionList
+            style={drawn ? FILL : HIDDEN}
+            onContentSizeChange={() => setDrawnFor(showArchived)}
             sections={sections}
             keyExtractor={(item) => item.id}
             stickySectionHeadersEnabled={false}
@@ -188,7 +201,7 @@ const AccountsScreen = () => {
               </View>
             )}
             renderItem={({ item }) => (
-              <Pressable
+              <Press
                 accessibilityRole="button"
                 onPress={() => router.push(`/account/${item.id}`)}
                 className="flex-row items-center gap-3 border-b border-border py-3 pl-4 active:opacity-70"
@@ -205,10 +218,16 @@ const AccountsScreen = () => {
                 <Text tone={balanceTone(item.balance)}>
                   {formatUnsigned(item.balance, item.currency, { locale })}
                 </Text>
-              </Pressable>
+              </Press>
             )}
           />
         )}
+
+        {data !== undefined && rows.length > 0 && !drawn ? (
+          <View style={COVER}>
+            <LoadingState />
+          </View>
+        ) : null}
       </FadeIn>
     </Screen>
   );

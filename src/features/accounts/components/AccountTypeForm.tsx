@@ -8,7 +8,11 @@ import { IconField } from '@/components/fields/IconField';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Button } from '@/components/ui/Button';
-import { ACCOUNT_ICON_NAMES, iconChoices } from '@/components/icons/names';
+import {
+  ACCOUNT_ICON_NAMES,
+  asIconName,
+  iconChoices,
+} from '@/components/icons/names';
 import { accountGroups } from '@/lib/db/schema/account-types';
 import { useTheme } from '@/lib/theme';
 import type { AccountTypeDraft } from '@/features/accounts/domain/type-draft';
@@ -57,7 +61,7 @@ export const AccountTypeForm = ({ draft, onSave, onDelete }: Props) => {
         options={iconChoices(ACCOUNT_ICON_NAMES)}
         value={form.icon}
         color={theme.primary}
-        onChange={(icon) => setForm({ ...form, icon })}
+        onChange={(icon) => setForm({ ...form, icon: asIconName(icon) })}
       />
 
       <ToggleRow

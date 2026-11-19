@@ -1,6 +1,5 @@
 import { View } from 'react-native';
 
-import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
@@ -49,7 +48,7 @@ const showsOwnAmount = (
 const CardBadge = ({ face }: { face: TransactionFace }) => (
   <EntityBadge
     name={face.categoryName ?? face.title}
-    icon={asIconName(face.categoryIcon ?? null)}
+    icon={face.categoryIcon ?? null}
     color={face.categoryColor ?? null}
     fallback={badgeFallbackFor(face.type)}
     size={44}

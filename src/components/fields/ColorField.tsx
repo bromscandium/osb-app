@@ -1,8 +1,9 @@
 import Ban from 'lucide-react-native/icons/ban';
 import Check from 'lucide-react-native/icons/check';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 
+import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { ENTITY_COLORS } from '@/features/appearance/domain/entity-colors';
 import { useTheme } from '@/lib/theme';
@@ -30,7 +31,7 @@ export const ColorField = ({
 
       <View className="flex-row flex-wrap gap-2">
         {onClear ? (
-          <Pressable
+          <Press
             accessibilityRole="button"
             accessibilityLabel={clearLabel}
             accessibilityState={{ selected: value === '' }}
@@ -38,14 +39,14 @@ export const ColorField = ({
             className="h-9 w-9 items-center justify-center rounded-full border border-border active:opacity-70"
           >
             <Ban color={theme.mutedForeground} size={16} strokeWidth={2} />
-          </Pressable>
+          </Press>
         ) : null}
 
         {ENTITY_COLORS.map((color) => {
           const active = color === value;
 
           return (
-            <Pressable
+            <Press
               key={color}
               accessibilityRole="button"
               accessibilityLabel={color}
@@ -57,7 +58,7 @@ export const ColorField = ({
               {active ? (
                 <Check color={theme.onColor} size={16} strokeWidth={3} />
               ) : null}
-            </Pressable>
+            </Press>
           );
         })}
       </View>

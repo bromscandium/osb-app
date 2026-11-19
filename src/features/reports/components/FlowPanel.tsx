@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
@@ -84,7 +85,7 @@ export const FlowPanel = ({
         />
 
         {flow.map((bucket) => (
-          <Pressable
+          <Press
             key={bucket.month}
             accessibilityRole="button"
             onPress={() => onBucket(bucket.month)}
@@ -101,7 +102,7 @@ export const FlowPanel = ({
               {money(Number(bucket.net))}
             </Text>
             <Icon name="ChevronRight" color={theme.mutedForeground} size={16} />
-          </Pressable>
+          </Press>
         ))}
       </Section>
 

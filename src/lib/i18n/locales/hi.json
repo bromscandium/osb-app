@@ -29,7 +29,8 @@
     "archive": "संग्रह करें",
     "notImplemented": "अभी बना नहीं",
     "showAll": "सभी दिखाएँ",
-    "clear": "साफ़ करें"
+    "clear": "साफ़ करें",
+    "loadFailed": "लोड नहीं हो सका"
   },
   "tabs": {
     "transactions": "लेन-देन",
@@ -181,7 +182,9 @@
     "receiptShoot": "फ़ोटो लें",
     "receiptPick": "फ़ोटो चुनें",
     "itemsTotal": "वस्तुओं का कुल",
-    "fee": "शुल्क"
+    "fee": "शुल्क",
+    "scanReceipts": "फ़ोटो को रसीद की तरह पढ़ें",
+    "assistantDigest": "चैट में दैनिक सारांश"
   },
   "accounts": {
     "title": "खाते",
@@ -197,7 +200,6 @@
     "currency": "मुद्रा",
     "openingBalance": "शुरुआती शेष",
     "hidden": "सूचियों में छिपाएँ",
-    "hiddenHint": "कुल में अब भी गिना जाता है, बस सामान्य रूप से दिखता नहीं।",
     "notFound": "यह खाता अब मौजूद नहीं है",
     "archive": "खाता संग्रह करें",
     "errors": {
@@ -418,9 +420,8 @@
     "linked": "खाता जोड़ा गया",
     "linkFailed": "यह खाता नहीं जोड़ा जा सका",
     "loadAccounts": "खाते लोड करें",
-    "banksTab": "बैंक",
-    "cryptosTab": "क्रिप्टो",
-    "draftFirst": "मसौदे के रूप में सहेजें"
+    "draftFirst": "मसौदे के रूप में सहेजें",
+    "notConnected": "कनेक्ट नहीं है"
   },
   "appearance": {
     "empty": "सिस्टम की थीम के साथ चलता है",
@@ -1140,8 +1141,8 @@
   },
   "notifications": {
     "title": "सूचनाएं",
-    "tabSystem": "सूचनाएं",
-    "tabInApp": "ऐप में",
+    "tabSystem": "फ़ोन",
+    "tabInApp": "ऐप",
     "budgetNear": "बजट लगभग समाप्त",
     "budgetOver": "बजट से अधिक खर्च",
     "recurringDue": "आवर्ती भुगतान देय",
@@ -1166,7 +1167,10 @@
     "channelSync": "समन्वयन",
     "channelSyncHint": "जो बैंक ने स्वयं बही में लिखा।",
     "confirmations": "ऐप में पुष्टियाँ दिखाएँ",
-    "general": "सामान्य"
+    "general": "सामान्य",
+    "dailyDigest": "दैनिक सारांश",
+    "channelDailyDigest": "दैनिक सारांश",
+    "channelDailyDigestHint": "कल, आने वाला कल और ड्राफ़्ट 9:00 बजे।"
   },
   "notices": {
     "title": "बैंक सूचनाएँ",
@@ -1200,6 +1204,12 @@
     "work": "काम",
     "brands": "ब्रांड",
     "currency": "मुद्राएँ",
-    "things": "अन्य"
+    "things": "अन्य",
+    "phone": "फ़ोन पर",
+    "rescan": "फ़ोन फिर से स्कैन करें"
+  },
+  "digest": {
+    "yesterday": "कल",
+    "tomorrow": "आने वाला कल"
   }
 }

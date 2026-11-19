@@ -348,7 +348,7 @@ export const TransactionDetailFields = (props: Props) => {
           options={props.tagOptions}
           selected={props.tagIds ?? []}
           onChange={props.onTagsChange}
-          onCreate={(name) => createTag({ name, color: null, icon: null })}
+          onCreate={(name) => createTag({ name, color: null })}
         />
       ) : null}
 

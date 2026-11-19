@@ -29,7 +29,8 @@
     "archive": "Archivovat",
     "notImplemented": "Zatím neuděláno",
     "showAll": "Zobrazit vše",
-    "clear": "Smazat"
+    "clear": "Smazat",
+    "loadFailed": "Nepodařilo se načíst"
   },
   "tabs": {
     "transactions": "Transakce",
@@ -185,7 +186,9 @@
     "receiptShoot": "Vyfotit",
     "receiptPick": "Vybrat fotku",
     "itemsTotal": "Celkem za položky",
-    "fee": "Poplatek"
+    "fee": "Poplatek",
+    "scanReceipts": "Číst fotky jako účtenky",
+    "assistantDigest": "Denní přehled v chatu"
   },
   "accounts": {
     "title": "Účty",
@@ -201,7 +204,6 @@
     "currency": "Měna",
     "openingBalance": "Počáteční zůstatek",
     "hidden": "Skrýt v seznamech",
-    "hiddenHint": "Do součtů se počítá dál, jen se standardně nezobrazuje.",
     "notFound": "Tento účet už neexistuje",
     "archive": "Archivovat účet",
     "errors": {
@@ -428,9 +430,8 @@
     "linked": "Účet propojen",
     "linkFailed": "Účet se nepodařilo propojit",
     "loadAccounts": "Načíst účty",
-    "banksTab": "Banky",
-    "cryptosTab": "Kryptoměny",
-    "draftFirst": "Ukládat jako koncept"
+    "draftFirst": "Ukládat jako koncept",
+    "notConnected": "Nepřipojeno"
   },
   "appearance": {
     "empty": "Řídí se motivem systému",
@@ -1166,8 +1167,8 @@
   },
   "notifications": {
     "title": "Oznámení",
-    "tabSystem": "Oznámení",
-    "tabInApp": "V aplikaci",
+    "tabSystem": "Telefon",
+    "tabInApp": "Aplikace",
     "budgetNear": "Rozpočet téměř vyčerpán",
     "budgetOver": "Rozpočet překročen",
     "recurringDue": "Splatnost opakované platby",
@@ -1194,7 +1195,10 @@
     "channelSync": "Synchronizace",
     "channelSyncHint": "Co banka zapsala do knihy sama.",
     "confirmations": "Zobrazovat potvrzení v aplikaci",
-    "general": "Obecné"
+    "general": "Obecné",
+    "dailyDigest": "Denní přehled",
+    "channelDailyDigest": "Denní přehled",
+    "channelDailyDigestHint": "Včera, zítra a koncepty v 9:00."
   },
   "notices": {
     "title": "Bankovní oznámení",
@@ -1228,6 +1232,12 @@
     "work": "Práce",
     "brands": "Značky",
     "currency": "Měny",
-    "things": "Ostatní"
+    "things": "Ostatní",
+    "phone": "V telefonu",
+    "rescan": "Znovu prohledat telefon"
+  },
+  "digest": {
+    "yesterday": "Včera",
+    "tomorrow": "Zítra"
   }
 }

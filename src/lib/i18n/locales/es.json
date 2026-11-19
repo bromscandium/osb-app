@@ -29,7 +29,8 @@
     "archive": "Archivar",
     "notImplemented": "Aún sin construir",
     "showAll": "Mostrar todo",
-    "clear": "Borrar"
+    "clear": "Borrar",
+    "loadFailed": "No se pudo cargar"
   },
   "tabs": {
     "transactions": "Movimientos",
@@ -183,7 +184,9 @@
     "receiptShoot": "Hacer una foto",
     "receiptPick": "Elegir una foto",
     "itemsTotal": "Total de artículos",
-    "fee": "Comisión"
+    "fee": "Comisión",
+    "scanReceipts": "Leer fotos como recibos",
+    "assistantDigest": "Resumen diario en el chat"
   },
   "accounts": {
     "title": "Cuentas",
@@ -199,7 +202,6 @@
     "currency": "Moneda",
     "openingBalance": "Saldo inicial",
     "hidden": "Ocultar de las listas",
-    "hiddenHint": "Sigue contando en los totales, solo que no se muestra por defecto.",
     "notFound": "Esta cuenta ya no existe",
     "archive": "Archivar cuenta",
     "errors": {
@@ -423,9 +425,8 @@
     "linked": "Cuenta vinculada",
     "linkFailed": "No se pudo vincular esta cuenta",
     "loadAccounts": "Cargar cuentas",
-    "banksTab": "Bancos",
-    "cryptosTab": "Criptomonedas",
-    "draftFirst": "Guardar como borrador"
+    "draftFirst": "Guardar como borrador",
+    "notConnected": "No conectado"
   },
   "appearance": {
     "empty": "Sigue el tema del sistema",
@@ -1153,8 +1154,8 @@
   },
   "notifications": {
     "title": "Notificaciones",
-    "tabSystem": "Notificaciones",
-    "tabInApp": "En la aplicación",
+    "tabSystem": "Teléfono",
+    "tabInApp": "Aplicación",
     "budgetNear": "Presupuesto casi agotado",
     "budgetOver": "Presupuesto excedido",
     "recurringDue": "Pago recurrente por vencer",
@@ -1180,7 +1181,10 @@
     "channelSync": "Sincronización",
     "channelSyncHint": "Lo que el banco escribió en el libro por su cuenta.",
     "confirmations": "Mostrar confirmaciones en la app",
-    "general": "General"
+    "general": "General",
+    "dailyDigest": "Resumen diario",
+    "channelDailyDigest": "Resumen diario",
+    "channelDailyDigestHint": "Ayer, mañana y borradores a las 9:00."
   },
   "notices": {
     "title": "Avisos del banco",
@@ -1214,6 +1218,12 @@
     "work": "Trabajo",
     "brands": "Marcas",
     "currency": "Monedas",
-    "things": "Otros"
+    "things": "Otros",
+    "phone": "En el teléfono",
+    "rescan": "Volver a buscar en el teléfono"
+  },
+  "digest": {
+    "yesterday": "Ayer",
+    "tomorrow": "Mañana"
   }
 }

@@ -29,7 +29,8 @@
     "archive": "Arkivera",
     "notImplemented": "Inte byggt ännu",
     "showAll": "Visa alla",
-    "clear": "Rensa"
+    "clear": "Rensa",
+    "loadFailed": "Kunde inte läsas in"
   },
   "tabs": {
     "transactions": "Transaktioner",
@@ -181,7 +182,9 @@
     "receiptShoot": "Ta ett foto",
     "receiptPick": "Välj ett foto",
     "itemsTotal": "Summa poster",
-    "fee": "Avgift"
+    "fee": "Avgift",
+    "scanReceipts": "Läs foton som kvitton",
+    "assistantDigest": "Daglig sammanfattning i chatten"
   },
   "accounts": {
     "title": "Konton",
@@ -197,7 +200,6 @@
     "currency": "Valuta",
     "openingBalance": "Ingående saldo",
     "hidden": "Dölj i listor",
-    "hiddenHint": "Räknas fortfarande i summorna, visas bara inte som standard.",
     "notFound": "Det här kontot finns inte längre",
     "archive": "Arkivera kontot",
     "errors": {
@@ -418,9 +420,8 @@
     "linked": "Kontot kopplat",
     "linkFailed": "Det gick inte att koppla kontot",
     "loadAccounts": "Ladda konton",
-    "banksTab": "Banker",
-    "cryptosTab": "Kryptovalutor",
-    "draftFirst": "Spara som utkast"
+    "draftFirst": "Spara som utkast",
+    "notConnected": "Inte ansluten"
   },
   "appearance": {
     "empty": "Följer systemets tema",
@@ -1140,8 +1141,8 @@
   },
   "notifications": {
     "title": "Aviseringar",
-    "tabSystem": "Aviseringar",
-    "tabInApp": "I appen",
+    "tabSystem": "Telefon",
+    "tabInApp": "Appen",
     "budgetNear": "Budget nästan slut",
     "budgetOver": "Budget överskriden",
     "recurringDue": "Återkommande betalning förfaller",
@@ -1166,7 +1167,10 @@
     "channelSync": "Synkronisering",
     "channelSyncHint": "Vad en bank skrev in i boken på egen hand.",
     "confirmations": "Visa bekräftelser i appen",
-    "general": "Allmänt"
+    "general": "Allmänt",
+    "dailyDigest": "Daglig sammanfattning",
+    "channelDailyDigest": "Daglig sammanfattning",
+    "channelDailyDigestHint": "Igår, imorgon och utkast kl. 9:00."
   },
   "notices": {
     "title": "Bankaviseringar",
@@ -1200,6 +1204,12 @@
     "work": "Arbete",
     "brands": "Varumärken",
     "currency": "Valutor",
-    "things": "Övrigt"
+    "things": "Övrigt",
+    "phone": "På telefonen",
+    "rescan": "Sök igenom telefonen igen"
+  },
+  "digest": {
+    "yesterday": "Igår",
+    "tomorrow": "Imorgon"
   }
 }

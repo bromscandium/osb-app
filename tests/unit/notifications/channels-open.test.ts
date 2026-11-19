@@ -31,7 +31,7 @@ const { openChannels } = await import('@/lib/notify/local');
 
 const setups = [
   {
-    id: 'budget_near',
+    id: 'budget_near_tuned',
     name: 'Budget nearly spent',
     description: 'r',
     loudness: 'high',
@@ -53,7 +53,7 @@ describe('openChannels', () => {
     expect(await openChannels(setups)).toBe(true);
 
     expect(made).toEqual([
-      { id: 'budget_near', name: 'Budget nearly spent', importance: 4 },
+      { id: 'budget_near_tuned', name: 'Budget nearly spent', importance: 4 },
       { id: 'sync', name: 'Banks', importance: 2 },
     ]);
     expect(dropped).toEqual([...retiredChannelIds]);
@@ -65,7 +65,7 @@ describe('openChannels', () => {
 
     await openChannels([]);
 
-    expect(made.map((channel) => channel.id)).toEqual(['budget_near', 'sync']);
+    expect(made.map((channel) => channel.id)).toEqual(['budget_near_tuned', 'sync']);
   });
 
   it('reports a channel the system refuses', async () => {

@@ -1,12 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { MonthGrid } from '@/features/calendar/components/MonthGrid';
 import { MonthPicker } from '@/features/calendar/components/MonthPicker';
 import { Icon } from '@/components/icons/Icon';
-import { asIconName } from '@/components/icons/names';
 import { Segmented } from '@/components/choice/Segmented';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
@@ -211,7 +211,7 @@ const CalendarScreen = () => {
           )}
           renderItem={({ item }) => (
             <View>
-              <Pressable
+              <Press
                 accessibilityRole="button"
                 accessibilityLabel={item.name}
                 accessibilityState={{ expanded: openCategory === item.key }}
@@ -224,7 +224,7 @@ const CalendarScreen = () => {
               >
                 <EntityBadge
                   name={item.name}
-                  icon={asIconName(item.icon)}
+                  icon={item.icon}
                   color={item.color}
                   fallback="Shapes"
                 />
@@ -242,7 +242,7 @@ const CalendarScreen = () => {
                   size={16}
                   color={theme.mutedForeground}
                 />
-              </Pressable>
+              </Press>
 
               {openCategory === item.key ? (
                 <View className="pl-4">

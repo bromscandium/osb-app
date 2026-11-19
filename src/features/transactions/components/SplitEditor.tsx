@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import type { OptionSection } from '@/components/choice/OptionList';
 import { PickerSheet } from '@/components/choice/PickerSheet';
-import { asIconName } from '@/components/icons/names';
 import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { IconButton } from '@/components/ui/IconButton';
@@ -68,7 +68,7 @@ const PartChoice = ({
   fallback,
   onPress,
 }: ChoiceProps) => (
-  <Pressable
+  <Press
     accessibilityRole="button"
     accessibilityLabel={label}
     onPress={onPress}
@@ -76,7 +76,7 @@ const PartChoice = ({
   >
     <EntityBadge
       name={option?.label ?? label}
-      icon={asIconName(option?.icon ?? null)}
+      icon={option?.icon ?? null}
       color={option?.color ?? null}
       fallback={fallback}
       size={26}
@@ -89,7 +89,7 @@ const PartChoice = ({
     >
       {option?.label ?? empty}
     </Text>
-  </Pressable>
+  </Press>
 );
 
 const SplitPartRow = ({
@@ -263,7 +263,7 @@ export const SplitEditor = ({
       ))}
 
       <View className="min-h-11 flex-row items-center gap-3 border-t border-border py-2 pl-5 pr-3">
-        <Pressable
+        <Press
           accessibilityRole="button"
           onPress={onAdd}
           className="flex-1 flex-row items-center gap-3 active:opacity-70"
@@ -272,7 +272,7 @@ export const SplitEditor = ({
           <Text variant="caption" numberOfLines={1} tone="primary">
             {t('transactions.splitAdd')}
           </Text>
-        </Pressable>
+        </Press>
       </View>
 
       <PickerSheet

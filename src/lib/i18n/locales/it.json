@@ -29,7 +29,8 @@
     "archive": "Archivia",
     "notImplemented": "Non ancora realizzato",
     "showAll": "Mostra tutto",
-    "clear": "Cancella"
+    "clear": "Cancella",
+    "loadFailed": "Impossibile caricare"
   },
   "tabs": {
     "transactions": "Movimenti",
@@ -183,7 +184,9 @@
     "receiptShoot": "Scatta una foto",
     "receiptPick": "Scegli una foto",
     "itemsTotal": "Totale voci",
-    "fee": "Commissione"
+    "fee": "Commissione",
+    "scanReceipts": "Leggi le foto come scontrini",
+    "assistantDigest": "Riepilogo giornaliero in chat"
   },
   "accounts": {
     "title": "Conti",
@@ -199,7 +202,6 @@
     "currency": "Valuta",
     "openingBalance": "Saldo iniziale",
     "hidden": "Nascondi dagli elenchi",
-    "hiddenHint": "Continua a contare nei totali, semplicemente non si vede in automatico.",
     "notFound": "Questo conto non esiste più",
     "archive": "Archivia il conto",
     "errors": {
@@ -423,9 +425,8 @@
     "linked": "Conto collegato",
     "linkFailed": "Impossibile collegare questo conto",
     "loadAccounts": "Carica i conti",
-    "banksTab": "Banche",
-    "cryptosTab": "Cripto",
-    "draftFirst": "Salva come bozza"
+    "draftFirst": "Salva come bozza",
+    "notConnected": "Non collegato"
   },
   "appearance": {
     "empty": "Segue il tema di sistema",
@@ -1153,8 +1154,8 @@
   },
   "notifications": {
     "title": "Notifiche",
-    "tabSystem": "Notifiche",
-    "tabInApp": "Nell'app",
+    "tabSystem": "Telefono",
+    "tabInApp": "Applicazione",
     "budgetNear": "Budget quasi esaurito",
     "budgetOver": "Budget superato",
     "recurringDue": "Pagamento ricorrente in scadenza",
@@ -1180,7 +1181,10 @@
     "channelSync": "Sincronizzazione",
     "channelSyncHint": "Ciò che la banca ha scritto nel libro da sola.",
     "confirmations": "Mostrare le conferme nell'app",
-    "general": "Generali"
+    "general": "Generali",
+    "dailyDigest": "Riepilogo giornaliero",
+    "channelDailyDigest": "Riepilogo giornaliero",
+    "channelDailyDigestHint": "Ieri, domani e bozze alle 9:00."
   },
   "notices": {
     "title": "Notifiche bancarie",
@@ -1214,6 +1218,12 @@
     "work": "Lavoro",
     "brands": "Marchi",
     "currency": "Valute",
-    "things": "Altro"
+    "things": "Altro",
+    "phone": "Sul telefono",
+    "rescan": "Analizza di nuovo il telefono"
+  },
+  "digest": {
+    "yesterday": "Ieri",
+    "tomorrow": "Domani"
   }
 }

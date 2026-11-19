@@ -56,4 +56,10 @@ describe('a source quoted in another base', () => {
       ratesFor({ base: 'USD', rates: { EUR: 0.5, UAH: 40 } }, 'EUR'),
     ).toEqual({ EUR: 1, UAH: 80 });
   });
+
+  it('refuses a map in another base it cannot convert', () => {
+    expect(
+      ratesFor({ base: 'USD', rates: { BTC: 0.00001 } }, 'UAH'),
+    ).toBeNull();
+  });
 });

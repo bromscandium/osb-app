@@ -29,7 +29,8 @@
     "archive": "Archiválás",
     "notImplemented": "Még nincs kész",
     "showAll": "Összes megjelenítése",
-    "clear": "Törlés"
+    "clear": "Törlés",
+    "loadFailed": "Nem sikerült betölteni"
   },
   "tabs": {
     "transactions": "Tranzakciók",
@@ -181,7 +182,9 @@
     "receiptShoot": "Fotó készítése",
     "receiptPick": "Fotó kiválasztása",
     "itemsTotal": "Tételek összesen",
-    "fee": "Díj"
+    "fee": "Díj",
+    "scanReceipts": "Fotók beolvasása blokkként",
+    "assistantDigest": "Napi összefoglaló a csevegésben"
   },
   "accounts": {
     "title": "Számlák",
@@ -197,7 +200,6 @@
     "currency": "Pénznem",
     "openingBalance": "Nyitó egyenleg",
     "hidden": "Elrejtés a listákból",
-    "hiddenHint": "Az összesítésekbe továbbra is beleszámít, csak alapból nem látszik.",
     "notFound": "Ez a számla már nem létezik",
     "archive": "Számla archiválása",
     "errors": {
@@ -418,9 +420,8 @@
     "linked": "Számla összekapcsolva",
     "linkFailed": "A számlát nem sikerült összekapcsolni",
     "loadAccounts": "Számlák betöltése",
-    "banksTab": "Bankok",
-    "cryptosTab": "Kriptók",
-    "draftFirst": "Mentés piszkozatként"
+    "draftFirst": "Mentés piszkozatként",
+    "notConnected": "Nincs csatlakoztatva"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",
@@ -1140,8 +1141,8 @@
   },
   "notifications": {
     "title": "Értesítések",
-    "tabSystem": "Értesítések",
-    "tabInApp": "Az alkalmazásban",
+    "tabSystem": "Telefon",
+    "tabInApp": "Alkalmazás",
     "budgetNear": "A keret majdnem kimerült",
     "budgetOver": "A keret túllépve",
     "recurringDue": "Ismétlődő fizetés esedékes",
@@ -1166,7 +1167,10 @@
     "channelSync": "Szinkronizálás",
     "channelSyncHint": "Amit a bank magától írt a könyvbe.",
     "confirmations": "Visszajelzések mutatása az appban",
-    "general": "Általános"
+    "general": "Általános",
+    "dailyDigest": "Napi összefoglaló",
+    "channelDailyDigest": "Napi összefoglaló",
+    "channelDailyDigestHint": "Tegnap, holnap és piszkozatok 9:00-kor."
   },
   "notices": {
     "title": "Banki értesítések",
@@ -1200,6 +1204,12 @@
     "work": "Munka",
     "brands": "Márkák",
     "currency": "Devizák",
-    "things": "Egyéb"
+    "things": "Egyéb",
+    "phone": "A telefonon",
+    "rescan": "Telefon újraolvasása"
+  },
+  "digest": {
+    "yesterday": "Tegnap",
+    "tomorrow": "Holnap"
   }
 }

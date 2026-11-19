@@ -29,7 +29,8 @@
     "archive": "Arsipkan",
     "notImplemented": "Belum dibuat",
     "showAll": "Tampilkan semua",
-    "clear": "Hapus"
+    "clear": "Hapus",
+    "loadFailed": "Gagal memuat"
   },
   "tabs": {
     "transactions": "Transaksi",
@@ -179,7 +180,9 @@
     "receiptShoot": "Ambil foto",
     "receiptPick": "Pilih foto",
     "itemsTotal": "Total item",
-    "fee": "Biaya"
+    "fee": "Biaya",
+    "scanReceipts": "Baca foto sebagai struk",
+    "assistantDigest": "Ringkasan harian di obrolan"
   },
   "accounts": {
     "title": "Akun",
@@ -195,7 +198,6 @@
     "currency": "Mata uang",
     "openingBalance": "Saldo awal",
     "hidden": "Sembunyikan dari daftar",
-    "hiddenHint": "Tetap dihitung dalam total, hanya tidak ditampilkan secara bawaan.",
     "notFound": "Akun ini sudah tidak ada",
     "archive": "Arsipkan akun",
     "errors": {
@@ -413,9 +415,8 @@
     "linked": "Akun ditautkan",
     "linkFailed": "Tidak dapat menautkan akun ini",
     "loadAccounts": "Muat akun",
-    "banksTab": "Bank",
-    "cryptosTab": "Kripto",
-    "draftFirst": "Simpan sebagai draf"
+    "draftFirst": "Simpan sebagai draf",
+    "notConnected": "Belum terhubung"
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",
@@ -1127,8 +1128,8 @@
   },
   "notifications": {
     "title": "Notifikasi",
-    "tabSystem": "Notifikasi",
-    "tabInApp": "Di dalam aplikasi",
+    "tabSystem": "Ponsel",
+    "tabInApp": "Aplikasi",
     "budgetNear": "Anggaran hampir habis",
     "budgetOver": "Anggaran terlampaui",
     "recurringDue": "Jatuh tempo pembayaran berulang",
@@ -1152,7 +1153,10 @@
     "channelSync": "Sinkronisasi",
     "channelSyncHint": "Apa yang ditulis bank sendiri ke dalam buku.",
     "confirmations": "Tampilkan konfirmasi di aplikasi",
-    "general": "Umum"
+    "general": "Umum",
+    "dailyDigest": "Ringkasan harian",
+    "channelDailyDigest": "Ringkasan harian",
+    "channelDailyDigestHint": "Kemarin, besok, dan draf pukul 9:00."
   },
   "notices": {
     "title": "Notifikasi bank",
@@ -1186,6 +1190,12 @@
     "work": "Pekerjaan",
     "brands": "Merek",
     "currency": "Mata uang",
-    "things": "Lainnya"
+    "things": "Lainnya",
+    "phone": "Di ponsel",
+    "rescan": "Pindai ulang ponsel"
+  },
+  "digest": {
+    "yesterday": "Kemarin",
+    "tomorrow": "Besok"
   }
 }

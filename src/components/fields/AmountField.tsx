@@ -1,7 +1,8 @@
 import Delete from 'lucide-react-native/icons/delete';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Caret } from '@/components/fields/Caret';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Text } from '@/components/ui/Text';
@@ -130,7 +131,7 @@ export const AmountField = ({
     <View className="gap-1">
       <FieldLabel label={label} quiet={quiet} />
 
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={() => {
@@ -152,7 +153,7 @@ export const AmountField = ({
         >
           {value || '0'}
         </Text>
-      </Pressable>
+      </Press>
 
       {error ? (
         <Text variant="caption" tone="destructive">
@@ -181,7 +182,7 @@ export const AmountField = ({
           {KEYS.map((row) => (
             <View key={row.join()} className="flex-row gap-2">
               {row.map((key) => (
-                <Pressable
+                <Press
                   key={key}
                   accessibilityRole="button"
                   accessibilityLabel={key}
@@ -202,7 +203,7 @@ export const AmountField = ({
                   )}
                 >
                   {face(key)}
-                </Pressable>
+                </Press>
               ))}
             </View>
           ))}

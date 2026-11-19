@@ -1,11 +1,11 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { useState, type ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { useSquare } from '@/hooks/useSquare';
 
+import { Press } from '@/components/ui/Press';
 import type { Option, OptionSection } from '@/components/choice/OptionList';
 import { PickerSheet } from '@/components/choice/PickerSheet';
-import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import type { IconName } from '@/components/icons/names';
@@ -59,7 +59,7 @@ const CompactTrigger = <T extends string>({
   children: ReactNode;
 }) => (
   <>
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onOpen}
@@ -67,7 +67,7 @@ const CompactTrigger = <T extends string>({
     >
       <EntityBadge
         name={selected?.label ?? label}
-        icon={asIconName(selected?.icon ?? null)}
+        icon={selected?.icon ?? null}
         color={selected?.color ?? null}
         fallback={fallbackIcon}
         size={26}
@@ -80,7 +80,7 @@ const CompactTrigger = <T extends string>({
       >
         {selected?.label ?? placeholder}
       </Text>
-    </Pressable>
+    </Press>
 
     <CompactError error={error} />
 
@@ -98,7 +98,7 @@ const FieldTrigger = <T extends string>({
   const theme = useTheme();
 
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onOpen}
@@ -109,7 +109,7 @@ const FieldTrigger = <T extends string>({
         {selected?.label ?? placeholder}
       </Text>
       <ChevronDown color={theme.mutedForeground} size={18} />
-    </Pressable>
+    </Press>
   );
 };
 

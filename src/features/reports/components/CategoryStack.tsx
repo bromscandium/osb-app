@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import {
   colorForName,
   isEntityColor,
@@ -43,7 +44,7 @@ export const CategoryStack = ({ data, chosen, onPick }: Props) => {
           : colorForName(slice.name);
 
         return (
-          <Pressable
+          <Press
             key={slice.key}
             accessibilityRole="button"
             accessibilityLabel={slice.name}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { FlatList, Pressable, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
 
@@ -86,7 +87,7 @@ export const Wheel = <T,>({ values, index, label, onPick }: Props<T>) => {
           const active = at % values.length === index;
 
           return (
-            <Pressable
+            <Press
               accessibilityRole="button"
               accessibilityLabel={label(item)}
               accessibilityState={{ selected: active }}
@@ -100,7 +101,7 @@ export const Wheel = <T,>({ values, index, label, onPick }: Props<T>) => {
               <Text variant="label" tone={active ? 'primary' : 'default'}>
                 {label(item)}
               </Text>
-            </Pressable>
+            </Press>
           );
         }}
       />

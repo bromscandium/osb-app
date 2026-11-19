@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
@@ -52,7 +52,7 @@ export const WorthPanel = ({
         />
 
         {worth.map((point) => (
-          <Pressable
+          <Press
             key={point.month}
             accessibilityRole="button"
             onPress={() => onBucket(point.month)}
@@ -65,7 +65,7 @@ export const WorthPanel = ({
               })}
             </Text>
             <Icon name="ChevronRight" color={theme.mutedForeground} size={16} />
-          </Pressable>
+          </Press>
         ))}
       </Section>
     </Stack>

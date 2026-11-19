@@ -21,6 +21,7 @@ const SOUNDS: readonly Sound[] = [
   { name: 'drafts_waiting', step: 0.3, notes: [[175, 233], [175]] },
   { name: 'budget_near', step: 0.33, notes: [[326.6], [493.9]] },
   { name: 'budget_over', step: 0.33, notes: [[326.6], [493.9], [523.3]] },
+  { name: 'daily_digest', step: 0.35, notes: [[185], [233], [185, 233]] },
 ];
 
 const seeded = (seed: number): (() => number) => {

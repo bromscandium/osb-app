@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import type { HelpArticle } from '@/features/help/domain/articles';
@@ -21,7 +22,7 @@ export const ArticleList = ({ articles, tint, onOpen }: Props) => {
   return (
     <View className="overflow-hidden rounded-2xl bg-card">
       {articles.map((article, at) => (
-        <Pressable
+        <Press
           key={article.id}
           accessibilityRole="button"
           accessibilityLabel={t(article.title)}
@@ -61,7 +62,7 @@ export const ArticleList = ({ articles, tint, onOpen }: Props) => {
               style={{ left: TILE + 24 }}
             />
           ) : null}
-        </Pressable>
+        </Press>
       ))}
     </View>
   );

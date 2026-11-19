@@ -29,7 +29,8 @@
     "archive": "Archivieren",
     "notImplemented": "Noch nicht gebaut",
     "showAll": "Alle anzeigen",
-    "clear": "Löschen"
+    "clear": "Löschen",
+    "loadFailed": "Konnte nicht geladen werden"
   },
   "tabs": {
     "transactions": "Buchungen",
@@ -181,7 +182,9 @@
     "receiptShoot": "Foto aufnehmen",
     "receiptPick": "Foto auswählen",
     "itemsTotal": "Summe der Posten",
-    "fee": "Gebühr"
+    "fee": "Gebühr",
+    "scanReceipts": "Fotos als Belege auslesen",
+    "assistantDigest": "Tagesübersicht im Chat"
   },
   "accounts": {
     "title": "Konten",
@@ -197,7 +200,6 @@
     "currency": "Währung",
     "openingBalance": "Anfangsbestand",
     "hidden": "In Listen ausblenden",
-    "hiddenHint": "Zählt weiter zu den Summen, wird nur nicht standardmäßig angezeigt.",
     "notFound": "Dieses Konto gibt es nicht mehr",
     "archive": "Konto archivieren",
     "errors": {
@@ -418,9 +420,8 @@
     "linked": "Konto verknüpft",
     "linkFailed": "Konto konnte nicht verknüpft werden",
     "loadAccounts": "Konten laden",
-    "banksTab": "Banken",
-    "cryptosTab": "Kryptos",
-    "draftFirst": "Als Entwurf speichern"
+    "draftFirst": "Als Entwurf speichern",
+    "notConnected": "Nicht verbunden"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",
@@ -1140,8 +1141,8 @@
   },
   "notifications": {
     "title": "Benachrichtigungen",
-    "tabSystem": "Benachrichtigungen",
-    "tabInApp": "In der App",
+    "tabSystem": "Telefon",
+    "tabInApp": "Anwendung",
     "budgetNear": "Budget fast aufgebraucht",
     "budgetOver": "Budget überschritten",
     "recurringDue": "Wiederkehrende Zahlung fällig",
@@ -1166,7 +1167,10 @@
     "channelSync": "Synchronisierung",
     "channelSyncHint": "Was eine Bank selbst ins Buch geschrieben hat.",
     "confirmations": "Bestätigungen in der App zeigen",
-    "general": "Allgemein"
+    "general": "Allgemein",
+    "dailyDigest": "Tagesübersicht",
+    "channelDailyDigest": "Tagesübersicht",
+    "channelDailyDigestHint": "Gestern, morgen und Entwürfe um 9:00."
   },
   "notices": {
     "title": "Bankmeldungen",
@@ -1200,6 +1204,12 @@
     "work": "Arbeit",
     "brands": "Marken",
     "currency": "Währungen",
-    "things": "Sonstiges"
+    "things": "Sonstiges",
+    "phone": "Auf dem Telefon",
+    "rescan": "Telefon erneut durchsuchen"
+  },
+  "digest": {
+    "yesterday": "Gestern",
+    "tomorrow": "Morgen"
   }
 }

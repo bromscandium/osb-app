@@ -1,10 +1,10 @@
 import Check from 'lucide-react-native/icons/check';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Loader } from '@/components/feedback/Loader';
 import { BrandMark } from '@/components/navigation/BrandMark';
-import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/cn';
@@ -35,7 +35,7 @@ export const AppIconField = ({ value, busy, onChange }: Props) => {
         const chart = option.chart ?? theme.primary;
 
         return (
-          <Pressable
+          <Press
             key={option.name}
             accessibilityRole="button"
             accessibilityLabel={t(option.labelKey)}
@@ -74,16 +74,7 @@ export const AppIconField = ({ value, busy, onChange }: Props) => {
                 </View>
               ) : null}
             </View>
-
-            <Text
-              variant="caption"
-              numberOfLines={2}
-              className="w-full text-center"
-              tone={active ? 'primary' : 'muted'}
-            >
-              {t(option.labelKey)}
-            </Text>
-          </Pressable>
+          </Press>
         );
       })}
     </ScrollView>

@@ -29,7 +29,8 @@
     "archive": "Archiver",
     "notImplemented": "Pas encore fait",
     "showAll": "Tout afficher",
-    "clear": "Effacer"
+    "clear": "Effacer",
+    "loadFailed": "Impossible de charger"
   },
   "tabs": {
     "transactions": "Opérations",
@@ -183,7 +184,9 @@
     "receiptShoot": "Prendre une photo",
     "receiptPick": "Choisir une photo",
     "itemsTotal": "Total des articles",
-    "fee": "Frais"
+    "fee": "Frais",
+    "scanReceipts": "Lire les photos comme des tickets",
+    "assistantDigest": "Résumé du jour dans le chat"
   },
   "accounts": {
     "title": "Comptes",
@@ -199,7 +202,6 @@
     "currency": "Devise",
     "openingBalance": "Solde initial",
     "hidden": "Masquer dans les listes",
-    "hiddenHint": "Toujours compté dans les totaux, simplement pas affiché par défaut.",
     "notFound": "Ce compte n’existe plus",
     "archive": "Archiver le compte",
     "errors": {
@@ -423,9 +425,8 @@
     "linked": "Compte lié",
     "linkFailed": "Impossible de lier ce compte",
     "loadAccounts": "Charger les comptes",
-    "banksTab": "Banques",
-    "cryptosTab": "Cryptos",
-    "draftFirst": "Enregistrer en brouillon"
+    "draftFirst": "Enregistrer en brouillon",
+    "notConnected": "Non connecté"
   },
   "appearance": {
     "empty": "Suit le thème du système",
@@ -1153,8 +1154,8 @@
   },
   "notifications": {
     "title": "Notifications",
-    "tabSystem": "Notifications",
-    "tabInApp": "Dans l'application",
+    "tabSystem": "Téléphone",
+    "tabInApp": "Appli",
     "budgetNear": "Budget presque épuisé",
     "budgetOver": "Budget dépassé",
     "recurringDue": "Paiement récurrent dû",
@@ -1180,7 +1181,10 @@
     "channelSync": "Synchronisation",
     "channelSyncHint": "Ce que la banque a inscrit au livre elle-même.",
     "confirmations": "Afficher les confirmations dans l'app",
-    "general": "Général"
+    "general": "Général",
+    "dailyDigest": "Résumé du jour",
+    "channelDailyDigest": "Résumé du jour",
+    "channelDailyDigestHint": "Hier, demain et brouillons à 9 h."
   },
   "notices": {
     "title": "Notifications bancaires",
@@ -1214,6 +1218,12 @@
     "work": "Travail",
     "brands": "Marques",
     "currency": "Devises",
-    "things": "Autres"
+    "things": "Autres",
+    "phone": "Sur le téléphone",
+    "rescan": "Analyser à nouveau le téléphone"
+  },
+  "digest": {
+    "yesterday": "Hier",
+    "tomorrow": "Demain"
   }
 }

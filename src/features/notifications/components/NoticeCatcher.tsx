@@ -1,8 +1,10 @@
 import { useRouter } from 'expo-router';
+import { withTries } from '@/lib/async/tries';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, Pressable, View } from 'react-native';
+import { AppState, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { useLiveQuery } from '@/lib/db/live';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
@@ -54,6 +56,32 @@ interface Props {
   onReady: () => void;
 }
 
+const settled = (
+  caughtReady: boolean,
+  known: readonly string[] | null,
+  links: readonly NoticeLink[] | null,
+): boolean =>
+  !catcherReady() || (caughtReady && known !== null && links !== null);
+
+const LoadFailed = ({ shown }: { shown: boolean }) => {
+  const { t } = useTranslation();
+  if (!shown) return null;
+
+  return (
+    <Section title={t('notices.title')}>
+      <Text variant="caption" tone="destructive">
+        {t('common.loadFailed')}
+      </Text>
+    </Section>
+  );
+};
+
+const loadedLists = (
+  known: string[] | null,
+  links: NoticeLink[] | null,
+): [string[], NoticeLink[]] | null =>
+  catcherReady() && known && links ? [known, links] : null;
+
 export const NoticeCatcher = ({ onReady }: Props) => {
   const { t } = useTranslation();
   const [shown, setShown] = useState(PAGE);
@@ -63,14 +91,15 @@ export const NoticeCatcher = ({ onReady }: Props) => {
   const [clearing, setClearing] = useState(false);
   const [granted, setGranted] = useState(false);
   const [teaching, setTeaching] = useState(false);
-  const [known, setKnown] = useState<string[]>([]);
+  const [heldKnown, setKnown] = useState<string[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [heldLinks, setLinks] = useState<NoticeLink[] | null>(null);
   const { data: caught, ready: caughtReady } = useLiveQuery(noticeListQuery());
 
   useEffect(() => {
-    if (caughtReady || !catcherReady()) onReady();
-  }, [caughtReady, onReady]);
+    if (failed || settled(caughtReady, heldKnown, heldLinks)) onReady();
+  }, [failed, caughtReady, heldKnown, heldLinks, onReady]);
   const [since, setSince] = useState('');
-  const [links, setLinks] = useState<NoticeLink[]>([]);
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const { data: synced } = useLiveQuery(syncedSinceQuery(since));
 
@@ -80,8 +109,14 @@ export const NoticeCatcher = ({ onReady }: Props) => {
     setTeaching(learning());
 
     void armCatcher();
-    void noticePackages().then(setKnown);
-    void noticeLinks().then(setLinks);
+    void withTries(() => Promise.all([noticePackages(), noticeLinks()])).then(
+      ([packages, linked]) => {
+        setKnown(packages);
+        setLinks(linked);
+        setFailed(false);
+      },
+      () => setFailed(true),
+    );
     void collectNotices();
   }, []);
 
@@ -100,7 +135,9 @@ export const NoticeCatcher = ({ onReady }: Props) => {
     };
   }, [look]);
 
-  if (!catcherReady()) return null;
+  const lists = loadedLists(heldKnown, heldLinks);
+  if (!lists) return <LoadFailed shown={failed} />;
+  const [known, links] = lists;
 
   const rows = caught ?? [];
   const mine = rows.filter((row) => known.includes(row.packageName));
@@ -201,14 +238,14 @@ export const NoticeCatcher = ({ onReady }: Props) => {
                 }
                 trailing={twin ? t('notices.synced') : null}
                 action={
-                  <Pressable
+                  <Press
                     accessibilityRole="button"
                     accessibilityLabel={t('common.delete')}
                     onPress={() => void forgetNotice(notice.id)}
                     className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
                   >
                     <Icon name="Trash2" size={18} color={theme.destructive} />
-                  </Pressable>
+                  </Press>
                 }
                 onPress={() => {
                   if (twin) {

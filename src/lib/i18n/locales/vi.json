@@ -29,7 +29,8 @@
     "archive": "Lưu trữ",
     "notImplemented": "Chưa làm",
     "showAll": "Hiện tất cả",
-    "clear": "Xoá"
+    "clear": "Xoá",
+    "loadFailed": "Không tải được"
   },
   "tabs": {
     "transactions": "Giao dịch",
@@ -179,7 +180,9 @@
     "receiptShoot": "Chụp ảnh",
     "receiptPick": "Chọn ảnh",
     "itemsTotal": "Tổng các mục",
-    "fee": "Phí"
+    "fee": "Phí",
+    "scanReceipts": "Đọc ảnh như hóa đơn",
+    "assistantDigest": "Tóm tắt hằng ngày trong trò chuyện"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -195,7 +198,6 @@
     "currency": "Tiền tệ",
     "openingBalance": "Số dư đầu",
     "hidden": "Ẩn khỏi danh sách",
-    "hiddenHint": "Vẫn được tính vào tổng, chỉ là mặc định không hiện.",
     "notFound": "Tài khoản này không còn nữa",
     "archive": "Lưu trữ tài khoản",
     "errors": {
@@ -413,9 +415,8 @@
     "linked": "Đã liên kết tài khoản",
     "linkFailed": "Không thể liên kết tài khoản này",
     "loadAccounts": "Tải tài khoản",
-    "banksTab": "Ngân hàng",
-    "cryptosTab": "Tiền mã hóa",
-    "draftFirst": "Lưu dưới dạng bản nháp"
+    "draftFirst": "Lưu dưới dạng bản nháp",
+    "notConnected": "Chưa kết nối"
   },
   "appearance": {
     "empty": "Theo giao diện của hệ thống",
@@ -1127,8 +1128,8 @@
   },
   "notifications": {
     "title": "Thông báo",
-    "tabSystem": "Thông báo",
-    "tabInApp": "Trong ứng dụng",
+    "tabSystem": "Điện thoại",
+    "tabInApp": "Ứng dụng",
     "budgetNear": "Ngân hàng gần hết",
     "budgetOver": "Vượt ngân sách",
     "recurringDue": "Đến hạn thanh toán định kỳ",
@@ -1152,7 +1153,10 @@
     "channelSync": "Đồng bộ",
     "channelSyncHint": "Những gì ngân hàng tự ghi vào sổ.",
     "confirmations": "Hiện xác nhận trong ứng dụng",
-    "general": "Chung"
+    "general": "Chung",
+    "dailyDigest": "Tóm tắt hằng ngày",
+    "channelDailyDigest": "Tóm tắt hằng ngày",
+    "channelDailyDigestHint": "Hôm qua, ngày mai và bản nháp lúc 9:00."
   },
   "notices": {
     "title": "Thông báo ngân hàng",
@@ -1186,6 +1190,12 @@
     "work": "Công việc",
     "brands": "Thương hiệu",
     "currency": "Tiền tệ",
-    "things": "Khác"
+    "things": "Khác",
+    "phone": "Trên điện thoại",
+    "rescan": "Quét lại điện thoại"
+  },
+  "digest": {
+    "yesterday": "Hôm qua",
+    "tomorrow": "Ngày mai"
   }
 }

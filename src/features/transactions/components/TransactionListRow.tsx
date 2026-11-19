@@ -2,9 +2,9 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { RowTag } from '../domain/tag-line';
 import { paintOf } from '@/features/appearance/domain/entity-colors';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { asIconName } from '@/components/icons/names';
+import { Press } from '@/components/ui/Press';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { PairBadge, type BadgeSide } from '@/components/rows/PairBadge';
 import { Icon } from '@/components/icons/Icon';
@@ -95,7 +95,7 @@ const RowBadge = ({
   return (
     <EntityBadge
       name={rowBadgeName(row)}
-      icon={asIconName(row.categoryIcon ?? null)}
+      icon={row.categoryIcon ?? null}
       color={
         pending === 'draft'
           ? theme.mutedForeground
@@ -235,7 +235,7 @@ const TransactionRowView = ({
   const pending = pendingOf(row.status);
 
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityState={{ selected: chosen }}
       onPress={() => {
@@ -268,7 +268,7 @@ const TransactionRowView = ({
       />
 
       <AmountColumn row={row} locale={locale} baseCurrency={baseCurrency} />
-    </Pressable>
+    </Press>
   );
 };
 

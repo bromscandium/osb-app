@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
@@ -25,7 +26,7 @@ export const CategoryTreeRow = ({
   heading = false,
   onPress,
 }: Props) => (
-  <Pressable
+  <Press
     accessibilityRole="button"
     accessibilityLabel={name}
     onPress={onPress}
@@ -58,5 +59,5 @@ export const CategoryTreeRow = ({
         ) : null}
       </View>
     </View>
-  </Pressable>
+  </Press>
 );

@@ -113,6 +113,8 @@ const SecurityScreen = () => {
 
   const lockEnabled = settings?.lockEnabled ?? false;
   const toggles = securityToggles(settings, biometrics);
+  const biometricToggle = toggles.find((toggle) => toggle.key === 'biometrics');
+  const others = toggles.filter((toggle) => toggle !== biometricToggle);
 
   return (
     <DrawerScreen scroll title={t('settings.security')}>
@@ -120,14 +122,18 @@ const SecurityScreen = () => {
         <Section title={t('security.appLock')}>
           <ToggleRow
             label={t('security.requirePin')}
-            hint={
-              settings?.kind
-                ? t(`security.currentMethod.${settings.kind}`)
-                : t('security.requirePinHint')
-            }
             value={lockEnabled}
             onValueChange={() => router.push('/lock')}
           />
+
+          {biometricToggle ? (
+            <ToggleRow
+              label={t(biometricToggle.labelKey)}
+              value={biometricToggle.value}
+              disabled={biometricToggle.disabled}
+              onValueChange={(value) => flip(biometricToggle.key, value)}
+            />
+          ) : null}
 
           {lockEnabled ? (
             <>
@@ -170,11 +176,10 @@ const SecurityScreen = () => {
           ) : null}
         </Section>
 
-        {toggles.map((toggle) => (
+        {others.map((toggle) => (
           <Section key={toggle.key} title={t(toggle.sectionKey)}>
             <ToggleRow
               label={t(toggle.labelKey)}
-              hint={t(toggle.hintKey)}
               value={toggle.value}
               disabled={toggle.disabled}
               onValueChange={(value) => flip(toggle.key, value)}
