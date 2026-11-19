@@ -91,3 +91,20 @@ export const mockSecrets = () => {
 
   return held;
 };
+
+export const mockNotices = () => {
+  void mock.module('@modules/osb-notices', () => ({
+    drainNotices: () => Promise.resolve([]),
+    learningNotices: () => false,
+    learnNotices: () => false,
+    noticesAvailable: () => false,
+    noticesGranted: () => false,
+    noticesWaiting: () => 0,
+    openNoticeSettings: () => undefined,
+    watchNoticesFrom: () => undefined,
+    watchedNoticePackages: () => [],
+    installedApps: () => [],
+    appIcon: () => Promise.resolve(null),
+    launchableApps: () => Promise.resolve([]),
+  }));
+};
