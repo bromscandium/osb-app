@@ -70,6 +70,14 @@
                 ]
               }
             ]
+          },
+          "ios": {
+            "fonts": [
+              "./assets/fonts/FixelText-Regular.ttf",
+              "./assets/fonts/FixelText-Medium.ttf",
+              "./assets/fonts/FixelText-SemiBold.ttf",
+              "./assets/fonts/FixelText-Bold.ttf"
+            ]
           }
         }
       ],
