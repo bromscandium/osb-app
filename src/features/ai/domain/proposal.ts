@@ -9,12 +9,7 @@ import type { Builder, Proposal, ProposalState } from './proposal-kit';
 import type { Ledger, ToolSettings } from './tool-answers';
 import type { ToolCall, ToolName } from './tools';
 
-export type {
-  ChangeTone,
-  Proposal,
-  ProposalChange,
-  ProposalState,
-} from './proposal-kit';
+export type { Proposal, ProposalChange, ProposalState } from './proposal-kit';
 
 const BUILDERS: Partial<Record<ToolName, Builder>> = {
   postDrafts: posted,
