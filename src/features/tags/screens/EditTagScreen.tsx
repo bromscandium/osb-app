@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { asIconName } from '@/components/icons/names';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Confirm } from '@/components/overlays/Confirm';
@@ -52,7 +51,6 @@ const EditTagScreen = () => {
         initial={{
           archived: Boolean(data.archived),
           name: data.name,
-          icon: asIconName(data.icon),
           color: data.color,
         }}
         onSubmit={async (values) => {

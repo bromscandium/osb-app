@@ -47,7 +47,6 @@ export const useFilterOptions = () => {
         .map((tag) => ({
           value: tag.id,
           label: tag.name,
-          icon: tag.icon ?? undefined,
           color: tag.color,
         })),
     [tagRows],
