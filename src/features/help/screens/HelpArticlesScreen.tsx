@@ -6,9 +6,10 @@ import { Icon } from '@/components/icons/Icon';
 import { Screen } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
-import { sectionById } from '@/features/help/domain/articles';
+import { helpSectionsFor, sectionById } from '@/features/help/domain/articles';
 import { articleLink, inTopicBranch } from '@/features/help/domain/entry';
 import { colorForName } from '@/features/appearance/domain/entity-colors';
+import { readsOtherApps } from '@/lib/platform';
 import { useTheme } from '@/lib/theme';
 
 const HelpArticlesScreen = () => {
@@ -18,7 +19,7 @@ const HelpArticlesScreen = () => {
   const { section: id } = useLocalSearchParams<{ section: string }>();
   const topic = inTopicBranch(usePathname());
 
-  const section = sectionById(id);
+  const section = sectionById(id, helpSectionsFor(readsOtherApps));
 
   if (!section) {
     return (

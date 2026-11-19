@@ -7,6 +7,7 @@ export interface HelpArticle {
   title: TranslationKey;
   summary: TranslationKey;
   body: TranslationKey;
+  androidOnly?: boolean;
 }
 
 export interface HelpSection {
@@ -16,8 +17,14 @@ export interface HelpSection {
   articles: readonly HelpArticle[];
 }
 
-const article = (section: string, id: string, icon: IconName): HelpArticle => ({
+const article = (
+  section: string,
+  id: string,
+  icon: IconName,
+  androidOnly = false,
+): HelpArticle => ({
   id,
+  androidOnly,
   icon,
   title: `faq.${section}.${id}.title` as TranslationKey,
   summary: `faq.${section}.${id}.summary` as TranslationKey,
@@ -92,9 +99,9 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
     title: 'settings.security',
     articles: [
       article('security', 'lock', 'Lock'),
-      article('security', 'apk', 'Info'),
+      article('security', 'apk', 'Info', true),
       article('security', 'diagnostics', 'FileText'),
-      article('security', 'widgets', 'LayoutDashboard'),
+      article('security', 'widgets', 'LayoutDashboard', true),
     ],
   },
   {
@@ -102,11 +109,11 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
     icon: 'Landmark',
     title: 'tabs.banks',
     articles: [
-      article('notices', 'banks', 'Landmark'),
+      article('notices', 'banks', 'Landmark', true),
       article('notices', 'monobank', 'Monobank'),
       article('notices', 'binance', 'Binance'),
       article('notices', 'background', 'RefreshCw'),
-      article('notices', 'becomes', 'Bell'),
+      article('notices', 'becomes', 'Bell', true),
     ],
   },
   {
@@ -134,7 +141,7 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
     title: 'settings.recurring',
     articles: [
       article('rhythm', 'recurring', 'Repeat'),
-      article('rhythm', 'widget', 'Mic'),
+      article('rhythm', 'widget', 'Mic', true),
     ],
   },
   {
@@ -151,8 +158,10 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
   },
 ];
 
-export const sectionById = (id: string): HelpSection | null =>
-  HELP_SECTIONS.find((section) => section.id === id) ?? null;
+export const sectionById = (
+  id: string,
+  sections: readonly HelpSection[] = HELP_SECTIONS,
+): HelpSection | null => sections.find((section) => section.id === id) ?? null;
 
 export const articleById = (
   sectionId: string,
@@ -160,3 +169,9 @@ export const articleById = (
 ): HelpArticle | null =>
   sectionById(sectionId)?.articles.find((entry) => entry.id === articleId) ??
   null;
+
+export const helpSectionsFor = (android: boolean): readonly HelpSection[] =>
+  HELP_SECTIONS.map((section) => ({
+    ...section,
+    articles: section.articles.filter((entry) => android || !entry.androidOnly),
+  }));
