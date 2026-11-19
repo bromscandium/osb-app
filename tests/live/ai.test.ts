@@ -36,6 +36,7 @@ const row = (over: Record<string, unknown>) =>
 
 const ledger: Ledger = {
   capped: false,
+  drafts: [],
   rows: [
     row({ itemsLine: 'Pizza Day', amount: toMicros(-12) }),
     row({ itemsLine: "Domino's", amount: toMicros(-25), note: 'pizza night' }),

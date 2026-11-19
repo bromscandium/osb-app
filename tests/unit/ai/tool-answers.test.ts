@@ -38,6 +38,7 @@ const settings = {
 
 const ledger = (over: Partial<Ledger> = {}): Ledger => ({
   rows: [],
+  drafts: [],
   capped: false,
   accounts: [],
   budgets: [],
@@ -459,5 +460,26 @@ describe('a ledger that did not fit', () => {
     );
 
     expect(answer.text).not.toContain('Only the most recent');
+  });
+});
+
+describe('listDrafts', () => {
+  it('names the account of every waiting draft and cites it', () => {
+    const answer = runTool(
+      call({ tool: 'listDrafts' }),
+      ledger({
+        drafts: [row({ id: 'd1', itemsLine: 'Silpo', accountName: 'Mono' })],
+      }),
+      settings,
+    );
+
+    expect(answer.text).toContain('Mono');
+    expect(answer.cited).toEqual(['d1']);
+  });
+
+  it('says so when nothing waits', () => {
+    expect(toolText(call({ tool: 'listDrafts' }), ledger(), settings)).toBe(
+      'No drafts.',
+    );
   });
 });

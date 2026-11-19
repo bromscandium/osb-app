@@ -13,6 +13,7 @@ export const toolNames = [
   'exchangeRate',
   'categorise',
   'setBudget',
+  'listDrafts',
 ] as const;
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
@@ -173,6 +174,13 @@ export const TOOLS: readonly ToolSpec[] = [
       },
       ['category', 'amount'],
     ),
+  },
+  {
+    name: 'listDrafts',
+    purpose:
+      'Transactions still waiting as drafts, with their account, newest first.',
+    params: '{}',
+    parameters: shape({}),
   },
 ];
 

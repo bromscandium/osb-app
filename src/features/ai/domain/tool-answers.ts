@@ -40,6 +40,7 @@ export interface ToolAnswer {
 
 export interface Ledger {
   rows: readonly CategoryRow[];
+  drafts: readonly CategoryRow[];
   capped: boolean;
   accounts: readonly BalanceRow[];
   budgets: readonly BudgetRow[];
@@ -365,6 +366,23 @@ const proposed = (
   return `${touched} transactions match "${call.text}". Moving them to ${call.category} will be proposed for confirmation.`;
 };
 
+const waiting = (ledger: Ledger, settings: ToolSettings): ToolAnswer => {
+  if (ledger.drafts.length === 0) return { text: 'No drafts.', cited: [] };
+
+  return {
+    text: [
+      `${ledger.drafts.length} drafts.`,
+      ...ledger.drafts
+        .slice(0, MOST_ROWS)
+        .map(
+          (row) =>
+            `${row.occurredAt.slice(0, 10)} ${row.itemsLine ?? row.categoryName ?? row.note ?? '—'} · ${row.categoryName ?? settings.uncategorised} · ${row.accountName ?? '—'}: ${money(fromMicros(baseAmount(row, settings.baseCurrency)), settings.baseCurrency)}`,
+        ),
+    ].join('\n'),
+    cited: ledger.drafts.slice(0, MOST_CITED).map((row) => row.id),
+  };
+};
+
 export const runTool = (
   call: ToolCall,
   ledger: Ledger,
@@ -375,6 +393,8 @@ export const runTool = (
 
   if (call.tool === 'largestTransactions')
     return biggest(call, ledger, settings);
+
+  if (call.tool === 'listDrafts') return waiting(ledger, settings);
 
   return { text: spoken(call, ledger, settings), cited: [] };
 };
@@ -410,6 +430,7 @@ const SPEAKERS: Record<ToolCall['tool'], Speaker> = {
   exchangeRate: rate,
   categorise: proposed,
   setBudget: proposed,
+  listDrafts: (_call, ledger, settings) => waiting(ledger, settings).text,
 };
 
 const spoken = (

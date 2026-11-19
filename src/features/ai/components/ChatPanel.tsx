@@ -49,6 +49,7 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
   LEDGER_DEPTH,
+  draftRowsQuery,
   transactionSummaryQuery,
   createSplitTransaction,
   createTransaction,
@@ -145,6 +146,12 @@ export const ChatPanel = () => {
     [],
     { enabled: focused },
   );
+  const { data: drafts } = useLiveData(
+    () => draftRowsQuery(),
+    ['transactions', 'accounts', 'categories', 'items', 'transaction_items'],
+    [],
+    { enabled: focused },
+  );
   const { data: budgets } = useLiveData(
     () => budgetListQuery(),
     ['budgets', 'categories', 'accounts'],
@@ -204,7 +211,9 @@ export const ChatPanel = () => {
 
   const facesFor = (ids: readonly string[]): CitedFace[] =>
     ids.flatMap((id) => {
-      const row = (rows ?? []).find((entry) => entry.id === id);
+      const row = [...(rows ?? []), ...(drafts ?? [])].find(
+        (entry) => entry.id === id,
+      );
       if (!row) return [];
 
       return [
@@ -315,6 +324,7 @@ export const ChatPanel = () => {
 
   const ledgerFor = (now: Date) => ({
     rows: (rows ?? []) as never,
+    drafts: (drafts ?? []) as never,
     capped: (rows ?? []).length >= LEDGER_DEPTH,
     accounts: balancesOf(accounts ?? []),
     budgets: budgetRowsOf(now),

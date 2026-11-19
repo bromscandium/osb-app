@@ -226,6 +226,16 @@ export const transactionSummaryQuery = (limit = SUGGESTION_DEPTH) =>
     .orderBy(desc(transactions.occurredAt))
     .limit(limit);
 
+export const draftRowsQuery = () =>
+  db
+    .select(SUMMARY_COLUMNS)
+    .from(transactions)
+    .leftJoin(accounts, ON_ACCOUNT)
+    .leftJoin(categories, ON_CATEGORY)
+    .where(eq(transactions.status, 'draft'))
+    .orderBy(desc(transactions.occurredAt))
+    .limit(SUGGESTION_DEPTH);
+
 export const itemHistoryQuery = () =>
   db
     .select({
