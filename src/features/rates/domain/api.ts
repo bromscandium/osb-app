@@ -32,6 +32,16 @@ export const fetchRates = async (
   };
 };
 
+export const fetchRatesOrFree = (
+  base: string,
+  key: string | null,
+): Promise<RateTable> =>
+  fetchRates(base, key).catch((failure: unknown) => {
+    if (!key) throw failure;
+
+    return fetchRates(base);
+  });
+
 export const convert = (
   amount: number,
   from: string,
