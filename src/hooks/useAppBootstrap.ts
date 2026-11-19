@@ -25,6 +25,7 @@ import { useOpenSweep } from '@/features/banks/hooks/useOpenSweep';
 import { useWidgetAccent } from './useWidgetAccent';
 import { errorName, logger } from '@/lib/log';
 import { flushLog } from '@/lib/log/sink';
+import { readsOtherApps } from '@/lib/platform';
 import migrations from '../../drizzle/migrations';
 
 const log = logger('db');
@@ -98,7 +99,7 @@ export const useAppBootstrap = (): AppBootstrap => {
       )
       .then(() => warmFirstPage())
       .then(() => syncBackgroundTask())
-      .then(() => scanPhoneIcons())
+      .then(() => (readsOtherApps ? scanPhoneIcons() : undefined))
       .catch(() => undefined);
   }, [success, hydrateAppearance, hydrateFormatting, hydrateNavigation]);
 
