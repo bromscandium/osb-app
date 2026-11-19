@@ -574,7 +574,24 @@
       "malformed": "模型返回了无法读取的内容。",
       "unavailable": "模型当前负载过高。请稍后再试。",
       "noneAnswered": "{{model}} 和 {{fallback}} 都没有回应。请稍后再试。"
-    }
+    },
+    "apply": "应用",
+    "applied": "已应用",
+    "cancelled": "已取消",
+    "applyFailed": "无法应用",
+    "changes": {
+      "transactions": "交易",
+      "frequency": "重复",
+      "period": "周期",
+      "leftover": "结余",
+      "carried": "结转",
+      "notCarried": "不结转",
+      "newCategory": "新类别",
+      "newTag": "新标签",
+      "tag": "标签",
+      "theme": "主题"
+    },
+    "proposedCard": "检查更改并应用。"
   },
   "security": {
     "appLock": "应用锁",

@@ -580,7 +580,24 @@
       "malformed": "Model okunamayan bir yanıt verdi.",
       "unavailable": "Model şu anda aşırı yüklü. Daha sonra tekrar deneyin.",
       "noneAnswered": "Ne {{model}} ne de {{fallback}} yanıt verdi. Daha sonra tekrar deneyin."
-    }
+    },
+    "apply": "Uygula",
+    "applied": "Uygulandı",
+    "cancelled": "İptal edildi",
+    "applyFailed": "Uygulanamadı",
+    "changes": {
+      "transactions": "İşlemler",
+      "frequency": "Tekrar",
+      "period": "Dönem",
+      "leftover": "Kalan",
+      "carried": "Devreder",
+      "notCarried": "Devretmez",
+      "newCategory": "Yeni kategori",
+      "newTag": "Yeni etiket",
+      "tag": "Etiket",
+      "theme": "Tema"
+    },
+    "proposedCard": "Değişikliği kontrol et ve uygula."
   },
   "security": {
     "appLock": "Uygulama kilidi",

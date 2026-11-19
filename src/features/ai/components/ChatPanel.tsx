@@ -2,7 +2,7 @@ import { budgetName } from '@/features/budgets/domain/budget-name';
 import { useQuery } from '@tanstack/react-query';
 import { useLiveData } from '@/hooks/useLiveData';
 import { useIsFocused } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Animated,
@@ -15,7 +15,9 @@ import {
 import { useToast } from '@/components/overlays/Toast';
 import { LAYOUT } from '@/config/spacing';
 import { READY, readReady } from '@/features/ai/domain/choice';
+import { dayHeading } from '@/features/transactions/domain/grouping';
 import {
+  dayStarts,
   sendsDigest,
   type ChatMessage,
   type ChatMode,
@@ -24,6 +26,7 @@ import {
 import {
   balancesOf,
   dueRowsOf,
+  schedulesOf,
   historyOf,
   namedAccounts,
   namedCategories,
@@ -39,7 +42,7 @@ import {
 import { fillGaps } from '@/features/ai/domain/fill-gaps';
 import { writeWanted } from '@/features/ai/domain/permission';
 import { systemFor, userFor } from '@/features/ai/domain/prompt';
-import { TOOLS } from '@/features/ai/domain/tools';
+import { toolsFor } from '@/features/ai/domain/tools';
 import {
   AI_FAILURE_LABELS,
   askSteadily,
@@ -49,6 +52,7 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
   LEDGER_DEPTH,
+  draftRowsQuery,
   transactionSummaryQuery,
   createSplitTransaction,
   createTransaction,
@@ -57,6 +61,7 @@ import {
 import { newId } from '@/lib/id';
 import { nowIso } from '@/lib/time';
 import { cn } from '@/lib/cn';
+import { useAppearanceStore } from '@/store/appearance';
 import { useChatModeStore } from '@/store/chat-mode';
 import { useChatStore } from '@/store/chat';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
@@ -67,6 +72,13 @@ import type { Reply } from '../domain/tools';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import type { ProviderResult } from '@/lib/providers/types';
 import { runTool } from '../domain/tool-answers';
+import {
+  proposalFor,
+  proposedText,
+  proposes,
+  type Proposal,
+} from '../domain/proposal';
+import { useProposals } from '@/features/ai/hooks/useProposals';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readBudgets } from '@/features/budgets/domain/state';
@@ -75,9 +87,11 @@ import { useRatesStore } from '@/store/rates';
 import { type CitedFace } from '@/features/ai/components/CitedTransactions';
 import { microsFromRaw } from '@/lib/money';
 import { tagLinkQuery } from '@/lib/db/repositories/tag-links';
+import { tagListQuery } from '@/lib/db/repositories/tags';
 import { useDictation } from '@/features/ai/hooks/useDictation';
 import {
   Composer,
+  DayDivider,
   Greeting,
   ModeMenu,
   StepNote,
@@ -119,6 +133,20 @@ const TROUBLE_LABELS = {
 
 const SOFT_TROUBLE = ['nothing'];
 
+const lookOf = (held: {
+  themeMode: string;
+  accent: string;
+  saturation: string;
+  surfaceMode: string;
+}) => ({
+  theme: held.themeMode,
+  accent: held.accent,
+  saturation: held.saturation,
+  surface: held.surfaceMode,
+});
+
+const listed = <T,>(rows: readonly T[] | undefined): readonly T[] => rows ?? [];
+
 export const ChatPanel = () => {
   const { t, i18n } = useTranslation();
   const toast = useToast();
@@ -139,6 +167,12 @@ export const ChatPanel = () => {
     [],
     { enabled: focused },
   );
+  const { data: drafts } = useLiveData(
+    () => draftRowsQuery(),
+    ['transactions', 'accounts', 'categories', 'items', 'transaction_items'],
+    [],
+    { enabled: focused },
+  );
   const { data: budgets } = useLiveData(
     () => budgetListQuery(),
     ['budgets', 'categories', 'accounts'],
@@ -147,6 +181,7 @@ export const ChatPanel = () => {
     () => recurrenceListQuery(),
     ['recurrences'],
   );
+  const { data: tagRows } = useLiveData(() => tagListQuery(), ['tags']);
   const { data: tagLinks } = useLiveData(
     () => tagLinkQuery(),
     ['transaction_tags', 'tags'],
@@ -198,7 +233,9 @@ export const ChatPanel = () => {
 
   const facesFor = (ids: readonly string[]): CitedFace[] =>
     ids.flatMap((id) => {
-      const row = (rows ?? []).find((entry) => entry.id === id);
+      const row = [...(rows ?? []), ...(drafts ?? [])].find(
+        (entry) => entry.id === id,
+      );
       if (!row) return [];
 
       return [
@@ -308,13 +345,24 @@ export const ChatPanel = () => {
     }));
 
   const ledgerFor = (now: Date) => ({
-    rows: (rows ?? []) as never,
-    capped: (rows ?? []).length >= LEDGER_DEPTH,
-    accounts: balancesOf(accounts ?? []),
+    rows: listed(rows) as never,
+    drafts: listed(drafts) as never,
+    capped: listed(rows).length >= LEDGER_DEPTH,
+    accounts: balancesOf(listed(accounts)),
     budgets: budgetRowsOf(now),
-    due: dueRowsOf(recurring ?? [], baseCurrency),
+    due: dueRowsOf(listed(recurring), baseCurrency),
+    schedules: schedulesOf(listed(recurring), {
+      accounts: listed(accounts),
+      categories: listed(categories),
+      baseCurrency,
+    }),
+    labels: {
+      categories: listed(categories).map((row) => row.name),
+      tags: listed(tagRows).map((row) => row.name),
+    },
+    look: lookOf(useAppearanceStore.getState()),
     rates: table?.rates ?? {},
-    tags: tagsOf(tagLinks ?? []),
+    tags: tagsOf(listed(tagLinks)),
   });
 
   const draftFrom = (
@@ -341,12 +389,14 @@ export const ChatPanel = () => {
       context,
       failure,
       cited,
+      proposals,
     }: {
       using: ChatMode;
       question: string;
       context: EntryContext;
       failure: string | null;
       cited: readonly string[];
+      proposals: readonly Proposal[];
     },
   ) => {
     if (spoken === null) {
@@ -382,6 +432,7 @@ export const ChatPanel = () => {
       text: replyText(draft, spoken, t('ai.noAnswer')),
       draft: settles ? null : draft,
       cited: [...new Set(cited)],
+      ...(proposals.length > 0 ? { proposals } : {}),
     });
 
     if (settles) await keep(draft);
@@ -433,6 +484,7 @@ export const ChatPanel = () => {
 
     let failure: string | null = null;
     const cited: string[] = [];
+    const proposals: Proposal[] = [];
 
     setStep('thinking');
 
@@ -460,42 +512,62 @@ export const ChatPanel = () => {
     const run = (reply: Reply) => {
       if (reply.kind !== 'call') return t('ai.unknownTool');
 
-      const answer = runTool(reply.call, ledgerFor(now), {
+      const settings = {
         baseCurrency,
         uncategorised: t('categories.other'),
         today: now.toISOString().slice(0, 10),
-      });
+      };
+
+      if (proposes(reply.call.tool)) {
+        const proposal = proposalFor(
+          reply.call,
+          ledgerFor(now),
+          settings,
+          newId(),
+        );
+        if (proposal) proposals.push(proposal);
+
+        return proposedText(proposal);
+      }
+
+      const answer = runTool(reply.call, ledgerFor(now), settings);
 
       cited.push(...answer.cited);
 
       return answer.text;
     };
 
+    const settled = () => (proposals.length > 0 ? t('ai.proposedCard') : null);
+
     const spoken =
       native && talk
         ? await converseInTurns(userFor(prompt), {
             onStep: setStep,
             run,
+            settled,
             step: (turns) =>
               steady((model) =>
                 talk(state.key, model, {
                   system: systemFor(prompt),
                   turns,
                   maxTokens: MAX_TOKENS,
-                  tools: TOOLS,
+                  tools: toolsFor(asking.mode === 'read'),
                 }),
               ),
           })
         : await converse(userFor(prompt), {
             onStep: setStep,
             run,
+            settled,
             ask: (user) =>
               steady((model) =>
                 vendor.ask(state.key, model, {
                   system: systemFor(prompt),
                   user,
                   maxTokens: MAX_TOKENS,
-                  ...(sendsDigest(asking.mode) ? { tools: TOOLS } : {}),
+                  ...(sendsDigest(asking.mode)
+                    ? { tools: toolsFor(asking.mode === 'read') }
+                    : {}),
                 }),
               ),
           });
@@ -503,7 +575,14 @@ export const ChatPanel = () => {
     setBusy(false);
     setStep(null);
 
-    await settle(spoken, { using, question, context, failure, cited });
+    await settle(spoken, {
+      using,
+      question,
+      context,
+      failure,
+      cited,
+      proposals,
+    });
   };
 
   const allowOnce = (message: PermissionMessage) => {
@@ -516,6 +595,17 @@ export const ChatPanel = () => {
     forget(message.id);
     void send(message.request, 'auto', true);
   };
+
+  const shown = messages.slice(-SHOWN_MESSAGES);
+  const starts = dayStarts(shown);
+  const formatDay = dayHeading(i18n.language);
+
+  const proposing = useProposals(
+    categories ?? [],
+    accounts ?? [],
+    listed(tagRows),
+    baseCurrency,
+  );
 
   const rateTo = (from: string, to: string) => rateBetween(from, to, table);
 
@@ -538,18 +628,27 @@ export const ChatPanel = () => {
           setLanded(true);
         }}
       >
-        {messages.slice(-SHOWN_MESSAGES).map((message) => (
-          <ChatBubble
-            key={message.id}
-            message={message}
-            categories={categories ?? []}
-            accounts={accounts ?? []}
-            rateTo={rateTo}
-            facesFor={facesFor}
-            onAllowOnce={allowOnce}
-            onAlwaysAuto={alwaysAuto}
-            onKeep={(draft, messageId) => void keep(draft, messageId)}
-          />
+        {shown.map((message) => (
+          <Fragment key={message.id}>
+            {starts.has(message.id) ? (
+              <DayDivider label={formatDay(starts.get(message.id) ?? '')} />
+            ) : null}
+
+            <ChatBubble
+              message={message}
+              categories={categories ?? []}
+              accounts={accounts ?? []}
+              rateTo={rateTo}
+              facesFor={facesFor}
+              onAllowOnce={allowOnce}
+              onAlwaysAuto={alwaysAuto}
+              onKeep={(draft, messageId) => void keep(draft, messageId)}
+              onApply={(proposal, messageId) =>
+                void proposing.apply(proposal, messageId)
+              }
+              onCancel={proposing.cancel}
+            />
+          </Fragment>
         ))}
 
         {step ? <StepNote step={step} /> : null}

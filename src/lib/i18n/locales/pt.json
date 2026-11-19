@@ -586,7 +586,24 @@
       "malformed": "O modelo respondeu algo ilegível.",
       "unavailable": "O modelo está sobrecarregado agora. Tente novamente mais tarde.",
       "noneAnswered": "Nem {{model}} nem {{fallback}} responderam. Tente novamente mais tarde."
-    }
+    },
+    "apply": "Aplicar",
+    "applied": "Aplicado",
+    "cancelled": "Cancelado",
+    "applyFailed": "Não foi possível aplicar",
+    "changes": {
+      "transactions": "Transações",
+      "frequency": "Repete",
+      "period": "Período",
+      "leftover": "Sobra",
+      "carried": "Transita",
+      "notCarried": "Não transita",
+      "newCategory": "Nova categoria",
+      "newTag": "Nova etiqueta",
+      "tag": "Etiqueta",
+      "theme": "Tema"
+    },
+    "proposedCard": "Verifica a alteração e aplica-a."
   },
   "security": {
     "appLock": "Bloqueio da aplicação",

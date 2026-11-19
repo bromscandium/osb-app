@@ -11,12 +11,14 @@ import {
   type CitedFace,
 } from '@/features/ai/components/CitedTransactions';
 import { DraftParts } from '@/features/ai/components/DraftParts';
+import { ProposalCard } from '@/features/ai/components/ProposalCard';
 import type {
   AnsweredMessage,
   ChatMessage,
   PermissionMessage,
 } from '@/features/ai/domain/chat';
 import { clockOf } from '@/features/ai/domain/clock';
+import type { Proposal } from '@/features/ai/domain/proposal';
 import { missingIn, type EntryReply } from '@/features/ai/domain/entry';
 import {
   draftFaceOf,
@@ -48,6 +50,8 @@ interface Props extends Lookups {
   onAllowOnce: (message: PermissionMessage) => void;
   onAlwaysAuto: (message: PermissionMessage) => void;
   onKeep: (draft: EntryReply, messageId: string) => void;
+  onApply: (proposal: Proposal, messageId: string) => void;
+  onCancel: (proposal: Proposal, messageId: string) => void;
 }
 
 const PermissionActions = ({
@@ -176,11 +180,15 @@ const AssistantExtras = ({
   message,
   facesFor,
   onKeep,
+  onApply,
+  onCancel,
   ...lookups
 }: Lookups & {
   message: AnsweredMessage;
   facesFor: Props['facesFor'];
   onKeep: Props['onKeep'];
+  onApply: Props['onApply'];
+  onCancel: Props['onCancel'];
 }) => {
   const { i18n } = useTranslation();
   const router = useRouter();
@@ -203,6 +211,15 @@ const AssistantExtras = ({
           onKeep={onKeep}
         />
       ) : null}
+
+      {(message.proposals ?? []).map((proposal) => (
+        <ProposalCard
+          key={proposal.id}
+          proposal={proposal}
+          onApply={(held) => onApply(held, message.id)}
+          onCancel={(held) => onCancel(held, message.id)}
+        />
+      ))}
 
       {message.saved ? <SavedActions savedId={message.savedId} /> : null}
     </>
@@ -237,6 +254,8 @@ export const ChatBubble = ({
   onAllowOnce,
   onAlwaysAuto,
   onKeep,
+  onApply,
+  onCancel,
   ...lookups
 }: Props) => {
   const drafted = message.from === 'assistant' && Boolean(message.draft);
@@ -277,6 +296,8 @@ export const ChatBubble = ({
               message={message}
               facesFor={facesFor}
               onKeep={onKeep}
+              onApply={onApply}
+              onCancel={onCancel}
             />
           ) : null}
 

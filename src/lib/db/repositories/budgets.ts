@@ -29,6 +29,9 @@ export const budgetListQuery = () =>
     .leftJoin(accounts, eq(budgets.accountId, accounts.id))
     .orderBy(asc(categories.name));
 
+const rolloverOf = (values: BudgetValues) =>
+  values.rollover === undefined ? {} : { rollover: values.rollover };
+
 export interface BudgetValues {
   name: string;
   categoryId: string | null;
@@ -38,6 +41,7 @@ export interface BudgetValues {
   period: BudgetPeriod;
   startsOn: string;
   endsOn: string | null;
+  rollover?: boolean;
 }
 
 export const createBudget = async (values: BudgetValues): Promise<string> => {
@@ -53,6 +57,7 @@ export const createBudget = async (values: BudgetValues): Promise<string> => {
     period: values.period,
     startsOn: values.startsOn,
     endsOn: values.endsOn,
+    ...rolloverOf(values),
   });
 
   return id;
@@ -73,6 +78,7 @@ export const updateBudget = (
       period: values.period,
       startsOn: values.startsOn,
       endsOn: values.endsOn,
+      ...rolloverOf(values),
     })
     .where(eq(budgets.id, id));
 

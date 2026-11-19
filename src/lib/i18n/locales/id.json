@@ -574,7 +574,24 @@
       "malformed": "Model membalas dengan sesuatu yang tidak terbaca.",
       "unavailable": "Model sedang kelebihan beban. Coba lagi nanti.",
       "noneAnswered": "{{model}} maupun {{fallback}} tidak menjawab. Coba lagi nanti."
-    }
+    },
+    "apply": "Terapkan",
+    "applied": "Diterapkan",
+    "cancelled": "Dibatalkan",
+    "applyFailed": "Gagal diterapkan",
+    "changes": {
+      "transactions": "Transaksi",
+      "frequency": "Berulang",
+      "period": "Periode",
+      "leftover": "Sisa",
+      "carried": "Dibawa ke berikutnya",
+      "notCarried": "Tidak dibawa",
+      "newCategory": "Kategori baru",
+      "newTag": "Label baru",
+      "tag": "Label",
+      "theme": "Tema"
+    },
+    "proposedCard": "Periksa perubahannya lalu terapkan."
   },
   "security": {
     "appLock": "Kunci aplikasi",

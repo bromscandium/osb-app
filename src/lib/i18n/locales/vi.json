@@ -574,7 +574,24 @@
       "malformed": "Mô hình đã trả lời nội dung không đọc được.",
       "unavailable": "Mô hình hiện đang quá tải. Hãy thử lại sau.",
       "noneAnswered": "Cả {{model}} lẫn {{fallback}} đều không trả lời. Hãy thử lại sau."
-    }
+    },
+    "apply": "Áp dụng",
+    "applied": "Đã áp dụng",
+    "cancelled": "Đã hủy",
+    "applyFailed": "Không thể áp dụng",
+    "changes": {
+      "transactions": "Giao dịch",
+      "frequency": "Lặp lại",
+      "period": "Kỳ",
+      "leftover": "Phần dư",
+      "carried": "Chuyển sang kỳ sau",
+      "notCarried": "Không chuyển",
+      "newCategory": "Danh mục mới",
+      "newTag": "Thẻ mới",
+      "tag": "Thẻ",
+      "theme": "Giao diện"
+    },
+    "proposedCard": "Kiểm tra thay đổi rồi áp dụng."
   },
   "security": {
     "appLock": "Khoá ứng dụng",

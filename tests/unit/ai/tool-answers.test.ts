@@ -38,10 +38,19 @@ const settings = {
 
 const ledger = (over: Partial<Ledger> = {}): Ledger => ({
   rows: [],
+  drafts: [],
   capped: false,
   accounts: [],
   budgets: [],
   due: [],
+  schedules: [],
+  labels: { categories: [], tags: [] },
+  look: {
+    theme: 'system',
+    accent: 'teal',
+    saturation: 'normal',
+    surface: 'tinted',
+  },
   rates: {},
   tags: {},
   ...over,
@@ -57,6 +66,7 @@ const call = (overrides: Partial<ToolCall>): ToolCall => ({
   days: null,
   from: null,
   to: null,
+  args: {},
   ...overrides,
 });
 
@@ -244,7 +254,7 @@ describe('comparePeriods', () => {
 
     expect(answer).toContain('120.00 EUR');
     expect(answer).toContain('100.00 EUR');
-    expect(answer).toContain('20.00 EUR more');
+    expect(answer).toContain('20.00 EUR (20%) more');
   });
 });
 
@@ -459,5 +469,59 @@ describe('a ledger that did not fit', () => {
     );
 
     expect(answer.text).not.toContain('Only the most recent');
+  });
+});
+
+describe('listDrafts', () => {
+  it('names the account of every waiting draft and cites it', () => {
+    const answer = runTool(
+      call({ tool: 'listDrafts' }),
+      ledger({
+        drafts: [row({ id: 'd1', itemsLine: 'Silpo', accountName: 'Mono' })],
+      }),
+      settings,
+    );
+
+    expect(answer.text).toContain('Mono');
+    expect(answer.cited).toEqual(['d1']);
+  });
+
+  it('says so when nothing waits', () => {
+    expect(toolText(call({ tool: 'listDrafts' }), ledger(), settings)).toBe(
+      'No drafts.',
+    );
+  });
+});
+
+describe('walletFlow', () => {
+  it('walks the balance back from today to the start of the period', () => {
+    const text = toolText(
+      call({
+        tool: 'walletFlow',
+        account: 'cash',
+        from: '2026-08-01',
+        to: '2026-08-31',
+      }),
+      ledger({
+        accounts: [
+          { id: 'a', name: 'Cash', currency: 'EUR', balance: toMicros(100) },
+        ],
+        rows: [
+          row({ amount: toMicros(-20), occurredAt: '2026-09-02T10:00:00Z' }),
+          row({ amount: toMicros(-30), occurredAt: '2026-08-10T10:00:00Z' }),
+          row({
+            type: 'income',
+            amount: toMicros(50),
+            occurredAt: '2026-08-05T10:00:00Z',
+          }),
+        ],
+      }),
+      settings,
+    );
+
+    expect(text).toContain('at the start 100.00 EUR');
+    expect(text).toContain('came in 50.00 EUR');
+    expect(text).toContain('went out 30.00 EUR');
+    expect(text).toContain('at the end 120.00 EUR');
   });
 });

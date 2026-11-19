@@ -586,7 +586,24 @@
       "malformed": "Modelul a răspuns ceva ilizibil.",
       "unavailable": "Modelul este suprasolicitat acum. Încercați mai târziu.",
       "noneAnswered": "Nici {{model}}, nici {{fallback}} nu a răspuns. Încercați mai târziu."
-    }
+    },
+    "apply": "Aplică",
+    "applied": "Aplicat",
+    "cancelled": "Anulat",
+    "applyFailed": "Nu s-a putut aplica",
+    "changes": {
+      "transactions": "Tranzacții",
+      "frequency": "Se repetă",
+      "period": "Perioadă",
+      "leftover": "Rest",
+      "carried": "Se reportează",
+      "notCarried": "Nu se reportează",
+      "newCategory": "Categorie nouă",
+      "newTag": "Etichetă nouă",
+      "tag": "Etichetă",
+      "theme": "Temă"
+    },
+    "proposedCard": "Verifică modificarea și aplic-o."
   },
   "security": {
     "appLock": "Blocarea aplicației",

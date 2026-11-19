@@ -580,7 +580,24 @@
       "malformed": "A modell olvashatatlan választ adott.",
       "unavailable": "A modell most túlterhelt. Próbálja újra később.",
       "noneAnswered": "Sem a {{model}}, sem a {{fallback}} nem válaszolt. Próbálja újra később."
-    }
+    },
+    "apply": "Alkalmaz",
+    "applied": "Alkalmazva",
+    "cancelled": "Megszakítva",
+    "applyFailed": "Nem sikerült alkalmazni",
+    "changes": {
+      "transactions": "Tranzakciók",
+      "frequency": "Ismétlődik",
+      "period": "Időszak",
+      "leftover": "Maradék",
+      "carried": "Átvihető",
+      "notCarried": "Nem vihető át",
+      "newCategory": "Új kategória",
+      "newTag": "Új címke",
+      "tag": "Címke",
+      "theme": "Téma"
+    },
+    "proposedCard": "Nézd át a módosítást, és alkalmazd."
   },
   "security": {
     "appLock": "Alkalmazászár",

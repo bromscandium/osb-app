@@ -1,6 +1,9 @@
 import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
+import { dayOf } from '@/lib/time';
+
 import type { EntryReply } from './entry';
+import type { Proposal } from './proposal';
 
 export const chatModes = ['auto', 'read', 'write'] as const;
 export type ChatMode = (typeof chatModes)[number];
@@ -53,13 +56,14 @@ export interface AnsweredMessage {
   text: string;
   draft: EntryReply | null;
   cited?: readonly string[];
+  proposals?: readonly Proposal[];
 }
 
 export type ChatMessage =
   SaidMessage | AnsweredMessage | TroubleMessage | PermissionMessage;
 
 export const draftSummary = (draft: EntryReply): string =>
-  `${draft.type === 'income' ? '+' : draft.type === 'transfer' ? '→' : '−'}${draft.amount} ${draft.currency}`;
+  `${Math.abs(draft.amount)} ${draft.currency}`;
 
 export const AUTO_RULE = [
   'The person may be telling you about money they spent or received, or',
@@ -67,3 +71,20 @@ export const AUTO_RULE = [
   'If it is a transaction, answer with the JSON object and nothing else.',
   'If it is a question, answer it in prose from the summary.',
 ].join(' ');
+
+export const dayStarts = (
+  messages: readonly ChatMessage[],
+): ReadonlyMap<string, string> => {
+  const starts = new Map<string, string>();
+  let last: string | null = null;
+
+  for (const message of messages) {
+    if (!message.at) continue;
+
+    const day = dayOf(message.at);
+    if (day !== last) starts.set(message.id, day);
+    last = day;
+  }
+
+  return starts;
+};

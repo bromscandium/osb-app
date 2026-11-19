@@ -574,7 +574,24 @@
       "malformed": "モデルが読み取れない内容を返しました",
       "unavailable": "モデルが混み合っています。しばらくしてからお試しください。",
       "noneAnswered": "{{model}} も {{fallback}} も応答しませんでした。しばらくしてからお試しください。"
-    }
+    },
+    "apply": "適用",
+    "applied": "適用しました",
+    "cancelled": "キャンセルしました",
+    "applyFailed": "適用できませんでした",
+    "changes": {
+      "transactions": "取引",
+      "frequency": "繰り返し",
+      "period": "期間",
+      "leftover": "残り",
+      "carried": "繰り越す",
+      "notCarried": "繰り越さない",
+      "newCategory": "新しいカテゴリ",
+      "newTag": "新しいタグ",
+      "tag": "タグ",
+      "theme": "テーマ"
+    },
+    "proposedCard": "変更を確認して適用してください。"
   },
   "security": {
     "appLock": "アプリのロック",

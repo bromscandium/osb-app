@@ -134,6 +134,9 @@ export const updateAccount = async (
     .where(eq(accounts.id, id));
 };
 
+export const renameAccount = (id: string, name: string): Promise<unknown> =>
+  db.update(accounts).set({ name: name.trim() }).where(eq(accounts.id, id));
+
 export const archiveAccount = (id: string): Promise<unknown> =>
   db.update(accounts).set({ archived: true }).where(eq(accounts.id, id));
 

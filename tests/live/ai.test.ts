@@ -36,6 +36,7 @@ const row = (over: Record<string, unknown>) =>
 
 const ledger: Ledger = {
   capped: false,
+  drafts: [],
   rows: [
     row({ itemsLine: 'Pizza Day', amount: toMicros(-12) }),
     row({ itemsLine: "Domino's", amount: toMicros(-25), note: 'pizza night' }),
@@ -53,6 +54,14 @@ const ledger: Ledger = {
       spent: Number(toMicros(-90)),
     },
   ],
+  schedules: [],
+  labels: { categories: [], tags: [] },
+  look: {
+    theme: 'system',
+    accent: 'teal',
+    saturation: 'normal',
+    surface: 'tinted',
+  },
   due: [
     {
       name: 'Rent',

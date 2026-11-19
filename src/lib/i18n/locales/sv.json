@@ -580,7 +580,24 @@
       "malformed": "Modellen svarade med något oläsligt.",
       "unavailable": "Modellen är överbelastad just nu. Försök igen senare.",
       "noneAnswered": "Varken {{model}} eller {{fallback}} svarade. Försök igen senare."
-    }
+    },
+    "apply": "Verkställ",
+    "applied": "Verkställt",
+    "cancelled": "Avbrutet",
+    "applyFailed": "Kunde inte verkställas",
+    "changes": {
+      "transactions": "Transaktioner",
+      "frequency": "Upprepas",
+      "period": "Period",
+      "leftover": "Överskott",
+      "carried": "Förs över",
+      "notCarried": "Förs inte över",
+      "newCategory": "Ny kategori",
+      "newTag": "Ny etikett",
+      "tag": "Etikett",
+      "theme": "Tema"
+    },
+    "proposedCard": "Kontrollera ändringen och verkställ den."
   },
   "security": {
     "appLock": "Applås",
