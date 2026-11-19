@@ -27,6 +27,8 @@ void mock.module('@modules/osb-notices', () => ({
   openNoticeSettings: () => undefined,
   watchNoticesFrom: () => undefined,
   installedApps: () => [],
+  appIcon: () => Promise.resolve(null),
+  launchableApps: () => Promise.resolve([]),
 }));
 
 const { draftFromNotices } =
