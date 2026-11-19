@@ -592,7 +592,24 @@
       "malformed": "Model odpověděl něčím nečitelným.",
       "unavailable": "Model je teď přetížený. Zkuste to později.",
       "noneAnswered": "Neodpověděl {{model}} ani {{fallback}}. Zkuste to později."
-    }
+    },
+    "apply": "Použít",
+    "applied": "Použito",
+    "cancelled": "Zrušeno",
+    "applyFailed": "Nepodařilo se použít",
+    "changes": {
+      "transactions": "Transakce",
+      "frequency": "Opakuje se",
+      "period": "Období",
+      "leftover": "Zbytek",
+      "carried": "Převádí se",
+      "notCarried": "Nepřevádí se",
+      "newCategory": "Nová kategorie",
+      "newTag": "Nový štítek",
+      "tag": "Štítek",
+      "theme": "Motiv"
+    },
+    "proposedCard": "Zkontroluj změnu a použij ji."
   },
   "security": {
     "appLock": "Zámek aplikace",

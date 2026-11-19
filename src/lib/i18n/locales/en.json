@@ -580,7 +580,24 @@
       "malformed": "The model replied with something unreadable.",
       "unavailable": "The model is overloaded right now. Try again later.",
       "noneAnswered": "Neither {{model}} nor {{fallback}} answered. Try again later."
-    }
+    },
+    "apply": "Apply",
+    "applied": "Applied",
+    "cancelled": "Cancelled",
+    "applyFailed": "Could not apply",
+    "changes": {
+      "transactions": "Transactions",
+      "frequency": "Repeats",
+      "period": "Period",
+      "leftover": "Leftover",
+      "carried": "Carried over",
+      "notCarried": "Not carried over",
+      "newCategory": "New category",
+      "newTag": "New tag",
+      "tag": "Tag",
+      "theme": "Theme"
+    },
+    "proposedCard": "Check the change and apply it."
   },
   "security": {
     "appLock": "App lock",

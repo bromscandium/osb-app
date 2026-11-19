@@ -32,6 +32,21 @@ describe('a conversation with tools', () => {
     expect(answer).toBe('37 EUR on pizza');
   });
 
+  it('stops without another round once a change waits on a card', async () => {
+    const spy = asker([
+      '{"tool": "setBudget", "category": "Food", "amount": 400}',
+      '{"answer": "never asked"}',
+    ]);
+
+    const answer = await converse('limit food to 400', {
+      ...spy,
+      settled: () => 'Check the card',
+    });
+
+    expect(answer).toBe('Check the card');
+    expect(spy.ran).toHaveLength(1);
+  });
+
   it('hands the tool result back with the question', async () => {
     const spy = asker([
       '{"tool": "searchTransactions", "text": "pizza"}',

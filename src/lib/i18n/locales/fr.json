@@ -586,7 +586,24 @@
       "malformed": "Le modèle a répondu quelque chose d’illisible.",
       "unavailable": "Le modèle est surchargé en ce moment. Réessayez plus tard.",
       "noneAnswered": "Ni {{model}} ni {{fallback}} n’ont répondu. Réessayez plus tard."
-    }
+    },
+    "apply": "Appliquer",
+    "applied": "Appliqué",
+    "cancelled": "Annulé",
+    "applyFailed": "Impossible d’appliquer",
+    "changes": {
+      "transactions": "Opérations",
+      "frequency": "Se répète",
+      "period": "Période",
+      "leftover": "Reste",
+      "carried": "Reporté",
+      "notCarried": "Non reporté",
+      "newCategory": "Nouvelle catégorie",
+      "newTag": "Nouveau libellé",
+      "tag": "Libellé",
+      "theme": "Thème"
+    },
+    "proposedCard": "Vérifie le changement et applique-le."
   },
   "security": {
     "appLock": "Verrouillage de l’application",

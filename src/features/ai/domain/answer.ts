@@ -21,5 +21,7 @@ export const answerSystem = ({
     'Give every tool a from and a to date. When the person names no period, use the current month, from its first day to today.',
     'For questions about food, eating or groceries, call spendingBy grouped by category for the period and name the food categories it returns.',
     'When the tools return nothing that fits, say that the records hold no such spending.',
+    'Never put a minus or plus sign before an amount. Say whether money was spent, received or moved instead.',
+    'When you compare two figures, give the difference both as an amount and as a percentage.',
     `Answer in one to three short sentences, in the language with the code ${language}.`,
   ].join('\n');

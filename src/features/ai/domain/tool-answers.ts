@@ -7,6 +7,7 @@ import {
 } from '@/features/reports/domain/cash-flow';
 import { highlightsOf } from '@/features/reports/domain/highlights';
 import type { Grouping, ToolCall } from './tools';
+import { walletFlow } from './wallet-flow';
 
 export interface ToolSettings {
   baseCurrency: string;
@@ -15,6 +16,7 @@ export interface ToolSettings {
 }
 
 export interface BalanceRow {
+  id?: string;
   name: string;
   currency: string;
   balance: number;
@@ -33,6 +35,17 @@ export interface DueRow {
   currency: string;
 }
 
+export interface ScheduleRow {
+  id: string;
+  name: string;
+  amount: number;
+  type: 'expense' | 'income';
+  currency: string;
+  frequency: string;
+  accountName: string | null;
+  categoryName: string | null;
+}
+
 export interface ToolAnswer {
   text: string;
   cited: readonly string[];
@@ -40,10 +53,14 @@ export interface ToolAnswer {
 
 export interface Ledger {
   rows: readonly CategoryRow[];
+  drafts: readonly CategoryRow[];
   capped: boolean;
   accounts: readonly BalanceRow[];
   budgets: readonly BudgetRow[];
   due: readonly DueRow[];
+  schedules: readonly ScheduleRow[];
+  labels: { categories: readonly string[]; tags: readonly string[] };
+  look: { theme: string; accent: string; saturation: string; surface: string };
   rates: Readonly<Record<string, number>>;
   tags: Readonly<Record<string, readonly string[]>>;
 }
@@ -80,7 +97,7 @@ const onAccount = (row: CategoryRow, call: ToolCall): boolean =>
     .toLocaleLowerCase()
     .includes(call.account.toLocaleLowerCase());
 
-const haystack = (row: CategoryRow): string =>
+export const haystack = (row: CategoryRow): string =>
   [row.itemsLine, row.categoryName, row.note]
     .filter(Boolean)
     .join(' ')
@@ -253,13 +270,16 @@ const compared = (
   });
 
   const change = fromMicros(result.change);
+  const earlier = Math.abs(fromMicros(result.spentBefore));
+  const share =
+    earlier > 0 ? ` (${Math.round((Math.abs(change) / earlier) * 100)}%)` : '';
 
   return [
     `Spent ${money(Math.abs(fromMicros(result.spent)), settings.baseCurrency)} from ${from} to ${to}.`,
     `The period before: ${money(Math.abs(fromMicros(result.spentBefore)), settings.baseCurrency)}.`,
     change < 0
-      ? `That is ${money(Math.abs(change), settings.baseCurrency)} more.`
-      : `That is ${money(change, settings.baseCurrency)} less.`,
+      ? `That is ${money(Math.abs(change), settings.baseCurrency)}${share} more.`
+      : `That is ${money(change, settings.baseCurrency)}${share} less.`,
   ].join('\n');
 };
 
@@ -365,6 +385,23 @@ const proposed = (
   return `${touched} transactions match "${call.text}". Moving them to ${call.category} will be proposed for confirmation.`;
 };
 
+const waiting = (ledger: Ledger, settings: ToolSettings): ToolAnswer => {
+  if (ledger.drafts.length === 0) return { text: 'No drafts.', cited: [] };
+
+  return {
+    text: [
+      `${ledger.drafts.length} drafts.`,
+      ...ledger.drafts
+        .slice(0, MOST_ROWS)
+        .map(
+          (row) =>
+            `${row.occurredAt.slice(0, 10)} ${row.itemsLine ?? row.categoryName ?? row.note ?? '—'} · ${row.categoryName ?? settings.uncategorised} · ${row.accountName ?? '—'}: ${money(fromMicros(baseAmount(row, settings.baseCurrency)), settings.baseCurrency)}`,
+        ),
+    ].join('\n'),
+    cited: ledger.drafts.slice(0, MOST_CITED).map((row) => row.id),
+  };
+};
+
 export const runTool = (
   call: ToolCall,
   ledger: Ledger,
@@ -375,6 +412,8 @@ export const runTool = (
 
   if (call.tool === 'largestTransactions')
     return biggest(call, ledger, settings);
+
+  if (call.tool === 'listDrafts') return waiting(ledger, settings);
 
   return { text: spoken(call, ledger, settings), cited: [] };
 };
@@ -388,6 +427,8 @@ const balances = (ledger: Ledger): string =>
             `${row.name}: ${money(fromMicros(microsFromRaw(row.balance)), row.currency)}`,
         )
         .join('\n');
+
+const onCard = (): string => 'Shown to the person as a card to apply.';
 
 type Speaker = (
   call: ToolCall,
@@ -410,6 +451,19 @@ const SPEAKERS: Record<ToolCall['tool'], Speaker> = {
   exchangeRate: rate,
   categorise: proposed,
   setBudget: proposed,
+  listDrafts: (_call, ledger, settings) => waiting(ledger, settings).text,
+  postDrafts: onCard,
+  newRecurring: onCard,
+  editRecurring: onCard,
+  editAccount: onCard,
+  editCategory: onCard,
+  editTag: onCard,
+  addTransfer: onCard,
+  splitItems: onCard,
+  addNote: onCard,
+  editTransaction: onCard,
+  setAppearance: onCard,
+  walletFlow,
 };
 
 const spoken = (

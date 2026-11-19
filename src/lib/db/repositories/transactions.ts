@@ -226,6 +226,16 @@ export const transactionSummaryQuery = (limit = SUGGESTION_DEPTH) =>
     .orderBy(desc(transactions.occurredAt))
     .limit(limit);
 
+export const draftRowsQuery = () =>
+  db
+    .select(SUMMARY_COLUMNS)
+    .from(transactions)
+    .leftJoin(accounts, ON_ACCOUNT)
+    .leftJoin(categories, ON_CATEGORY)
+    .where(eq(transactions.status, 'draft'))
+    .orderBy(desc(transactions.occurredAt))
+    .limit(SUGGESTION_DEPTH);
+
 export const itemHistoryQuery = () =>
   db
     .select({
@@ -739,6 +749,24 @@ export const setTransactionStatus = async (
         ? eq(transactions.id, id)
         : eq(transactions.splitGroupId, group),
     );
+};
+
+export const setTransactionNote = (
+  id: string,
+  note: string,
+): Promise<unknown> =>
+  db.update(transactions).set({ note }).where(eq(transactions.id, id));
+
+export const recategorise = async (
+  ids: readonly string[],
+  categoryId: string,
+): Promise<void> => {
+  if (ids.length === 0) return;
+
+  await db
+    .update(transactions)
+    .set({ categoryId })
+    .where(inArray(transactions.id, [...ids]));
 };
 
 export const defaultOccurredAt = (): string => nowIso();

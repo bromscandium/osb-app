@@ -586,7 +586,24 @@
       "malformed": "Il modello ha risposto con qualcosa di illeggibile.",
       "unavailable": "Il modello è sovraccarico in questo momento. Riprova più tardi.",
       "noneAnswered": "Né {{model}} né {{fallback}} hanno risposto. Riprova più tardi."
-    }
+    },
+    "apply": "Applica",
+    "applied": "Applicato",
+    "cancelled": "Annullato",
+    "applyFailed": "Impossibile applicare",
+    "changes": {
+      "transactions": "Transazioni",
+      "frequency": "Si ripete",
+      "period": "Periodo",
+      "leftover": "Avanzo",
+      "carried": "Riportato",
+      "notCarried": "Non riportato",
+      "newCategory": "Nuova categoria",
+      "newTag": "Nuova etichetta",
+      "tag": "Etichetta",
+      "theme": "Tema"
+    },
+    "proposedCard": "Controlla la modifica e applicala."
   },
   "security": {
     "appLock": "Blocco dell’app",

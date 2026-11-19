@@ -13,6 +13,7 @@ const call: ToolCall = {
   days: null,
   from: null,
   to: null,
+  args: {},
 };
 
 describe('a search with no period', () => {

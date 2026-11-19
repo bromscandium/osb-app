@@ -586,7 +586,24 @@
       "malformed": "El modelo respondió algo ilegible.",
       "unavailable": "El modelo está saturado ahora mismo. Inténtalo más tarde.",
       "noneAnswered": "Ni {{model}} ni {{fallback}} respondieron. Inténtalo más tarde."
-    }
+    },
+    "apply": "Aplicar",
+    "applied": "Aplicado",
+    "cancelled": "Cancelado",
+    "applyFailed": "No se pudo aplicar",
+    "changes": {
+      "transactions": "Transacciones",
+      "frequency": "Se repite",
+      "period": "Periodo",
+      "leftover": "Sobrante",
+      "carried": "Se traslada",
+      "notCarried": "No se traslada",
+      "newCategory": "Nueva categoría",
+      "newTag": "Nueva etiqueta",
+      "tag": "Etiqueta",
+      "theme": "Tema"
+    },
+    "proposedCard": "Revisa el cambio y aplícalo."
   },
   "security": {
     "appLock": "Bloqueo de la aplicación",

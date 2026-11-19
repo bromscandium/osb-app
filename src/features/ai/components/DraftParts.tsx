@@ -5,7 +5,12 @@ import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import type { EntryPart } from '@/features/ai/domain/entry';
 import { partsLeft } from '@/features/ai/domain/entry';
-import { formatMoney, microsFromRaw, toMicros } from '@/lib/money';
+import {
+  formatMoney,
+  formatUnsigned,
+  microsFromRaw,
+  toMicros,
+} from '@/lib/money';
 
 export interface PartFace {
   accountCurrency: string | null;
@@ -71,7 +76,7 @@ const DraftPart = ({ part, face, currency, locale }: PartProps) => {
       </View>
 
       <Text tone={part.income ? 'income' : 'expense'}>
-        {formatMoney(
+        {formatUnsigned(
           signedAmount(part, face),
           face.accountCurrency ?? currency,
           { locale },

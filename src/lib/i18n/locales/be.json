@@ -592,7 +592,24 @@
       "malformed": "Мадэль адказала нечым нечытэльным.",
       "unavailable": "Мадэль зараз перагружаная. Паспрабуйце пазней.",
       "noneAnswered": "Ні {{model}}, ні {{fallback}} не адказалі. Паспрабуйце пазней."
-    }
+    },
+    "apply": "Ужыць",
+    "applied": "Ужыта",
+    "cancelled": "Скасавана",
+    "applyFailed": "Не ўдалося ўжыць",
+    "changes": {
+      "transactions": "Транзакцыі",
+      "frequency": "Паўтараецца",
+      "period": "Перыяд",
+      "leftover": "Рэшта",
+      "carried": "Пераносіцца",
+      "notCarried": "Не пераносіцца",
+      "newCategory": "Новая катэгорыя",
+      "newTag": "Новы тэг",
+      "tag": "Тэг",
+      "theme": "Тэма"
+    },
+    "proposedCard": "Правер змену і ўжыві яе."
   },
   "security": {
     "appLock": "Замок праграмы",

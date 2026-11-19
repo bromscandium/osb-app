@@ -580,7 +580,24 @@
       "malformed": "मॉडल ने कुछ अपठनीय उत्तर दिया।",
       "unavailable": "मॉडल अभी व्यस्त है। बाद में फिर कोशिश करें।",
       "noneAnswered": "न {{model}} ने उत्तर दिया, न {{fallback}} ने। बाद में फिर कोशिश करें।"
-    }
+    },
+    "apply": "लागू करें",
+    "applied": "लागू किया गया",
+    "cancelled": "रद्द किया गया",
+    "applyFailed": "लागू नहीं हो सका",
+    "changes": {
+      "transactions": "लेन-देन",
+      "frequency": "दोहराता है",
+      "period": "अवधि",
+      "leftover": "बचत",
+      "carried": "आगे जाता है",
+      "notCarried": "आगे नहीं जाता",
+      "newCategory": "नई श्रेणी",
+      "newTag": "नया टैग",
+      "tag": "टैग",
+      "theme": "थीम"
+    },
+    "proposedCard": "बदलाव जाँचें और लागू करें।"
   },
   "security": {
     "appLock": "ऐप लॉक",

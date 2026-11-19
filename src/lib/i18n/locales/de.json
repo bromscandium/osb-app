@@ -580,7 +580,24 @@
       "malformed": "Das Modell hat etwas Unlesbares geantwortet.",
       "unavailable": "Das Modell ist gerade überlastet. Später noch einmal versuchen.",
       "noneAnswered": "Weder {{model}} noch {{fallback}} hat geantwortet. Später noch einmal versuchen."
-    }
+    },
+    "apply": "Übernehmen",
+    "applied": "Übernommen",
+    "cancelled": "Abgebrochen",
+    "applyFailed": "Konnte nicht übernommen werden",
+    "changes": {
+      "transactions": "Buchungen",
+      "frequency": "Wiederholt sich",
+      "period": "Zeitraum",
+      "leftover": "Rest",
+      "carried": "Wird übertragen",
+      "notCarried": "Wird nicht übertragen",
+      "newCategory": "Neue Kategorie",
+      "newTag": "Neues Schlagwort",
+      "tag": "Schlagwort",
+      "theme": "Design"
+    },
+    "proposedCard": "Prüfe die Änderung und übernimm sie."
   },
   "security": {
     "appLock": "App-Sperre",

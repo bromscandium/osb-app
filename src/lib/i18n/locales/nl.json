@@ -580,7 +580,24 @@
       "malformed": "Het model antwoordde iets onleesbaars.",
       "unavailable": "Het model is nu overbelast. Probeer het later opnieuw.",
       "noneAnswered": "Noch {{model}} noch {{fallback}} gaf antwoord. Probeer het later opnieuw."
-    }
+    },
+    "apply": "Toepassen",
+    "applied": "Toegepast",
+    "cancelled": "Geannuleerd",
+    "applyFailed": "Toepassen mislukt",
+    "changes": {
+      "transactions": "Transacties",
+      "frequency": "Herhaalt",
+      "period": "Periode",
+      "leftover": "Restant",
+      "carried": "Wordt overgedragen",
+      "notCarried": "Wordt niet overgedragen",
+      "newCategory": "Nieuwe categorie",
+      "newTag": "Nieuw label",
+      "tag": "Label",
+      "theme": "Thema"
+    },
+    "proposedCard": "Controleer de wijziging en pas haar toe."
   },
   "security": {
     "appLock": "Appvergrendeling",
