@@ -68,6 +68,9 @@ export const ConnectionSheet = ({
   };
 
   const save = async () => {
+    if (busy) return;
+    setBusy(true);
+
     const id =
       connectionId ??
       (await connectionForInstitution(institutionId)) ??
@@ -80,6 +83,7 @@ export const ConnectionSheet = ({
 
     await writeCredentials(id, typed);
     await syncBackgroundTask();
+    setBusy(false);
     onClose();
   };
 
@@ -132,7 +136,11 @@ export const ConnectionSheet = ({
             />
           </View>
           <View className="flex-1">
-            <Button label={t('common.save')} onPress={() => void save()} />
+            <Button
+              label={t('common.save')}
+              disabled={busy}
+              onPress={() => void save()}
+            />
           </View>
         </View>
 
