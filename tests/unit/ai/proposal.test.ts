@@ -128,6 +128,47 @@ describe('proposals', () => {
     ]);
   });
 
+  it('a transfer between currencies follows the stated rate', () => {
+    const made = proposalFor(
+      call({
+        tool: 'addTransfer',
+        amount: 8300,
+        args: { from: 'mono', to: 'Cash USD', rate: 0.025, fee: 50 },
+      }),
+      ledger({
+        accounts: [
+          { name: 'Mono', currency: 'UAH', balance: 0 },
+          { name: 'Cash USD', currency: 'USD', balance: 0 },
+        ],
+      }),
+      settings,
+      'p',
+    );
+
+    expect(made?.changes.map((change) => change.after)).toEqual([
+      'Mono · 8300.00 UAH',
+      'Cash USD · 207.50 USD',
+      '1 UAH = 0.0250 USD',
+      '50.00 UAH',
+    ]);
+  });
+
+  it('a transfer between currencies without a rate makes no card', () => {
+    expect(
+      proposalFor(
+        call({ tool: 'addTransfer', amount: 10, args: { from: 'a', to: 'b' } }),
+        ledger({
+          accounts: [
+            { name: 'a', currency: 'UAH', balance: 0 },
+            { name: 'b', currency: 'USD', balance: 0 },
+          ],
+        }),
+        settings,
+        'p',
+      ),
+    ).toBeNull();
+  });
+
   it('categorise targets every matching transaction', () => {
     const made = proposalFor(
       call({ tool: 'categorise', text: 'silpo', category: 'Food' }),

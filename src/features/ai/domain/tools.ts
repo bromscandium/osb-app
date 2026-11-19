@@ -20,6 +20,7 @@ export const toolNames = [
   'editAccount',
   'editCategory',
   'editTag',
+  'addTransfer',
 ] as const;
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
@@ -278,6 +279,25 @@ export const TOOLS: readonly ToolSpec[] = [
         },
       },
       ['name'],
+    ),
+  },
+  {
+    name: 'addTransfer',
+    purpose:
+      'Move money between two accounts of the person. amount is what left the first account, in its currency. For accounts in different currencies give either received (what arrived) or rate (how much of the second currency one unit of the first bought). The person confirms it on a card.',
+    params:
+      '{"from": "Monobank", "to": "Cash USD", "amount": 8300, "rate": 0.0241, "fee": 50}',
+    parameters: shape(
+      {
+        from: ACCOUNT,
+        to: ACCOUNT,
+        amount: { type: 'number' },
+        received: { type: 'number' },
+        rate: { type: 'number' },
+        fee: { type: 'number' },
+        feeCurrency: { type: 'string' },
+      },
+      ['from', 'to', 'amount'],
     ),
   },
 ];

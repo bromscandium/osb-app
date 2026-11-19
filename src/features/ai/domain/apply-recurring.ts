@@ -1,6 +1,7 @@
 import { eq } from 'drizzle-orm';
 
 import { db, recurrences } from '@/lib/db';
+import type { RateTable } from '@/features/rates/domain/api';
 import {
   createRecurrence,
   templateAmount,
@@ -16,6 +17,7 @@ export interface NamedLookups {
   categories: readonly { id: string; name: string }[];
   accounts: readonly { id: string; name: string; currency: string }[];
   tags: readonly { id: string; name: string }[];
+  table: RateTable | null;
   baseCurrency: string;
   today: string;
 }

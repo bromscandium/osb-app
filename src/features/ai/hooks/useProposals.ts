@@ -8,6 +8,7 @@ import {
   type ProposalState,
 } from '@/features/ai/domain/proposal';
 import { useChatStore } from '@/store/chat';
+import { useRatesStore } from '@/store/rates';
 
 const mark = (messageId: string, proposalId: string, state: ProposalState) => {
   const { messages, setMessages } = useChatStore.getState();
@@ -36,6 +37,7 @@ export const useProposals = (
         categories,
         accounts: accounts.filter((account) => !account.archived),
         tags,
+        table: useRatesStore.getState().table,
         baseCurrency,
         today: new Date().toISOString().slice(0, 10),
       });

@@ -4,6 +4,7 @@ import {
 } from '@/lib/db/repositories/transactions';
 
 import { applyBudget } from './apply-budget';
+import { applyTransfer } from './apply-transfer';
 import {
   applyAccountName,
   applyCategory as applyCategoryEdit,
@@ -57,6 +58,7 @@ const APPLIERS: Partial<Record<Proposal['tool'], Applier>> = {
   editAccount: applyAccountName,
   editCategory: applyCategoryEdit,
   editTag: applyTag,
+  addTransfer: applyTransfer,
   newRecurring: applyNewSchedule,
   editRecurring: applyEditedSchedule,
   setBudget: applyBudget,
