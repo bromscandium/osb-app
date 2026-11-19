@@ -7,21 +7,21 @@ import {
   setTransactionStatus,
 } from '@/lib/db/repositories/transactions';
 
-import type { PanelCategory } from './panel';
+import {
+  applyEditedSchedule,
+  applyNewSchedule,
+  type NamedLookups,
+} from './apply-recurring';
 import type { Proposal } from './proposal';
 
-export interface ApplyLookups {
-  categories: readonly PanelCategory[];
-  baseCurrency: string;
-  today: string;
-}
+export type ApplyLookups = NamedLookups;
 
 type Applier = (proposal: Proposal, lookups: ApplyLookups) => Promise<boolean>;
 
 const categoryNamed = (
   name: string | null,
-  categories: readonly PanelCategory[],
-): PanelCategory | null => {
+  categories: readonly { id: string; name: string }[],
+): { id: string; name: string } | null => {
   if (name === null) return null;
 
   const wanted = name.toLocaleLowerCase();
@@ -79,6 +79,8 @@ const applyPosting: Applier = async ({ targets }) => {
 
 const APPLIERS: Partial<Record<Proposal['tool'], Applier>> = {
   postDrafts: applyPosting,
+  newRecurring: applyNewSchedule,
+  editRecurring: applyEditedSchedule,
   setBudget: applyBudget,
   categorise: applyCategory,
 };

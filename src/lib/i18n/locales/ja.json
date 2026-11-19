@@ -579,7 +579,8 @@
     "cancelled": "キャンセルしました",
     "applyFailed": "適用できませんでした",
     "changes": {
-      "transactions": "取引"
+      "transactions": "取引",
+      "frequency": "繰り返し"
     }
   },
   "security": {

@@ -579,7 +579,8 @@
     "cancelled": "已取消",
     "applyFailed": "无法应用",
     "changes": {
-      "transactions": "交易"
+      "transactions": "交易",
+      "frequency": "重复"
     }
   },
   "security": {

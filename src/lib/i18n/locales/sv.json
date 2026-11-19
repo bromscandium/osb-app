@@ -585,7 +585,8 @@
     "cancelled": "Avbrutet",
     "applyFailed": "Kunde inte verkställas",
     "changes": {
-      "transactions": "Transaktioner"
+      "transactions": "Transaktioner",
+      "frequency": "Upprepas"
     }
   },
   "security": {

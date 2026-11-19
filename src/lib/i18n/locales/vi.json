@@ -579,7 +579,8 @@
     "cancelled": "Đã hủy",
     "applyFailed": "Không thể áp dụng",
     "changes": {
-      "transactions": "Giao dịch"
+      "transactions": "Giao dịch",
+      "frequency": "Lặp lại"
     }
   },
   "security": {

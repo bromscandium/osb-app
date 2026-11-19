@@ -579,7 +579,8 @@
     "cancelled": "취소됨",
     "applyFailed": "적용하지 못했습니다",
     "changes": {
-      "transactions": "거래"
+      "transactions": "거래",
+      "frequency": "반복"
     }
   },
   "security": {

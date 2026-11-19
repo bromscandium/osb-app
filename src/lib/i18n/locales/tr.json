@@ -585,7 +585,8 @@
     "cancelled": "İptal edildi",
     "applyFailed": "Uygulanamadı",
     "changes": {
-      "transactions": "İşlemler"
+      "transactions": "İşlemler",
+      "frequency": "Tekrar"
     }
   },
   "security": {

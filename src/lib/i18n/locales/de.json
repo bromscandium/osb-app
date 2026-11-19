@@ -585,7 +585,8 @@
     "cancelled": "Abgebrochen",
     "applyFailed": "Konnte nicht übernommen werden",
     "changes": {
-      "transactions": "Buchungen"
+      "transactions": "Buchungen",
+      "frequency": "Wiederholt sich"
     }
   },
   "security": {

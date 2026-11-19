@@ -32,12 +32,12 @@ const ChangeRow = ({ change }: { change: ProposalChange }) => {
             tone="muted"
             style={{ textDecorationLine: 'line-through' }}
           >
-            {change.before}
+            {change.keys ? t(change.before as TranslationKey) : change.before}
           </Text>
         ) : null}
 
         <Text variant="label" tone={change.tone}>
-          {change.after}
+          {change.keys ? t(change.after as TranslationKey) : change.after}
         </Text>
       </View>
     </View>

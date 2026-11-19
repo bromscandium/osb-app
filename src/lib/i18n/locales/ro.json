@@ -591,7 +591,8 @@
     "cancelled": "Anulat",
     "applyFailed": "Nu s-a putut aplica",
     "changes": {
-      "transactions": "Tranzacții"
+      "transactions": "Tranzacții",
+      "frequency": "Se repetă"
     }
   },
   "security": {

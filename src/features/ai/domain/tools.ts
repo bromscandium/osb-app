@@ -15,6 +15,8 @@ export const toolNames = [
   'setBudget',
   'listDrafts',
   'postDrafts',
+  'newRecurring',
+  'editRecurring',
 ] as const;
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
@@ -40,6 +42,19 @@ const ACCOUNT = {
 } as const;
 
 const PERIOD = { from: DAY, to: DAY } as const;
+
+const SCHEDULE = {
+  name: { type: 'string', description: 'What the payment is called.' },
+  amount: { type: 'number', description: 'The amount, always positive.' },
+  type: { type: 'string', enum: ['expense', 'income'] },
+  frequency: {
+    type: 'string',
+    enum: ['daily', 'weekly', 'monthly', 'yearly'],
+  },
+  startsOn: DAY,
+  account: ACCOUNT,
+  category: { type: 'string', description: 'A category name.' },
+} as const;
 
 const shape = (
   properties: ToolParameters['properties'],
@@ -195,6 +210,21 @@ export const TOOLS: readonly ToolSpec[] = [
       },
     }),
   },
+  {
+    name: 'newRecurring',
+    purpose:
+      'Create a recurring payment. Call it only when the person says in their own words that it is a new recurring payment (for example "нова регулярка"); a plain "add" is a single transaction. The person confirms it on a card.',
+    params:
+      '{"name": "Netflix", "amount": 349, "type": "expense", "frequency": "monthly", "startsOn": "2026-12-13", "account": "Monobank", "category": "Subscriptions"}',
+    parameters: shape(SCHEDULE, ['name', 'amount', 'frequency']),
+  },
+  {
+    name: 'editRecurring',
+    purpose:
+      'Change a recurring payment found by its name. Call it only when the person says they are changing a recurring payment (for example "зміни регулярку"). Pass only what changes. The person confirms it on a card.',
+    params: '{"name": "Spotify", "amount": 229}',
+    parameters: shape(SCHEDULE, ['name']),
+  },
 ];
 
 export interface ToolCall {
@@ -207,6 +237,7 @@ export interface ToolCall {
   days: number | null;
   from: string | null;
   to: string | null;
+  args: Readonly<Record<string, unknown>>;
 }
 
 export type Reply =
@@ -291,6 +322,7 @@ export const readReply = (reply: string): Reply => {
       days: asCount(record.days),
       from: asDay(record.from),
       to: asDay(record.to),
+      args: record,
     },
   };
 };

@@ -24,6 +24,7 @@ import {
 import {
   balancesOf,
   dueRowsOf,
+  schedulesOf,
   historyOf,
   namedAccounts,
   namedCategories,
@@ -125,6 +126,8 @@ const TROUBLE_LABELS = {
 } as const;
 
 const SOFT_TROUBLE = ['nothing'];
+
+const listed = <T,>(rows: readonly T[] | undefined): readonly T[] => rows ?? [];
 
 export const ChatPanel = () => {
   const { t, i18n } = useTranslation();
@@ -323,14 +326,19 @@ export const ChatPanel = () => {
     }));
 
   const ledgerFor = (now: Date) => ({
-    rows: (rows ?? []) as never,
-    drafts: (drafts ?? []) as never,
-    capped: (rows ?? []).length >= LEDGER_DEPTH,
-    accounts: balancesOf(accounts ?? []),
+    rows: listed(rows) as never,
+    drafts: listed(drafts) as never,
+    capped: listed(rows).length >= LEDGER_DEPTH,
+    accounts: balancesOf(listed(accounts)),
     budgets: budgetRowsOf(now),
-    due: dueRowsOf(recurring ?? [], baseCurrency),
+    due: dueRowsOf(listed(recurring), baseCurrency),
+    schedules: schedulesOf(listed(recurring), {
+      accounts: listed(accounts),
+      categories: listed(categories),
+      baseCurrency,
+    }),
     rates: table?.rates ?? {},
-    tags: tagsOf(tagLinks ?? []),
+    tags: tagsOf(listed(tagLinks)),
   });
 
   const draftFrom = (
@@ -558,7 +566,11 @@ export const ChatPanel = () => {
     void send(message.request, 'auto', true);
   };
 
-  const proposing = useProposals(categories ?? [], baseCurrency);
+  const proposing = useProposals(
+    categories ?? [],
+    accounts ?? [],
+    baseCurrency,
+  );
 
   const rateTo = (from: string, to: string) => rateBetween(from, to, table);
 

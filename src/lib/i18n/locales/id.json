@@ -579,7 +579,8 @@
     "cancelled": "Dibatalkan",
     "applyFailed": "Gagal diterapkan",
     "changes": {
-      "transactions": "Transaksi"
+      "transactions": "Transaksi",
+      "frequency": "Berulang"
     }
   },
   "security": {

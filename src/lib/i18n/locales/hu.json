@@ -585,7 +585,8 @@
     "cancelled": "Megszakítva",
     "applyFailed": "Nem sikerült alkalmazni",
     "changes": {
-      "transactions": "Tranzakciók"
+      "transactions": "Tranzakciók",
+      "frequency": "Ismétlődik"
     }
   },
   "security": {

@@ -585,7 +585,8 @@
     "cancelled": "გაუქმებულია",
     "applyFailed": "ვერ გამოიყენა",
     "changes": {
-      "transactions": "ტრანზაქციები"
+      "transactions": "ტრანზაქციები",
+      "frequency": "მეორდება"
     }
   },
   "security": {

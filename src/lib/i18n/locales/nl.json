@@ -585,7 +585,8 @@
     "cancelled": "Geannuleerd",
     "applyFailed": "Toepassen mislukt",
     "changes": {
-      "transactions": "Transacties"
+      "transactions": "Transacties",
+      "frequency": "Herhaalt"
     }
   },
   "security": {

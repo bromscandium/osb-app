@@ -33,6 +33,17 @@ export interface DueRow {
   currency: string;
 }
 
+export interface ScheduleRow {
+  id: string;
+  name: string;
+  amount: number;
+  type: 'expense' | 'income';
+  currency: string;
+  frequency: string;
+  accountName: string | null;
+  categoryName: string | null;
+}
+
 export interface ToolAnswer {
   text: string;
   cited: readonly string[];
@@ -45,6 +56,7 @@ export interface Ledger {
   accounts: readonly BalanceRow[];
   budgets: readonly BudgetRow[];
   due: readonly DueRow[];
+  schedules: readonly ScheduleRow[];
   rates: Readonly<Record<string, number>>;
   tags: Readonly<Record<string, readonly string[]>>;
 }
@@ -434,6 +446,8 @@ const SPEAKERS: Record<ToolCall['tool'], Speaker> = {
   setBudget: proposed,
   listDrafts: (_call, ledger, settings) => waiting(ledger, settings).text,
   postDrafts: onCard,
+  newRecurring: onCard,
+  editRecurring: onCard,
 };
 
 const spoken = (

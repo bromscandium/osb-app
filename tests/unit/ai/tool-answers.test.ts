@@ -43,6 +43,7 @@ const ledger = (over: Partial<Ledger> = {}): Ledger => ({
   accounts: [],
   budgets: [],
   due: [],
+  schedules: [],
   rates: {},
   tags: {},
   ...over,
@@ -58,6 +59,7 @@ const call = (overrides: Partial<ToolCall>): ToolCall => ({
   days: null,
   from: null,
   to: null,
+  args: {},
   ...overrides,
 });
 

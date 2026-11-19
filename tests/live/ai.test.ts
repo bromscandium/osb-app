@@ -54,6 +54,7 @@ const ledger: Ledger = {
       spent: Number(toMicros(-90)),
     },
   ],
+  schedules: [],
   due: [
     {
       name: 'Rent',

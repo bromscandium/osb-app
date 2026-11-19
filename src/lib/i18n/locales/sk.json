@@ -597,7 +597,8 @@
     "cancelled": "Zrušené",
     "applyFailed": "Nepodarilo sa použiť",
     "changes": {
-      "transactions": "Transakcie"
+      "transactions": "Transakcie",
+      "frequency": "Opakuje sa"
     }
   },
   "security": {

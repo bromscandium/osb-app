@@ -93,12 +93,23 @@ describe('dueRowsOf', () => {
       dueRowsOf(
         [
           {
+            id: 'r',
             template: { note: 'Rent', amount: -500, currency: 'EUR' },
             frequency: 'monthly',
             nextRunAt: '2026-04-01',
           },
-          { template: {}, frequency: 'weekly', nextRunAt: '2026-03-08' },
-          { template: { note: 'Gone' }, frequency: 'daily', nextRunAt: null },
+          {
+            id: 'r',
+            template: {},
+            frequency: 'weekly',
+            nextRunAt: '2026-03-08',
+          },
+          {
+            id: 'r',
+            template: { note: 'Gone' },
+            frequency: 'daily',
+            nextRunAt: null,
+          },
         ],
         'UAH',
       ),

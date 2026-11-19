@@ -33,6 +33,7 @@ const ledger = (over: Partial<Ledger>): Ledger => ({
   accounts: [],
   budgets: [],
   due: [],
+  schedules: [],
   rates: {},
   tags: {},
   ...over,
@@ -48,6 +49,7 @@ const call = (overrides: Partial<ToolCall>): ToolCall => ({
   days: null,
   from: null,
   to: null,
+  args: {},
   ...overrides,
 });
 
@@ -109,5 +111,55 @@ describe('proposals', () => {
     expect(
       proposalFor(call({ tool: 'postDrafts' }), ledger({}), settings, 'p'),
     ).toBeNull();
+  });
+
+  it('a new recurring payment shows its amount and how often', () => {
+    const made = proposalFor(
+      call({
+        tool: 'newRecurring',
+        args: { name: 'Netflix', amount: 349, frequency: 'monthly' },
+      }),
+      ledger({}),
+      settings,
+      'p',
+    );
+
+    expect(made?.title).toBe('Netflix');
+    expect(made?.changes.map((change) => change.after)).toEqual([
+      '349.00 EUR',
+      'recurring.frequencies.monthly',
+    ]);
+  });
+
+  it('editing a recurring payment shows only what changes', () => {
+    const made = proposalFor(
+      call({ tool: 'editRecurring', args: { name: 'spotify', amount: 229 } }),
+      ledger({
+        schedules: [
+          {
+            id: 's',
+            name: 'Spotify',
+            amount: 199,
+            type: 'expense',
+            currency: 'UAH',
+            frequency: 'monthly',
+            accountName: 'Mono',
+            categoryName: null,
+          },
+        ],
+      }),
+      settings,
+      'p',
+    );
+
+    expect(made?.targets).toEqual(['s']);
+    expect(made?.changes).toEqual([
+      {
+        label: 'budgets.amount',
+        before: '199.00 UAH',
+        after: '229.00 UAH',
+        tone: 'expense',
+      },
+    ]);
   });
 });

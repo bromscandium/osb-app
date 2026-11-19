@@ -597,7 +597,8 @@
     "cancelled": "Скасовано",
     "applyFailed": "Не вдалося застосувати",
     "changes": {
-      "transactions": "Транзакції"
+      "transactions": "Транзакції",
+      "frequency": "Повторюється"
     }
   },
   "security": {

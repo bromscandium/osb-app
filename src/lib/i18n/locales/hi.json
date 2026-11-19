@@ -585,7 +585,8 @@
     "cancelled": "रद्द किया गया",
     "applyFailed": "लागू नहीं हो सका",
     "changes": {
-      "transactions": "लेन-देन"
+      "transactions": "लेन-देन",
+      "frequency": "दोहराता है"
     }
   },
   "security": {

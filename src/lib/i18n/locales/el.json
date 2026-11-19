@@ -585,7 +585,8 @@
     "cancelled": "Ακυρώθηκε",
     "applyFailed": "Δεν ήταν δυνατή η εφαρμογή",
     "changes": {
-      "transactions": "Συναλλαγές"
+      "transactions": "Συναλλαγές",
+      "frequency": "Επαναλαμβάνεται"
     }
   },
   "security": {

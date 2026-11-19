@@ -591,7 +591,8 @@
     "cancelled": "Cancelado",
     "applyFailed": "No se pudo aplicar",
     "changes": {
-      "transactions": "Transacciones"
+      "transactions": "Transacciones",
+      "frequency": "Se repite"
     }
   },
   "security": {

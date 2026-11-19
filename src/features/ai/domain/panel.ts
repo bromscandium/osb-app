@@ -7,7 +7,8 @@ import type { Micros } from '@/lib/money';
 import type { TransactionType } from '@/lib/db/schema/transactions';
 import { draftSummary, type ChatMessage } from './chat';
 import type { EntryPart, EntryReply, NamedThing } from './entry';
-import type { BalanceRow, DueRow } from './tool-answers';
+import { fromMicros, microsFromRaw } from '@/lib/money';
+import type { BalanceRow, DueRow, ScheduleRow } from './tool-answers';
 
 export interface PanelCategory {
   id: string;
@@ -26,6 +27,7 @@ export interface PanelAccount extends BalanceInput {
 }
 
 export interface PanelRecurrence {
+  id: string;
   template: unknown;
   frequency: string;
   nextRunAt: string | null;
@@ -130,6 +132,39 @@ export const dueRowsOf = (
   recurring
     .filter((entry) => entry.nextRunAt)
     .map((entry) => dueOf(entry, baseCurrency));
+
+interface HeldTemplate {
+  type?: string;
+  note?: string | null;
+  itemsLine?: string | null;
+  amount?: number;
+  currency?: string;
+  accountId?: string;
+  categoryId?: string | null;
+}
+
+export const schedulesOf = (
+  recurring: readonly PanelRecurrence[],
+  names: {
+    accounts: readonly { id: string; name: string }[];
+    categories: readonly { id: string; name: string }[];
+    baseCurrency: string;
+  },
+): ScheduleRow[] =>
+  recurring.map((entry) => {
+    const template = entry.template as HeldTemplate;
+
+    return {
+      id: entry.id,
+      name: template.note ?? template.itemsLine ?? entry.frequency,
+      amount: Math.abs(fromMicros(microsFromRaw(Number(template.amount ?? 0)))),
+      type: template.type === 'income' ? 'income' : 'expense',
+      currency: template.currency ?? names.baseCurrency,
+      frequency: entry.frequency,
+      accountName: nameIn(names.accounts, template.accountId ?? null),
+      categoryName: nameIn(names.categories, template.categoryId ?? null),
+    };
+  });
 
 export const tagsOf = (
   links: readonly PanelTagLink[],
