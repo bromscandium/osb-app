@@ -579,7 +579,11 @@
       "malformed": "Het model antwoordde iets onleesbaars.",
       "unavailable": "Het model is nu overbelast. Probeer het later opnieuw.",
       "noneAnswered": "Noch {{model}} noch {{fallback}} gaf antwoord. Probeer het later opnieuw."
-    }
+    },
+    "apply": "Toepassen",
+    "applied": "Toegepast",
+    "cancelled": "Geannuleerd",
+    "applyFailed": "Toepassen mislukt"
   },
   "security": {
     "appLock": "Appvergrendeling",

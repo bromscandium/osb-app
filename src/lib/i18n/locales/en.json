@@ -579,7 +579,11 @@
       "malformed": "The model replied with something unreadable.",
       "unavailable": "The model is overloaded right now. Try again later.",
       "noneAnswered": "Neither {{model}} nor {{fallback}} answered. Try again later."
-    }
+    },
+    "apply": "Apply",
+    "applied": "Applied",
+    "cancelled": "Cancelled",
+    "applyFailed": "Could not apply"
   },
   "security": {
     "appLock": "App lock",

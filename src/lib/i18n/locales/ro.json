@@ -585,7 +585,11 @@
       "malformed": "Modelul a răspuns ceva ilizibil.",
       "unavailable": "Modelul este suprasolicitat acum. Încercați mai târziu.",
       "noneAnswered": "Nici {{model}}, nici {{fallback}} nu a răspuns. Încercați mai târziu."
-    }
+    },
+    "apply": "Aplică",
+    "applied": "Aplicat",
+    "cancelled": "Anulat",
+    "applyFailed": "Nu s-a putut aplica"
   },
   "security": {
     "appLock": "Blocarea aplicației",

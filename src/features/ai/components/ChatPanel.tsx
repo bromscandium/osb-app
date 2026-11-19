@@ -67,6 +67,13 @@ import type { Reply } from '../domain/tools';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import type { ProviderResult } from '@/lib/providers/types';
 import { runTool } from '../domain/tool-answers';
+import {
+  proposalFor,
+  proposedText,
+  proposes,
+  type Proposal,
+} from '../domain/proposal';
+import { useProposals } from '@/features/ai/hooks/useProposals';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readBudgets } from '@/features/budgets/domain/state';
@@ -340,12 +347,14 @@ export const ChatPanel = () => {
       context,
       failure,
       cited,
+      proposals,
     }: {
       using: ChatMode;
       question: string;
       context: EntryContext;
       failure: string | null;
       cited: readonly string[];
+      proposals: readonly Proposal[];
     },
   ) => {
     if (spoken === null) {
@@ -381,6 +390,7 @@ export const ChatPanel = () => {
       text: replyText(draft, spoken, t('ai.noAnswer')),
       draft: settles ? null : draft,
       cited: [...new Set(cited)],
+      ...(proposals.length > 0 ? { proposals } : {}),
     });
 
     if (settles) await keep(draft);
@@ -432,6 +442,7 @@ export const ChatPanel = () => {
 
     let failure: string | null = null;
     const cited: string[] = [];
+    const proposals: Proposal[] = [];
 
     setStep('thinking');
 
@@ -459,11 +470,25 @@ export const ChatPanel = () => {
     const run = (reply: Reply) => {
       if (reply.kind !== 'call') return t('ai.unknownTool');
 
-      const answer = runTool(reply.call, ledgerFor(now), {
+      const settings = {
         baseCurrency,
         uncategorised: t('categories.other'),
         today: now.toISOString().slice(0, 10),
-      });
+      };
+
+      if (proposes(reply.call.tool)) {
+        const proposal = proposalFor(
+          reply.call,
+          ledgerFor(now),
+          settings,
+          newId(),
+        );
+        if (proposal) proposals.push(proposal);
+
+        return proposedText(proposal);
+      }
+
+      const answer = runTool(reply.call, ledgerFor(now), settings);
 
       cited.push(...answer.cited);
 
@@ -502,7 +527,14 @@ export const ChatPanel = () => {
     setBusy(false);
     setStep(null);
 
-    await settle(spoken, { using, question, context, failure, cited });
+    await settle(spoken, {
+      using,
+      question,
+      context,
+      failure,
+      cited,
+      proposals,
+    });
   };
 
   const allowOnce = (message: PermissionMessage) => {
@@ -515,6 +547,8 @@ export const ChatPanel = () => {
     forget(message.id);
     void send(message.request, 'auto', true);
   };
+
+  const proposing = useProposals(categories ?? [], baseCurrency);
 
   const rateTo = (from: string, to: string) => rateBetween(from, to, table);
 
@@ -548,6 +582,10 @@ export const ChatPanel = () => {
             onAllowOnce={allowOnce}
             onAlwaysAuto={alwaysAuto}
             onKeep={(draft, messageId) => void keep(draft, messageId)}
+            onApply={(proposal, messageId) =>
+              void proposing.apply(proposal, messageId)
+            }
+            onCancel={proposing.cancel}
           />
         ))}
 

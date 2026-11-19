@@ -585,7 +585,11 @@
       "malformed": "El modelo respondió algo ilegible.",
       "unavailable": "El modelo está saturado ahora mismo. Inténtalo más tarde.",
       "noneAnswered": "Ni {{model}} ni {{fallback}} respondieron. Inténtalo más tarde."
-    }
+    },
+    "apply": "Aplicar",
+    "applied": "Aplicado",
+    "cancelled": "Cancelado",
+    "applyFailed": "No se pudo aplicar"
   },
   "security": {
     "appLock": "Bloqueo de la aplicación",

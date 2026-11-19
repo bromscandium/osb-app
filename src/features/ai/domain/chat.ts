@@ -1,6 +1,7 @@
 import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import type { EntryReply } from './entry';
+import type { Proposal } from './proposal';
 
 export const chatModes = ['auto', 'read', 'write'] as const;
 export type ChatMode = (typeof chatModes)[number];
@@ -53,6 +54,7 @@ export interface AnsweredMessage {
   text: string;
   draft: EntryReply | null;
   cited?: readonly string[];
+  proposals?: readonly Proposal[];
 }
 
 export type ChatMessage =

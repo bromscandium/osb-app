@@ -585,7 +585,11 @@
       "malformed": "Il modello ha risposto con qualcosa di illeggibile.",
       "unavailable": "Il modello è sovraccarico in questo momento. Riprova più tardi.",
       "noneAnswered": "Né {{model}} né {{fallback}} hanno risposto. Riprova più tardi."
-    }
+    },
+    "apply": "Applica",
+    "applied": "Applicato",
+    "cancelled": "Annullato",
+    "applyFailed": "Impossibile applicare"
   },
   "security": {
     "appLock": "Blocco dell’app",

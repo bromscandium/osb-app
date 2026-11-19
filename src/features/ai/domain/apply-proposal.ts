@@ -1,0 +1,71 @@
+import { eq } from 'drizzle-orm';
+
+import { budgets, db } from '@/lib/db';
+import { createBudget, updateBudget } from '@/lib/db/repositories/budgets';
+
+import type { PanelCategory } from './panel';
+import type { Proposal } from './proposal';
+
+export interface ApplyLookups {
+  categories: readonly PanelCategory[];
+  baseCurrency: string;
+  today: string;
+}
+
+type Applier = (proposal: Proposal, lookups: ApplyLookups) => Promise<boolean>;
+
+const categoryNamed = (
+  name: string | null,
+  categories: readonly PanelCategory[],
+): PanelCategory | null => {
+  if (name === null) return null;
+
+  const wanted = name.toLocaleLowerCase();
+
+  return (
+    categories.find(
+      (category) => category.name.toLocaleLowerCase() === wanted,
+    ) ?? null
+  );
+};
+
+const applyBudget: Applier = async ({ call }, lookups) => {
+  const category = categoryNamed(call.category, lookups.categories);
+  if (!category || call.amount === null) return false;
+
+  const values = {
+    name: category.name,
+    categoryId: category.id,
+    accountId: null,
+    amount: Math.abs(call.amount),
+    currency: lookups.baseCurrency,
+    period: 'monthly' as const,
+    startsOn: `${lookups.today.slice(0, 7)}-01`,
+    endsOn: null,
+  };
+
+  const [held] = await db
+    .select({ id: budgets.id })
+    .from(budgets)
+    .where(eq(budgets.categoryId, category.id))
+    .limit(1);
+
+  if (held) await updateBudget(held.id, values);
+  else await createBudget(values);
+
+  return true;
+};
+
+const APPLIERS: Partial<Record<Proposal['tool'], Applier>> = {
+  setBudget: applyBudget,
+};
+
+export const applyProposal = async (
+  proposal: Proposal,
+  lookups: ApplyLookups,
+): Promise<boolean> => {
+  const applier = APPLIERS[proposal.tool];
+  if (!applier) return false;
+
+  return applier(proposal, lookups).catch(() => false);
+};

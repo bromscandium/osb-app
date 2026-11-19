@@ -573,7 +573,11 @@
       "malformed": "Model membalas dengan sesuatu yang tidak terbaca.",
       "unavailable": "Model sedang kelebihan beban. Coba lagi nanti.",
       "noneAnswered": "{{model}} maupun {{fallback}} tidak menjawab. Coba lagi nanti."
-    }
+    },
+    "apply": "Terapkan",
+    "applied": "Diterapkan",
+    "cancelled": "Dibatalkan",
+    "applyFailed": "Gagal diterapkan"
   },
   "security": {
     "appLock": "Kunci aplikasi",

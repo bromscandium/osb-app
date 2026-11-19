@@ -573,7 +573,11 @@
       "malformed": "Mô hình đã trả lời nội dung không đọc được.",
       "unavailable": "Mô hình hiện đang quá tải. Hãy thử lại sau.",
       "noneAnswered": "Cả {{model}} lẫn {{fallback}} đều không trả lời. Hãy thử lại sau."
-    }
+    },
+    "apply": "Áp dụng",
+    "applied": "Đã áp dụng",
+    "cancelled": "Đã hủy",
+    "applyFailed": "Không thể áp dụng"
   },
   "security": {
     "appLock": "Khoá ứng dụng",

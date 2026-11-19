@@ -579,7 +579,11 @@
       "malformed": "A modell olvashatatlan választ adott.",
       "unavailable": "A modell most túlterhelt. Próbálja újra később.",
       "noneAnswered": "Sem a {{model}}, sem a {{fallback}} nem válaszolt. Próbálja újra később."
-    }
+    },
+    "apply": "Alkalmaz",
+    "applied": "Alkalmazva",
+    "cancelled": "Megszakítva",
+    "applyFailed": "Nem sikerült alkalmazni"
   },
   "security": {
     "appLock": "Alkalmazászár",

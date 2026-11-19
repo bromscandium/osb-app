@@ -573,7 +573,11 @@
       "malformed": "모델이 읽을 수 없는 응답을 보냈습니다.",
       "unavailable": "모델이 지금 과부하 상태입니다. 나중에 다시 시도하세요.",
       "noneAnswered": "{{model}}와 {{fallback}} 모두 응답하지 않았습니다. 나중에 다시 시도하세요."
-    }
+    },
+    "apply": "적용",
+    "applied": "적용됨",
+    "cancelled": "취소됨",
+    "applyFailed": "적용하지 못했습니다"
   },
   "security": {
     "appLock": "앱 잠금",

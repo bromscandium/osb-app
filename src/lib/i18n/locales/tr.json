@@ -579,7 +579,11 @@
       "malformed": "Model okunamayan bir yanıt verdi.",
       "unavailable": "Model şu anda aşırı yüklü. Daha sonra tekrar deneyin.",
       "noneAnswered": "Ne {{model}} ne de {{fallback}} yanıt verdi. Daha sonra tekrar deneyin."
-    }
+    },
+    "apply": "Uygula",
+    "applied": "Uygulandı",
+    "cancelled": "İptal edildi",
+    "applyFailed": "Uygulanamadı"
   },
   "security": {
     "appLock": "Uygulama kilidi",

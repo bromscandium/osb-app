@@ -573,7 +573,11 @@
       "malformed": "モデルが読み取れない内容を返しました",
       "unavailable": "モデルが混み合っています。しばらくしてからお試しください。",
       "noneAnswered": "{{model}} も {{fallback}} も応答しませんでした。しばらくしてからお試しください。"
-    }
+    },
+    "apply": "適用",
+    "applied": "適用しました",
+    "cancelled": "キャンセルしました",
+    "applyFailed": "適用できませんでした"
   },
   "security": {
     "appLock": "アプリのロック",

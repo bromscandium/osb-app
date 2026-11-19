@@ -591,7 +591,11 @@
       "malformed": "Model odpowiedział czymś nieczytelnym.",
       "unavailable": "Model jest teraz przeciążony. Spróbuj później.",
       "noneAnswered": "Ani {{model}}, ani {{fallback}} nie odpowiedział. Spróbuj później."
-    }
+    },
+    "apply": "Zastosuj",
+    "applied": "Zastosowano",
+    "cancelled": "Anulowano",
+    "applyFailed": "Nie udało się zastosować"
   },
   "security": {
     "appLock": "Blokada aplikacji",
