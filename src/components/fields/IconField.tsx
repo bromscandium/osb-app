@@ -6,7 +6,12 @@ import type { PhoneApp } from '@modules/osb-notices';
 
 import { TabStrip } from '@/components/choice/TabStrip';
 import { IconButton } from '@/components/ui/IconButton';
-import { isPhoneIcon, phoneIconUri, phoneIconValue } from '@/lib/phone-icons';
+import {
+  isPhoneIcon,
+  phoneIconReady,
+  phoneIconUri,
+  phoneIconValue,
+} from '@/lib/phone-icons';
 import { usePhoneApps } from '@/hooks/usePhoneApps';
 
 import { Icon } from '@/components/icons/Icon';
@@ -160,7 +165,7 @@ const IconPreview = ({
   label: string;
 }) => (
   <>
-    {isPhoneIcon(value) ? (
+    {phoneIconReady(value) ? (
       <Image
         source={{ uri: phoneIconUri(value ?? '') }}
         style={[PREVIEW, { borderWidth: 2, borderColor: color }]}
