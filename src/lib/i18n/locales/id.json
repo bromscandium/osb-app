@@ -577,7 +577,10 @@
     "apply": "Terapkan",
     "applied": "Diterapkan",
     "cancelled": "Dibatalkan",
-    "applyFailed": "Gagal diterapkan"
+    "applyFailed": "Gagal diterapkan",
+    "changes": {
+      "transactions": "Transaksi"
+    }
   },
   "security": {
     "appLock": "Kunci aplikasi",

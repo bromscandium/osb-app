@@ -589,7 +589,10 @@
     "apply": "Aplicar",
     "applied": "Aplicado",
     "cancelled": "Cancelado",
-    "applyFailed": "Não foi possível aplicar"
+    "applyFailed": "Não foi possível aplicar",
+    "changes": {
+      "transactions": "Transações"
+    }
   },
   "security": {
     "appLock": "Bloqueio da aplicação",

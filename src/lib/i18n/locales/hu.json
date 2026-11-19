@@ -583,7 +583,10 @@
     "apply": "Alkalmaz",
     "applied": "Alkalmazva",
     "cancelled": "Megszakítva",
-    "applyFailed": "Nem sikerült alkalmazni"
+    "applyFailed": "Nem sikerült alkalmazni",
+    "changes": {
+      "transactions": "Tranzakciók"
+    }
   },
   "security": {
     "appLock": "Alkalmazászár",

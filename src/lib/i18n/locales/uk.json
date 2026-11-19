@@ -595,7 +595,10 @@
     "apply": "Застосувати",
     "applied": "Застосовано",
     "cancelled": "Скасовано",
-    "applyFailed": "Не вдалося застосувати"
+    "applyFailed": "Не вдалося застосувати",
+    "changes": {
+      "transactions": "Транзакції"
+    }
   },
   "security": {
     "appLock": "Блокування застосунку",

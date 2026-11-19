@@ -583,7 +583,10 @@
     "apply": "Toepassen",
     "applied": "Toegepast",
     "cancelled": "Geannuleerd",
-    "applyFailed": "Toepassen mislukt"
+    "applyFailed": "Toepassen mislukt",
+    "changes": {
+      "transactions": "Transacties"
+    }
   },
   "security": {
     "appLock": "Appvergrendeling",

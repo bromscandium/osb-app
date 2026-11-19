@@ -583,7 +583,10 @@
     "apply": "Εφαρμογή",
     "applied": "Εφαρμόστηκε",
     "cancelled": "Ακυρώθηκε",
-    "applyFailed": "Δεν ήταν δυνατή η εφαρμογή"
+    "applyFailed": "Δεν ήταν δυνατή η εφαρμογή",
+    "changes": {
+      "transactions": "Συναλλαγές"
+    }
   },
   "security": {
     "appLock": "Κλείδωμα εφαρμογής",

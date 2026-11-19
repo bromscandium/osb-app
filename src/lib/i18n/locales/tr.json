@@ -583,7 +583,10 @@
     "apply": "Uygula",
     "applied": "Uygulandı",
     "cancelled": "İptal edildi",
-    "applyFailed": "Uygulanamadı"
+    "applyFailed": "Uygulanamadı",
+    "changes": {
+      "transactions": "İşlemler"
+    }
   },
   "security": {
     "appLock": "Uygulama kilidi",

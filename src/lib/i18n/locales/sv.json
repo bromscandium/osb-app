@@ -583,7 +583,10 @@
     "apply": "Verkställ",
     "applied": "Verkställt",
     "cancelled": "Avbrutet",
-    "applyFailed": "Kunde inte verkställas"
+    "applyFailed": "Kunde inte verkställas",
+    "changes": {
+      "transactions": "Transaktioner"
+    }
   },
   "security": {
     "appLock": "Applås",

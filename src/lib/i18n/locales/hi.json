@@ -583,7 +583,10 @@
     "apply": "लागू करें",
     "applied": "लागू किया गया",
     "cancelled": "रद्द किया गया",
-    "applyFailed": "लागू नहीं हो सका"
+    "applyFailed": "लागू नहीं हो सका",
+    "changes": {
+      "transactions": "लेन-देन"
+    }
   },
   "security": {
     "appLock": "ऐप लॉक",

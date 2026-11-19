@@ -583,7 +583,10 @@
     "apply": "Übernehmen",
     "applied": "Übernommen",
     "cancelled": "Abgebrochen",
-    "applyFailed": "Konnte nicht übernommen werden"
+    "applyFailed": "Konnte nicht übernommen werden",
+    "changes": {
+      "transactions": "Buchungen"
+    }
   },
   "security": {
     "appLock": "App-Sperre",

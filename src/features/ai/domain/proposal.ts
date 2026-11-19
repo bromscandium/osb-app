@@ -1,6 +1,6 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
 
-import type { Ledger, ToolSettings } from './tool-answers';
+import { haystack, type Ledger, type ToolSettings } from './tool-answers';
 import type { ToolCall, ToolName } from './tools';
 
 export type ChangeTone = 'expense' | 'income' | 'transfer';
@@ -20,10 +20,11 @@ export interface Proposal {
   call: ToolCall;
   title: string;
   changes: readonly ProposalChange[];
+  targets?: readonly string[];
   state: ProposalState;
 }
 
-type Built = Pick<Proposal, 'title' | 'changes'>;
+type Built = Pick<Proposal, 'title' | 'changes' | 'targets'>;
 
 type Builder = (
   call: ToolCall,
@@ -56,8 +57,31 @@ const budgetChange: Builder = (call, ledger, settings) => {
   };
 };
 
+const recategorised: Builder = (call, ledger) => {
+  const { text, category } = call;
+  if (!text || !category) return null;
+
+  const wanted = text.toLocaleLowerCase();
+  const touched = ledger.rows.filter((row) => haystack(row).includes(wanted));
+  if (touched.length === 0) return null;
+
+  return {
+    title: text,
+    targets: touched.map((row) => row.id),
+    changes: [
+      {
+        label: 'ai.changes.transactions',
+        before: null,
+        after: String(touched.length),
+      },
+      { label: 'budgets.category', before: null, after: category },
+    ],
+  };
+};
+
 const BUILDERS: Partial<Record<ToolName, Builder>> = {
   setBudget: budgetChange,
+  categorise: recategorised,
 };
 
 export const proposes = (tool: ToolName): boolean => tool in BUILDERS;

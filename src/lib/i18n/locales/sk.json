@@ -595,7 +595,10 @@
     "apply": "Použiť",
     "applied": "Použité",
     "cancelled": "Zrušené",
-    "applyFailed": "Nepodarilo sa použiť"
+    "applyFailed": "Nepodarilo sa použiť",
+    "changes": {
+      "transactions": "Transakcie"
+    }
   },
   "security": {
     "appLock": "Zámok aplikácie",

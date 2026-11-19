@@ -80,7 +80,7 @@ const onAccount = (row: CategoryRow, call: ToolCall): boolean =>
     .toLocaleLowerCase()
     .includes(call.account.toLocaleLowerCase());
 
-const haystack = (row: CategoryRow): string =>
+export const haystack = (row: CategoryRow): string =>
   [row.itemsLine, row.categoryName, row.note]
     .filter(Boolean)
     .join(' ')

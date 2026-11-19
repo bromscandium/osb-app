@@ -589,7 +589,10 @@
     "apply": "Aplică",
     "applied": "Aplicat",
     "cancelled": "Anulat",
-    "applyFailed": "Nu s-a putut aplica"
+    "applyFailed": "Nu s-a putut aplica",
+    "changes": {
+      "transactions": "Tranzacții"
+    }
   },
   "security": {
     "appLock": "Blocarea aplicației",

@@ -595,7 +595,10 @@
     "apply": "Ужыць",
     "applied": "Ужыта",
     "cancelled": "Скасавана",
-    "applyFailed": "Не ўдалося ўжыць"
+    "applyFailed": "Не ўдалося ўжыць",
+    "changes": {
+      "transactions": "Транзакцыі"
+    }
   },
   "security": {
     "appLock": "Замок праграмы",

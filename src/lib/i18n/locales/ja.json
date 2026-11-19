@@ -577,7 +577,10 @@
     "apply": "適用",
     "applied": "適用しました",
     "cancelled": "キャンセルしました",
-    "applyFailed": "適用できませんでした"
+    "applyFailed": "適用できませんでした",
+    "changes": {
+      "transactions": "取引"
+    }
   },
   "security": {
     "appLock": "アプリのロック",

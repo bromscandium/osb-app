@@ -583,7 +583,10 @@
     "apply": "გამოყენება",
     "applied": "გამოყენებულია",
     "cancelled": "გაუქმებულია",
-    "applyFailed": "ვერ გამოიყენა"
+    "applyFailed": "ვერ გამოიყენა",
+    "changes": {
+      "transactions": "ტრანზაქციები"
+    }
   },
   "security": {
     "appLock": "აპის ბლოკირება",

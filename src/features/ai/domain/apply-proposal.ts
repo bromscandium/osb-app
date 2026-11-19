@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm';
 
 import { budgets, db } from '@/lib/db';
 import { createBudget, updateBudget } from '@/lib/db/repositories/budgets';
+import { recategorise } from '@/lib/db/repositories/transactions';
 
 import type { PanelCategory } from './panel';
 import type { Proposal } from './proposal';
@@ -56,8 +57,18 @@ const applyBudget: Applier = async ({ call }, lookups) => {
   return true;
 };
 
+const applyCategory: Applier = async ({ call, targets }, lookups) => {
+  const category = categoryNamed(call.category, lookups.categories);
+  if (!category || !targets?.length) return false;
+
+  await recategorise(targets, category.id);
+
+  return true;
+};
+
 const APPLIERS: Partial<Record<Proposal['tool'], Applier>> = {
   setBudget: applyBudget,
+  categorise: applyCategory,
 };
 
 export const applyProposal = async (

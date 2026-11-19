@@ -583,7 +583,10 @@
     "apply": "Apply",
     "applied": "Applied",
     "cancelled": "Cancelled",
-    "applyFailed": "Could not apply"
+    "applyFailed": "Could not apply",
+    "changes": {
+      "transactions": "Transactions"
+    }
   },
   "security": {
     "appLock": "App lock",

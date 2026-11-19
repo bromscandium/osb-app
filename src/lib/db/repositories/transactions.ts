@@ -741,6 +741,18 @@ export const setTransactionStatus = async (
     );
 };
 
+export const recategorise = async (
+  ids: readonly string[],
+  categoryId: string,
+): Promise<void> => {
+  if (ids.length === 0) return;
+
+  await db
+    .update(transactions)
+    .set({ categoryId })
+    .where(inArray(transactions.id, [...ids]));
+};
+
 export const defaultOccurredAt = (): string => nowIso();
 
 export const syncedSinceQuery = (since: string) =>

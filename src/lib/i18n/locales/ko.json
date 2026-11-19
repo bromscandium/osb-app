@@ -577,7 +577,10 @@
     "apply": "적용",
     "applied": "적용됨",
     "cancelled": "취소됨",
-    "applyFailed": "적용하지 못했습니다"
+    "applyFailed": "적용하지 못했습니다",
+    "changes": {
+      "transactions": "거래"
+    }
   },
   "security": {
     "appLock": "앱 잠금",

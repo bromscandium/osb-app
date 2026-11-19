@@ -577,7 +577,10 @@
     "apply": "Áp dụng",
     "applied": "Đã áp dụng",
     "cancelled": "Đã hủy",
-    "applyFailed": "Không thể áp dụng"
+    "applyFailed": "Không thể áp dụng",
+    "changes": {
+      "transactions": "Giao dịch"
+    }
   },
   "security": {
     "appLock": "Khoá ứng dụng",

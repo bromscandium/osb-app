@@ -142,7 +142,7 @@ export const TOOLS: readonly ToolSpec[] = [
   {
     name: 'categorise',
     purpose:
-      'Move every transaction matching a word into a category. Ask before doing it.',
+      'Move every transaction matching a word into a category. The person confirms it on a card.',
     params: '{"text": "silpo", "category": "Groceries"}',
     parameters: shape(
       {
@@ -160,7 +160,8 @@ export const TOOLS: readonly ToolSpec[] = [
   },
   {
     name: 'setBudget',
-    purpose: 'Set a monthly limit on a category. Ask before doing it.',
+    purpose:
+      'Set a monthly limit on a category. The person confirms it on a card.',
     params: '{"category": "Groceries", "amount": 400}',
     parameters: shape(
       {

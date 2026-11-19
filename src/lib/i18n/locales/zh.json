@@ -577,7 +577,10 @@
     "apply": "应用",
     "applied": "已应用",
     "cancelled": "已取消",
-    "applyFailed": "无法应用"
+    "applyFailed": "无法应用",
+    "changes": {
+      "transactions": "交易"
+    }
   },
   "security": {
     "appLock": "应用锁",
