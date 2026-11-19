@@ -187,7 +187,8 @@
     "receiptPick": "Выбраць з галерэі",
     "itemsTotal": "Разам за пазіцыямі",
     "fee": "Камісія",
-    "scanReceipts": "Сканаваць фота як чэкі"
+    "scanReceipts": "Сканаваць фота як чэкі",
+    "assistantDigest": "Штодзённы дайджэст у чаце"
   },
   "accounts": {
     "title": "Рахункі",
@@ -1177,7 +1178,10 @@
     "channelSync": "Сінхранізацыя",
     "channelSyncHint": "Што банк запісаў у кнігу сам.",
     "confirmations": "Паказваць пацвярджэнні ў дадатку",
-    "general": "Агульныя"
+    "general": "Агульныя",
+    "dailyDigest": "Штодзённы дайджэст",
+    "channelDailyDigest": "Штодзённы дайджэст",
+    "channelDailyDigestHint": "Учора, заўтра і чарнавікі а 9:00."
   },
   "notices": {
     "title": "Абвесткі банкаў",
@@ -1214,5 +1218,9 @@
     "things": "Іншае",
     "phone": "На тэлефоне",
     "rescan": "Сканаваць тэлефон зноў"
+  },
+  "digest": {
+    "yesterday": "Учора",
+    "tomorrow": "Заўтра"
   }
 }

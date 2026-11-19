@@ -183,7 +183,8 @@
     "receiptPick": "Choose a photo",
     "itemsTotal": "Items total",
     "fee": "Fee",
-    "scanReceipts": "Scan photos as receipts"
+    "scanReceipts": "Scan photos as receipts",
+    "assistantDigest": "Daily digest in chat"
   },
   "accounts": {
     "title": "Accounts",
@@ -1149,7 +1150,10 @@
     "channelSync": "Sync",
     "channelSyncHint": "What a bank wrote into the ledger on its own.",
     "confirmations": "Show confirmations in the app",
-    "general": "General"
+    "general": "General",
+    "dailyDigest": "Daily digest",
+    "channelDailyDigest": "Daily digest",
+    "channelDailyDigestHint": "Yesterday, tomorrow and drafts at 9:00."
   },
   "notices": {
     "title": "Bank notifications",
@@ -1186,5 +1190,9 @@
     "things": "Other",
     "phone": "On the phone",
     "rescan": "Scan the phone again"
+  },
+  "digest": {
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow"
   }
 }

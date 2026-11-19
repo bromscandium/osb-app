@@ -181,7 +181,8 @@
     "receiptPick": "Pilih foto",
     "itemsTotal": "Total item",
     "fee": "Biaya",
-    "scanReceipts": "Baca foto sebagai struk"
+    "scanReceipts": "Baca foto sebagai struk",
+    "assistantDigest": "Ringkasan harian di obrolan"
   },
   "accounts": {
     "title": "Akun",
@@ -1135,7 +1136,10 @@
     "channelSync": "Sinkronisasi",
     "channelSyncHint": "Apa yang ditulis bank sendiri ke dalam buku.",
     "confirmations": "Tampilkan konfirmasi di aplikasi",
-    "general": "Umum"
+    "general": "Umum",
+    "dailyDigest": "Ringkasan harian",
+    "channelDailyDigest": "Ringkasan harian",
+    "channelDailyDigestHint": "Kemarin, besok, dan draf pukul 9:00."
   },
   "notices": {
     "title": "Notifikasi bank",
@@ -1172,5 +1176,9 @@
     "things": "Lainnya",
     "phone": "Di ponsel",
     "rescan": "Pindai ulang ponsel"
+  },
+  "digest": {
+    "yesterday": "Kemarin",
+    "tomorrow": "Besok"
   }
 }

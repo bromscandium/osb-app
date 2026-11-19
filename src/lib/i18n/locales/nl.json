@@ -183,7 +183,8 @@
     "receiptPick": "Foto kiezen",
     "itemsTotal": "Totaal artikelen",
     "fee": "Kosten",
-    "scanReceipts": "Foto’s als bonnetjes lezen"
+    "scanReceipts": "Foto’s als bonnetjes lezen",
+    "assistantDigest": "Dagoverzicht in de chat"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -1149,7 +1150,10 @@
     "channelSync": "Synchronisatie",
     "channelSyncHint": "Wat een bank zelf in het boek schreef.",
     "confirmations": "Bevestigingen in de app tonen",
-    "general": "Algemeen"
+    "general": "Algemeen",
+    "dailyDigest": "Dagoverzicht",
+    "channelDailyDigest": "Dagoverzicht",
+    "channelDailyDigestHint": "Gisteren, morgen en concepten om 9:00."
   },
   "notices": {
     "title": "Bankmeldingen",
@@ -1186,5 +1190,9 @@
     "things": "Overig",
     "phone": "Op de telefoon",
     "rescan": "Telefoon opnieuw doorzoeken"
+  },
+  "digest": {
+    "yesterday": "Gisteren",
+    "tomorrow": "Morgen"
   }
 }

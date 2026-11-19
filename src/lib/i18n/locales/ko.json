@@ -181,7 +181,8 @@
     "receiptPick": "사진 선택",
     "itemsTotal": "항목 합계",
     "fee": "수수료",
-    "scanReceipts": "사진을 영수증으로 읽기"
+    "scanReceipts": "사진을 영수증으로 읽기",
+    "assistantDigest": "채팅에 일일 요약"
   },
   "accounts": {
     "title": "계정",
@@ -1135,7 +1136,10 @@
     "channelSync": "동기화",
     "channelSyncHint": "은행이 스스로 장부에 적은 것.",
     "confirmations": "앱 안에서 확인 표시",
-    "general": "일반"
+    "general": "일반",
+    "dailyDigest": "일일 요약",
+    "channelDailyDigest": "일일 요약",
+    "channelDailyDigestHint": "어제, 내일, 임시 저장을 9:00에."
   },
   "notices": {
     "title": "은행 알림",
@@ -1172,5 +1176,9 @@
     "things": "기타",
     "phone": "휴대폰에서",
     "rescan": "휴대폰 다시 검색"
+  },
+  "digest": {
+    "yesterday": "어제",
+    "tomorrow": "내일"
   }
 }

@@ -6,6 +6,7 @@ export const noticeChannelIds = [
   'budget_over_tuned',
   'recurring_due_tuned',
   'drafts_waiting_tuned',
+  'daily_digest',
   'sync',
 ] as const;
 
@@ -61,6 +62,13 @@ export const channelList: readonly ChannelEntry[] = [
     sound: 'drafts_waiting.wav',
   },
   {
+    id: 'daily_digest',
+    labelKey: 'notifications.channelDailyDigest',
+    hintKey: 'notifications.channelDailyDigestHint',
+    loudness: 'low',
+    sound: 'daily_digest.wav',
+  },
+  {
     id: 'sync',
     labelKey: 'notifications.channelSync',
     hintKey: 'notifications.channelSyncHint',
@@ -74,6 +82,7 @@ const BY_KIND: Record<NoticeKind, NoticeChannelId> = {
   budgetOver: 'budget_over_tuned',
   recurringDue: 'recurring_due_tuned',
   draftsWaiting: 'drafts_waiting_tuned',
+  dailyDigest: 'daily_digest',
 };
 
 export const channelFor = (kind: NoticeKind): NoticeChannelId => BY_KIND[kind];

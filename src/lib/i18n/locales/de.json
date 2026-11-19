@@ -183,7 +183,8 @@
     "receiptPick": "Foto auswählen",
     "itemsTotal": "Summe der Posten",
     "fee": "Gebühr",
-    "scanReceipts": "Fotos als Belege auslesen"
+    "scanReceipts": "Fotos als Belege auslesen",
+    "assistantDigest": "Tagesübersicht im Chat"
   },
   "accounts": {
     "title": "Konten",
@@ -1149,7 +1150,10 @@
     "channelSync": "Synchronisierung",
     "channelSyncHint": "Was eine Bank selbst ins Buch geschrieben hat.",
     "confirmations": "Bestätigungen in der App zeigen",
-    "general": "Allgemein"
+    "general": "Allgemein",
+    "dailyDigest": "Tagesübersicht",
+    "channelDailyDigest": "Tagesübersicht",
+    "channelDailyDigestHint": "Gestern, morgen und Entwürfe um 9:00."
   },
   "notices": {
     "title": "Bankmeldungen",
@@ -1186,5 +1190,9 @@
     "things": "Sonstiges",
     "phone": "Auf dem Telefon",
     "rescan": "Telefon erneut durchsuchen"
+  },
+  "digest": {
+    "yesterday": "Gestern",
+    "tomorrow": "Morgen"
   }
 }

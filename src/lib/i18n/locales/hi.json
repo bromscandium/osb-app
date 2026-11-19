@@ -183,7 +183,8 @@
     "receiptPick": "फ़ोटो चुनें",
     "itemsTotal": "वस्तुओं का कुल",
     "fee": "शुल्क",
-    "scanReceipts": "फ़ोटो को रसीद की तरह पढ़ें"
+    "scanReceipts": "फ़ोटो को रसीद की तरह पढ़ें",
+    "assistantDigest": "चैट में दैनिक सारांश"
   },
   "accounts": {
     "title": "खाते",
@@ -1149,7 +1150,10 @@
     "channelSync": "समन्वयन",
     "channelSyncHint": "जो बैंक ने स्वयं बही में लिखा।",
     "confirmations": "ऐप में पुष्टियाँ दिखाएँ",
-    "general": "सामान्य"
+    "general": "सामान्य",
+    "dailyDigest": "दैनिक सारांश",
+    "channelDailyDigest": "दैनिक सारांश",
+    "channelDailyDigestHint": "कल, आने वाला कल और ड्राफ़्ट 9:00 बजे।"
   },
   "notices": {
     "title": "बैंक सूचनाएँ",
@@ -1186,5 +1190,9 @@
     "things": "अन्य",
     "phone": "फ़ोन पर",
     "rescan": "फ़ोन फिर से स्कैन करें"
+  },
+  "digest": {
+    "yesterday": "कल",
+    "tomorrow": "आने वाला कल"
   }
 }
