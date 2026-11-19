@@ -593,7 +593,8 @@
       "notCarried": "Nem vihető át",
       "newCategory": "Új kategória",
       "newTag": "Új címke",
-      "tag": "Címke"
+      "tag": "Címke",
+      "theme": "Téma"
     }
   },
   "security": {

@@ -56,6 +56,12 @@ const ledger: Ledger = {
   ],
   schedules: [],
   labels: { categories: [], tags: [] },
+  look: {
+    theme: 'system',
+    accent: 'teal',
+    saturation: 'normal',
+    surface: 'tinted',
+  },
   due: [
     {
       name: 'Rent',

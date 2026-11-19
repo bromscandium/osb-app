@@ -593,7 +593,8 @@
       "notCarried": "Wordt niet overgedragen",
       "newCategory": "Nieuwe categorie",
       "newTag": "Nieuw label",
-      "tag": "Label"
+      "tag": "Label",
+      "theme": "Thema"
     }
   },
   "security": {

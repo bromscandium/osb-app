@@ -59,6 +59,7 @@ import {
 import { newId } from '@/lib/id';
 import { nowIso } from '@/lib/time';
 import { cn } from '@/lib/cn';
+import { useAppearanceStore } from '@/store/appearance';
 import { useChatModeStore } from '@/store/chat-mode';
 import { useChatStore } from '@/store/chat';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
@@ -127,6 +128,18 @@ const TROUBLE_LABELS = {
 } as const;
 
 const SOFT_TROUBLE = ['nothing'];
+
+const lookOf = (held: {
+  themeMode: string;
+  accent: string;
+  saturation: string;
+  surfaceMode: string;
+}) => ({
+  theme: held.themeMode,
+  accent: held.accent,
+  saturation: held.saturation,
+  surface: held.surfaceMode,
+});
 
 const listed = <T,>(rows: readonly T[] | undefined): readonly T[] => rows ?? [];
 
@@ -343,6 +356,7 @@ export const ChatPanel = () => {
       categories: listed(categories).map((row) => row.name),
       tags: listed(tagRows).map((row) => row.name),
     },
+    look: lookOf(useAppearanceStore.getState()),
     rates: table?.rates ?? {},
     tags: tagsOf(listed(tagLinks)),
   });

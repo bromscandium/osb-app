@@ -593,7 +593,8 @@
       "notCarried": "Förs inte över",
       "newCategory": "Ny kategori",
       "newTag": "Ny etikett",
-      "tag": "Etikett"
+      "tag": "Etikett",
+      "theme": "Tema"
     }
   },
   "security": {

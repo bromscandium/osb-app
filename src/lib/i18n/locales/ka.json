@@ -593,7 +593,8 @@
       "notCarried": "არ გადადის",
       "newCategory": "ახალი კატეგორია",
       "newTag": "ახალი თეგი",
-      "tag": "თეგი"
+      "tag": "თეგი",
+      "theme": "თემა"
     }
   },
   "security": {

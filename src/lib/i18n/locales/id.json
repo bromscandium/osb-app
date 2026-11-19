@@ -587,7 +587,8 @@
       "notCarried": "Tidak dibawa",
       "newCategory": "Kategori baru",
       "newTag": "Label baru",
-      "tag": "Label"
+      "tag": "Label",
+      "theme": "Tema"
     }
   },
   "security": {

@@ -58,6 +58,7 @@ export interface Ledger {
   due: readonly DueRow[];
   schedules: readonly ScheduleRow[];
   labels: { categories: readonly string[]; tags: readonly string[] };
+  look: { theme: string; accent: string; saturation: string; surface: string };
   rates: Readonly<Record<string, number>>;
   tags: Readonly<Record<string, readonly string[]>>;
 }
@@ -456,6 +457,7 @@ const SPEAKERS: Record<ToolCall['tool'], Speaker> = {
   splitItems: onCard,
   addNote: onCard,
   editTransaction: onCard,
+  setAppearance: onCard,
 };
 
 const spoken = (

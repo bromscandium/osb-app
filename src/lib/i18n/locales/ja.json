@@ -587,7 +587,8 @@
       "notCarried": "繰り越さない",
       "newCategory": "新しいカテゴリ",
       "newTag": "新しいタグ",
-      "tag": "タグ"
+      "tag": "タグ",
+      "theme": "テーマ"
     }
   },
   "security": {

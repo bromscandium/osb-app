@@ -587,7 +587,8 @@
       "notCarried": "이월 안 됨",
       "newCategory": "새 카테고리",
       "newTag": "새 태그",
-      "tag": "태그"
+      "tag": "태그",
+      "theme": "테마"
     }
   },
   "security": {

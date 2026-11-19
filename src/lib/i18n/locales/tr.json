@@ -593,7 +593,8 @@
       "notCarried": "Devretmez",
       "newCategory": "Yeni kategori",
       "newTag": "Yeni etiket",
-      "tag": "Etiket"
+      "tag": "Etiket",
+      "theme": "Tema"
     }
   },
   "security": {

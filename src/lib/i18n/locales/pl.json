@@ -605,7 +605,8 @@
       "notCarried": "Nie przechodzi",
       "newCategory": "Nowa kategoria",
       "newTag": "Nowy tag",
-      "tag": "Znacznik"
+      "tag": "Znacznik",
+      "theme": "Motyw"
     }
   },
   "security": {

@@ -593,7 +593,8 @@
       "notCarried": "Not carried over",
       "newCategory": "New category",
       "newTag": "New tag",
-      "tag": "Tag"
+      "tag": "Tag",
+      "theme": "Theme"
     }
   },
   "security": {

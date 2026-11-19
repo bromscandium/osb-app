@@ -605,7 +605,8 @@
       "notCarried": "Не переноситься",
       "newCategory": "Нова категорія",
       "newTag": "Новий тег",
-      "tag": "Тег"
+      "tag": "Тег",
+      "theme": "Тема"
     }
   },
   "security": {

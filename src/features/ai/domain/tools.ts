@@ -1,5 +1,7 @@
 import type { ToolParameters } from '@/lib/ai/types';
 
+import { LOOK_ACCENTS, LOOK_THEMES } from './propose-look';
+
 export const toolNames = [
   'searchTransactions',
   'largestTransactions',
@@ -24,6 +26,7 @@ export const toolNames = [
   'splitItems',
   'addNote',
   'editTransaction',
+  'setAppearance',
 ] as const;
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
@@ -355,6 +358,18 @@ export const TOOLS: readonly ToolSpec[] = [
       },
       ['text'],
     ),
+  },
+  {
+    name: 'setAppearance',
+    purpose:
+      'Change how the app looks: the theme, the accent colour, the saturation or the surface. Pass only what changes. The person confirms it on a card.',
+    params: '{"theme": "dark", "accent": "violet"}',
+    parameters: shape({
+      theme: { type: 'string', enum: [...LOOK_THEMES] },
+      accent: { type: 'string', enum: [...LOOK_ACCENTS] },
+      saturation: { type: 'string', enum: ['vivid', 'normal', 'muted'] },
+      surface: { type: 'string', enum: ['tinted', 'monochrome'] },
+    }),
   },
 ];
 

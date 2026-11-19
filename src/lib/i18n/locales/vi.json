@@ -587,7 +587,8 @@
       "notCarried": "Không chuyển",
       "newCategory": "Danh mục mới",
       "newTag": "Thẻ mới",
-      "tag": "Thẻ"
+      "tag": "Thẻ",
+      "theme": "Giao diện"
     }
   },
   "security": {

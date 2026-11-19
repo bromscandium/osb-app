@@ -599,7 +599,8 @@
       "notCarried": "No se traslada",
       "newCategory": "Nueva categoría",
       "newTag": "Nueva etiqueta",
-      "tag": "Etiqueta"
+      "tag": "Etiqueta",
+      "theme": "Tema"
     }
   },
   "security": {

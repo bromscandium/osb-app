@@ -7,6 +7,7 @@ import { argText } from './proposal-kit';
 
 import { applyBudget } from './apply-budget';
 import { applyEdit } from './apply-edit';
+import { applyLook } from './apply-look';
 import { applySplit } from './apply-split';
 import { applyTransfer } from './apply-transfer';
 import {
@@ -70,6 +71,7 @@ const applyNote: Applier = async ({ call, targets }) => {
 const APPLIERS: Partial<Record<Proposal['tool'], Applier>> = {
   addNote: applyNote,
   editTransaction: applyEdit,
+  setAppearance: applyLook,
   postDrafts: applyPosting,
   editAccount: applyAccountName,
   editCategory: applyCategoryEdit,

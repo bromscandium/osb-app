@@ -35,6 +35,12 @@ const ledger = (over: Partial<Ledger>): Ledger => ({
   due: [],
   schedules: [],
   labels: { categories: [], tags: [] },
+  look: {
+    theme: 'system',
+    accent: 'teal',
+    saturation: 'normal',
+    surface: 'tinted',
+  },
   rates: {},
   tags: {},
   ...over,
@@ -246,6 +252,24 @@ describe('proposals', () => {
         tone: 'expense',
       },
       { label: 'transactions.account', before: 'Cash', after: 'Mono' },
+    ]);
+  });
+
+  it('a look change names the old and the new theme', () => {
+    const made = proposalFor(
+      call({ tool: 'setAppearance', args: { theme: 'dark', accent: 'teal' } }),
+      ledger({}),
+      settings,
+      'p',
+    );
+
+    expect(made?.changes).toEqual([
+      {
+        label: 'ai.changes.theme',
+        before: 'appearance.theme.system',
+        after: 'appearance.theme.dark',
+        keys: true,
+      },
     ]);
   });
 

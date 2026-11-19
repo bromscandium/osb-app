@@ -599,7 +599,8 @@
       "notCarried": "Non reporté",
       "newCategory": "Nouvelle catégorie",
       "newTag": "Nouveau libellé",
-      "tag": "Libellé"
+      "tag": "Libellé",
+      "theme": "Thème"
     }
   },
   "security": {
