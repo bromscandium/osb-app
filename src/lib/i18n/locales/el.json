@@ -586,7 +586,11 @@
     "applyFailed": "Δεν ήταν δυνατή η εφαρμογή",
     "changes": {
       "transactions": "Συναλλαγές",
-      "frequency": "Επαναλαμβάνεται"
+      "frequency": "Επαναλαμβάνεται",
+      "period": "Περίοδος",
+      "leftover": "Υπόλοιπο",
+      "carried": "Μεταφέρεται",
+      "notCarried": "Δεν μεταφέρεται"
     }
   },
   "security": {

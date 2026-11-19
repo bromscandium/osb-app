@@ -580,7 +580,11 @@
     "applyFailed": "適用できませんでした",
     "changes": {
       "transactions": "取引",
-      "frequency": "繰り返し"
+      "frequency": "繰り返し",
+      "period": "期間",
+      "leftover": "残り",
+      "carried": "繰り越す",
+      "notCarried": "繰り越さない"
     }
   },
   "security": {

@@ -586,7 +586,11 @@
     "applyFailed": "Nem sikerült alkalmazni",
     "changes": {
       "transactions": "Tranzakciók",
-      "frequency": "Ismétlődik"
+      "frequency": "Ismétlődik",
+      "period": "Időszak",
+      "leftover": "Maradék",
+      "carried": "Átvihető",
+      "notCarried": "Nem vihető át"
     }
   },
   "security": {

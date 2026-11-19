@@ -592,7 +592,11 @@
     "applyFailed": "Impossible d’appliquer",
     "changes": {
       "transactions": "Opérations",
-      "frequency": "Se répète"
+      "frequency": "Se répète",
+      "period": "Période",
+      "leftover": "Reste",
+      "carried": "Reporté",
+      "notCarried": "Non reporté"
     }
   },
   "security": {

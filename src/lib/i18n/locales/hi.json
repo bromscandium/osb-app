@@ -586,7 +586,11 @@
     "applyFailed": "लागू नहीं हो सका",
     "changes": {
       "transactions": "लेन-देन",
-      "frequency": "दोहराता है"
+      "frequency": "दोहराता है",
+      "period": "अवधि",
+      "leftover": "बचत",
+      "carried": "आगे जाता है",
+      "notCarried": "आगे नहीं जाता"
     }
   },
   "security": {

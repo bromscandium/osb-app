@@ -1,12 +1,9 @@
-import { eq } from 'drizzle-orm';
-
-import { budgets, db } from '@/lib/db';
-import { createBudget, updateBudget } from '@/lib/db/repositories/budgets';
 import {
   recategorise,
   setTransactionStatus,
 } from '@/lib/db/repositories/transactions';
 
+import { applyBudget } from './apply-budget';
 import {
   applyEditedSchedule,
   applyNewSchedule,
@@ -31,33 +28,6 @@ const categoryNamed = (
       (category) => category.name.toLocaleLowerCase() === wanted,
     ) ?? null
   );
-};
-
-const applyBudget: Applier = async ({ call }, lookups) => {
-  const category = categoryNamed(call.category, lookups.categories);
-  if (!category || call.amount === null) return false;
-
-  const values = {
-    name: category.name,
-    categoryId: category.id,
-    accountId: null,
-    amount: Math.abs(call.amount),
-    currency: lookups.baseCurrency,
-    period: 'monthly' as const,
-    startsOn: `${lookups.today.slice(0, 7)}-01`,
-    endsOn: null,
-  };
-
-  const [held] = await db
-    .select({ id: budgets.id })
-    .from(budgets)
-    .where(eq(budgets.categoryId, category.id))
-    .limit(1);
-
-  if (held) await updateBudget(held.id, values);
-  else await createBudget(values);
-
-  return true;
 };
 
 const applyCategory: Applier = async ({ call, targets }, lookups) => {

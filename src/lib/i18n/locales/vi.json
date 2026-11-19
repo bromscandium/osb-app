@@ -580,7 +580,11 @@
     "applyFailed": "Không thể áp dụng",
     "changes": {
       "transactions": "Giao dịch",
-      "frequency": "Lặp lại"
+      "frequency": "Lặp lại",
+      "period": "Kỳ",
+      "leftover": "Phần dư",
+      "carried": "Chuyển sang kỳ sau",
+      "notCarried": "Không chuyển"
     }
   },
   "security": {

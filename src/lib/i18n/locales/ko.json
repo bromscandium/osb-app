@@ -580,7 +580,11 @@
     "applyFailed": "적용하지 못했습니다",
     "changes": {
       "transactions": "거래",
-      "frequency": "반복"
+      "frequency": "반복",
+      "period": "기간",
+      "leftover": "잔액",
+      "carried": "이월됨",
+      "notCarried": "이월 안 됨"
     }
   },
   "security": {

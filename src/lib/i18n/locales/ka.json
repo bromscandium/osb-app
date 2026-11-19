@@ -586,7 +586,11 @@
     "applyFailed": "ვერ გამოიყენა",
     "changes": {
       "transactions": "ტრანზაქციები",
-      "frequency": "მეორდება"
+      "frequency": "მეორდება",
+      "period": "პერიოდი",
+      "leftover": "ნაშთი",
+      "carried": "გადადის",
+      "notCarried": "არ გადადის"
     }
   },
   "security": {

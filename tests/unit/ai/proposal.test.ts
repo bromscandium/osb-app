@@ -79,6 +79,23 @@ describe('proposals', () => {
     });
   });
 
+  it('a budget card shows the new period and the leftover rule', () => {
+    const made = proposalFor(
+      call({
+        category: 'Cafes',
+        args: { period: 'weekly', rollover: true },
+      }),
+      ledger({}),
+      settings,
+      'p',
+    );
+
+    expect(made?.changes.map((change) => change.after)).toEqual([
+      'budgets.periods.weekly',
+      'ai.changes.carried',
+    ]);
+  });
+
   it('categorise targets every matching transaction', () => {
     const made = proposalFor(
       call({ tool: 'categorise', text: 'silpo', category: 'Food' }),

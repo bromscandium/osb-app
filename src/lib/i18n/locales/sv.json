@@ -586,7 +586,11 @@
     "applyFailed": "Kunde inte verkställas",
     "changes": {
       "transactions": "Transaktioner",
-      "frequency": "Upprepas"
+      "frequency": "Upprepas",
+      "period": "Period",
+      "leftover": "Överskott",
+      "carried": "Förs över",
+      "notCarried": "Förs inte över"
     }
   },
   "security": {

@@ -580,7 +580,11 @@
     "applyFailed": "无法应用",
     "changes": {
       "transactions": "交易",
-      "frequency": "重复"
+      "frequency": "重复",
+      "period": "周期",
+      "leftover": "结余",
+      "carried": "结转",
+      "notCarried": "不结转"
     }
   },
   "security": {

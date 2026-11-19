@@ -592,7 +592,11 @@
     "applyFailed": "Nu s-a putut aplica",
     "changes": {
       "transactions": "Tranzacții",
-      "frequency": "Se repetă"
+      "frequency": "Se repetă",
+      "period": "Perioadă",
+      "leftover": "Rest",
+      "carried": "Se reportează",
+      "notCarried": "Nu se reportează"
     }
   },
   "security": {

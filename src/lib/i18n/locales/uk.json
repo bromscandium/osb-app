@@ -598,7 +598,11 @@
     "applyFailed": "Не вдалося застосувати",
     "changes": {
       "transactions": "Транзакції",
-      "frequency": "Повторюється"
+      "frequency": "Повторюється",
+      "period": "Період",
+      "leftover": "Залишок",
+      "carried": "Переноситься",
+      "notCarried": "Не переноситься"
     }
   },
   "security": {

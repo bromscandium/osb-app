@@ -580,7 +580,11 @@
     "applyFailed": "Gagal diterapkan",
     "changes": {
       "transactions": "Transaksi",
-      "frequency": "Berulang"
+      "frequency": "Berulang",
+      "period": "Periode",
+      "leftover": "Sisa",
+      "carried": "Dibawa ke berikutnya",
+      "notCarried": "Tidak dibawa"
     }
   },
   "security": {

@@ -586,7 +586,11 @@
     "applyFailed": "Could not apply",
     "changes": {
       "transactions": "Transactions",
-      "frequency": "Repeats"
+      "frequency": "Repeats",
+      "period": "Period",
+      "leftover": "Leftover",
+      "carried": "Carried over",
+      "notCarried": "Not carried over"
     }
   },
   "security": {

@@ -598,7 +598,11 @@
     "applyFailed": "Nepodarilo sa použiť",
     "changes": {
       "transactions": "Transakcie",
-      "frequency": "Opakuje sa"
+      "frequency": "Opakuje sa",
+      "period": "Obdobie",
+      "leftover": "Zvyšok",
+      "carried": "Prenáša sa",
+      "notCarried": "Neprenáša sa"
     }
   },
   "security": {

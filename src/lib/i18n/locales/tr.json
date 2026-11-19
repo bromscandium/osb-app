@@ -586,7 +586,11 @@
     "applyFailed": "Uygulanamadı",
     "changes": {
       "transactions": "İşlemler",
-      "frequency": "Tekrar"
+      "frequency": "Tekrar",
+      "period": "Dönem",
+      "leftover": "Kalan",
+      "carried": "Devreder",
+      "notCarried": "Devretmez"
     }
   },
   "security": {

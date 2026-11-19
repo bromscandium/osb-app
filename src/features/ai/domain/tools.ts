@@ -178,17 +178,29 @@ export const TOOLS: readonly ToolSpec[] = [
   {
     name: 'setBudget',
     purpose:
-      'Set a monthly limit on a category. The person confirms it on a card.',
-    params: '{"category": "Groceries", "amount": 400}',
+      'Set or change the limit on a category: its amount, period, the account it watches, the days it runs between and whether what is left carries over. Pass only what the person names. The person confirms it on a card.',
+    params:
+      '{"category": "Cafes", "amount": 3000, "period": "weekly", "rollover": true, "account": "Monobank"}',
     parameters: shape(
       {
         category: { type: 'string' },
         amount: {
           type: 'number',
-          description: 'The monthly limit in the base currency.',
+          description: 'The limit in the base currency.',
         },
+        period: {
+          type: 'string',
+          enum: ['weekly', 'monthly', 'quarterly', 'yearly'],
+        },
+        rollover: {
+          type: 'boolean',
+          description: 'Whether what is left carries into the next period.',
+        },
+        account: ACCOUNT,
+        startsOn: DAY,
+        endsOn: DAY,
       },
-      ['category', 'amount'],
+      ['category'],
     ),
   },
   {

@@ -1,26 +1,62 @@
 import { fromMicros } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 
-import { money, sameName, type Builder } from './proposal-kit';
+import {
+  argOneOf,
+  argText,
+  changed,
+  money,
+  sameName,
+  type Builder,
+  type ProposalChange,
+} from './proposal-kit';
+import type { ToolCall } from './tools';
 import { haystack } from './tool-answers';
+
+export const BUDGET_PERIODS = [
+  'weekly',
+  'monthly',
+  'quarterly',
+  'yearly',
+] as const;
+
+const rolloverKey = (call: ToolCall): string | null => {
+  const value = call.args.rollover;
+  if (typeof value !== 'boolean') return null;
+
+  return value ? 'ai.changes.carried' : 'ai.changes.notCarried';
+};
+
+const periodKey = (call: ToolCall): string | null => {
+  const period = argOneOf(call, 'period', BUDGET_PERIODS);
+
+  return period ? `budgets.periods.${period}` : null;
+};
+
+const budgetExtras = (call: ToolCall): ProposalChange[] => [
+  ...changed('ai.changes.period', null, periodKey(call), { keys: true }),
+  ...changed('ai.changes.leftover', null, rolloverKey(call), { keys: true }),
+  ...changed('budgets.account', null, argText(call, 'account')),
+  ...changed('budgets.startsOn', null, argText(call, 'startsOn')),
+  ...changed('budgets.endsOn', null, argText(call, 'endsOn')),
+];
 
 export const budgetChange: Builder = (call, ledger, settings) => {
   const { category, amount } = call;
-  if (!category || amount === null) return null;
+  if (!category) return null;
 
   const held = ledger.budgets.find((row) => sameName(row.name, category));
+  const changes = [
+    ...changed(
+      'budgets.limit',
+      held ? money(held.limit, settings.baseCurrency) : null,
+      amount === null ? null : money(amount, settings.baseCurrency),
+      { tone: 'expense' },
+    ),
+    ...budgetExtras(call),
+  ];
 
-  return {
-    title: category,
-    changes: [
-      {
-        label: 'budgets.limit',
-        before: held ? money(held.limit, settings.baseCurrency) : null,
-        after: money(amount, settings.baseCurrency),
-        tone: 'expense',
-      },
-    ],
-  };
+  return changes.length > 0 ? { title: category, changes } : null;
 };
 
 export const recategorised: Builder = (call, ledger) => {

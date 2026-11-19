@@ -586,7 +586,11 @@
     "applyFailed": "Konnte nicht übernommen werden",
     "changes": {
       "transactions": "Buchungen",
-      "frequency": "Wiederholt sich"
+      "frequency": "Wiederholt sich",
+      "period": "Zeitraum",
+      "leftover": "Rest",
+      "carried": "Wird übertragen",
+      "notCarried": "Wird nicht übertragen"
     }
   },
   "security": {
