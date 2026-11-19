@@ -65,7 +65,10 @@ describe('openChannels', () => {
 
     await openChannels([]);
 
-    expect(made.map((channel) => channel.id)).toEqual(['budget_near_tuned', 'sync']);
+    expect(made.map((channel) => channel.id)).toEqual([
+      'budget_near_tuned',
+      'sync',
+    ]);
   });
 
   it('reports a channel the system refuses', async () => {

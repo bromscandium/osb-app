@@ -98,6 +98,17 @@ export const ConnectionSheet = ({
     onClose();
   };
 
+  const disconnect = async () => {
+    setRemoving(false);
+    if (!connectionId) return;
+
+    await forgetCredentials(connectionId);
+    await forgetReported(connectionId);
+    await deleteConnection(connectionId);
+    await syncBackgroundTask();
+    onClose();
+  };
+
   return (
     <Overlay visible={visible} onClose={onClose}>
       <View className="gap-3">
