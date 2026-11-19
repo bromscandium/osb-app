@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { fetchRates, type RateTable } from '@/features/rates/domain/api';
+import { fetchRatesOrFree, type RateTable } from '@/features/rates/domain/api';
 import { fetchCryptoRates } from '@/features/rates/domain/assets';
 import { fetchMetalRates } from '@/features/rates/domain/metals';
 import { syncCurrencies } from '@/features/rates/domain/sync-currencies';
@@ -73,12 +73,7 @@ export const useRatesStore = create<RatesState>((set, get) => ({
     set({ refreshing: true });
 
     try {
-      const key = await readApiKey('rates.fiat');
-      const fiat = await fetchRates(base, key).catch((failure: unknown) => {
-        if (!key) throw failure;
-
-        return fetchRates(base);
-      });
+      const fiat = await fetchRatesOrFree(base, await readApiKey('rates.fiat'));
 
       const [crypto, metals, own] = await Promise.all([
         fetchCryptoRates(base, await readApiKey('rates.crypto')).catch(
