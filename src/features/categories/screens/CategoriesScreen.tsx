@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { CategoryTreeRow } from '../components/CategoryTreeRow';
 import { View } from 'react-native';
 
-import { IconButton } from '@/components/ui/IconButton';
+import { HeaderActions } from '@/components/navigation/HeaderActions';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -43,22 +43,27 @@ const CategoriesScreen = () => {
       padded={false}
       title={t('settings.categories')}
       action={
-        <View className="flex-row items-center gap-2">
-          <IconButton
-            icon="Archive"
-            label={t('common.archived')}
-            tone={showArchived ? theme.primary : theme.mutedForeground}
-            selected={showArchived}
-            onPress={() => setShowArchived((current) => !current)}
-          />
-
-          <IconButton
-            icon="Plus"
-            label={t('categories.new')}
-            tone={theme.primary}
-            onPress={() => router.push('/category/new')}
-          />
-        </View>
+        <HeaderActions
+          items={[
+            {
+              key: 'archived',
+              icon: 'Archive',
+              sf: 'archivebox',
+              label: t('common.archived'),
+              tone: showArchived ? theme.primary : theme.mutedForeground,
+              selected: showArchived,
+              onPress: () => setShowArchived((current) => !current),
+            },
+            {
+              key: 'new',
+              icon: 'Plus',
+              sf: 'plus',
+              label: t('categories.new'),
+              tone: theme.primary,
+              onPress: () => router.push('/category/new'),
+            },
+          ]}
+        />
       }
     >
       <SlideTabs

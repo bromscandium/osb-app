@@ -11,8 +11,9 @@ import { useSettled } from '@/hooks/useSettled';
 import { Text } from '@/components/ui/Text';
 import { ArticleList } from '@/features/help/components/ArticleList';
 import { colorForName } from '@/features/appearance/domain/entity-colors';
-import { HELP_SECTIONS } from '@/features/help/domain/articles';
+import { helpSectionsFor } from '@/features/help/domain/articles';
 import { matchingSections } from '@/features/help/domain/search';
+import { readsOtherApps } from '@/lib/platform';
 
 const HelpSectionsScreen = () => {
   const { t } = useTranslation();
@@ -21,7 +22,8 @@ const HelpSectionsScreen = () => {
   const settled = useSettled();
 
   const sections = useMemo(
-    () => matchingSections(HELP_SECTIONS, query, (key) => t(key)),
+    () =>
+      matchingSections(helpSectionsFor(readsOtherApps), query, (key) => t(key)),
     [query, t],
   );
 

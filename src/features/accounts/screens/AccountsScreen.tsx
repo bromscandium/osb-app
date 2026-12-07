@@ -10,7 +10,7 @@ import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
 import { View } from 'react-native';
 
-import { IconButton } from '@/components/ui/IconButton';
+import { HeaderActions } from '@/components/navigation/HeaderActions';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
@@ -112,29 +112,35 @@ const AccountsScreen = () => {
       back
       title={t('tabs.accounts')}
       action={
-        <View className="flex-row items-center gap-2">
-          <IconButton
-            icon="Shapes"
-            label={t('accounts.typeTitle')}
-            tone={theme.mutedForeground}
-            onPress={() => router.push('/account-types')}
-          />
-
-          <IconButton
-            icon="Archive"
-            label={t('common.archived')}
-            tone={showArchived ? theme.primary : theme.mutedForeground}
-            selected={showArchived}
-            onPress={() => setShowArchived((current) => !current)}
-          />
-
-          <IconButton
-            icon="Plus"
-            label={t('accounts.new')}
-            tone={theme.primary}
-            onPress={() => router.push('/account/new')}
-          />
-        </View>
+        <HeaderActions
+          items={[
+            {
+              key: 'types',
+              icon: 'Shapes',
+              sf: 'square.grid.2x2',
+              label: t('accounts.typeTitle'),
+              tone: theme.mutedForeground,
+              onPress: () => router.push('/account-types'),
+            },
+            {
+              key: 'archived',
+              icon: 'Archive',
+              sf: 'archivebox',
+              label: t('common.archived'),
+              tone: showArchived ? theme.primary : theme.mutedForeground,
+              selected: showArchived,
+              onPress: () => setShowArchived((current) => !current),
+            },
+            {
+              key: 'new',
+              icon: 'Plus',
+              sf: 'plus',
+              label: t('accounts.new'),
+              tone: theme.primary,
+              onPress: () => router.push('/account/new'),
+            },
+          ]}
+        />
       }
     >
       <FadeIn

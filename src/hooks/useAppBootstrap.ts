@@ -25,6 +25,7 @@ import { useOpenSweep } from '@/features/banks/hooks/useOpenSweep';
 import { useWidgetAccent } from './useWidgetAccent';
 import { errorName, logger } from '@/lib/log';
 import { flushLog } from '@/lib/log/sink';
+import { readsOtherApps } from '@/lib/platform';
 import { useDailyDigestNotice } from '@/features/digest/hooks/useDailyDigestNotice';
 import migrations from '../../drizzle/migrations';
 
@@ -101,7 +102,7 @@ export const useAppBootstrap = (): AppBootstrap => {
       )
       .then(() => warmFirstPage())
       .then(() => syncBackgroundTask())
-      .then(() => scanPhoneIcons())
+      .then(() => (readsOtherApps ? scanPhoneIcons() : undefined))
       .catch(() => undefined);
   }, [success, hydrateAppearance, hydrateFormatting, hydrateNavigation]);
 

@@ -1,14 +1,14 @@
 import { TopTabs } from 'expo-router/js-top-tabs';
 import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { useEffect, useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
 import { BottomTabBar } from '@/components/navigation/BottomTabBar';
 import { FolderStrip } from '@/components/navigation/FolderStrip';
 import { TabChrome } from '@/components/navigation/TabChrome';
-import { ISLAND_GAP, tabBarHeight } from '@/config/layout';
+import { IOS_ISLAND_GAP, ISLAND_GAP, tabBarHeight } from '@/config/layout';
 import {
   ASSISTANT_NODE,
   HOME_NODE,
@@ -154,7 +154,7 @@ const TabsLayout = () => {
         showIsland
           ? tabBarHeight(uiScale, FONT_SIZES.caption * LINE_HEIGHT_RATIO) +
             insets.bottom +
-            ISLAND_GAP
+            (Platform.OS === 'ios' ? IOS_ISLAND_GAP : ISLAND_GAP)
           : insets.bottom
       }
     >

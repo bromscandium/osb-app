@@ -77,13 +77,13 @@ export const RestoreFileButton = () => {
     }
   };
 
-  const restore = () => {
+  const restore = async () => {
     setAsking(false);
 
-    void guarded(async () => {
-      const picked = await pickDatabase();
-      if (!picked) return;
+    const picked = await pickDatabase().catch(() => null);
+    if (!picked) return;
 
+    void guarded(async () => {
       const held = needsPassword(picked) ? await heldPassword() : null;
 
       await bringIn(picked, held);
@@ -106,7 +106,7 @@ export const RestoreFileButton = () => {
         hint={t('data.restoreConfirmHint')}
         confirmLabel={t('data.restore')}
         onCancel={() => setAsking(false)}
-        onConfirm={restore}
+        onConfirm={() => void restore()}
       />
 
       <PassphrasePrompt

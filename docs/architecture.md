@@ -59,6 +59,12 @@ it supports the same SQLCipher flag and is built against React Native 0.86.
 Do not upgrade it without checking `executeRaw` against
 `drizzle-orm/op-sqlite/session.js` first.
 
+**16.2.2 is patched for iOS.** Its `install` reached the JSI runtime through
+`RCTCxxBridge`, which React Native 0.87 removed, so the iOS build failed to
+compile. `patches/@op-engineering%2Fop-sqlite@16.2.2.patch` takes the runtime
+from `_bridge` through a one-method protocol, the way op-sqlite 19 does.
+Android does not compile that file and is unaffected.
+
 **The update hook fires once per row.** A Bluecoins import writing thousands
 of rows would re-run every watching query thousands of times, so
 `lib/db/live.ts` coalesces re-runs and `lib/db/changes.ts` hands one native

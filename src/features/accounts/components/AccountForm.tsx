@@ -1,4 +1,5 @@
 import { useLiveQuery } from '@/lib/db/live';
+import { readsOtherApps } from '@/lib/platform';
 
 import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 import { CurrencyPickerField } from '@/features/rates/components/CurrencyPickerField';
@@ -218,7 +219,7 @@ export const AccountForm = ({
           />
 
           <IconField
-            phone
+            phone={readsOtherApps}
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}
             quiet

@@ -1,6 +1,11 @@
+import {
+  GlassView,
+  isGlassEffectAPIAvailable,
+  isLiquidGlassAvailable,
+} from 'expo-glass-effect';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Easing, View } from 'react-native';
+import { Animated, Easing, Platform, View } from 'react-native';
 import {
   GestureDetector,
   usePanGesture,
@@ -13,18 +18,77 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import type { NodeDefinition } from '@/config/hub-config';
-import { useTheme } from '@/lib/theme';
+import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { useUiScale } from '@/hooks/useSquare';
 import { useTextScale } from '@/hooks/useTextScale';
 import { useTabsStore } from '@/store/tabs';
 
-const ISLAND_LIFT = 34;
+const IS_IOS = Platform.OS === 'ios';
+const ISLAND_LIFT = IS_IOS ? 8 : 34;
+const PILL_PAD = IS_IOS ? 4 : 0;
+const PILL_RADIUS = 999;
 const GONE = 180;
 const CELL_BASE = 84;
 const LABEL_SIZE = 11;
 const SETTLE_MS = 320;
 const SWIPE = 48;
 const SHADE = 120;
+
+interface IslandShellProps {
+  away: boolean;
+  children: React.ReactNode;
+}
+
+const IslandShell = ({ away, children }: IslandShellProps) => {
+  const theme = useTheme();
+  const scheme = useResolvedScheme();
+
+  if (IS_IOS && isLiquidGlassAvailable() && isGlassEffectAPIAvailable()) {
+    return (
+      <GlassView
+        glassEffectStyle="regular"
+        colorScheme={scheme}
+        isInteractive
+        pointerEvents={away ? 'none' : 'auto'}
+        style={{
+          flexDirection: 'row',
+          alignItems: 'stretch',
+          overflow: 'hidden',
+          borderRadius: PILL_RADIUS,
+          padding: PILL_PAD,
+        }}
+      >
+        {children}
+      </GlassView>
+    );
+  }
+
+  if (IS_IOS) {
+    return (
+      <View
+        pointerEvents={away ? 'none' : 'auto'}
+        className="flex-row items-stretch overflow-hidden border border-border"
+        style={{
+          backgroundColor: theme.card,
+          borderRadius: PILL_RADIUS,
+          padding: PILL_PAD,
+        }}
+      >
+        {children}
+      </View>
+    );
+  }
+
+  return (
+    <View
+      pointerEvents={away ? 'none' : 'auto'}
+      className="flex-row items-stretch overflow-hidden rounded-lg border border-border"
+      style={{ backgroundColor: theme.card }}
+    >
+      {children}
+    </View>
+  );
+};
 
 interface TapTargetProps {
   onTap: () => void;
@@ -139,21 +203,23 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
 
   return (
     <>
-      <Animated.View
-        pointerEvents="none"
-        className="absolute inset-x-0 bottom-0"
-        style={{ height: insets.bottom + SHADE, opacity: follow }}
-      >
-        <Svg width="100%" height="100%">
-          <Defs>
-            <LinearGradient id="screen-shade" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={theme.shade} stopOpacity={0} />
-              <Stop offset="1" stopColor={theme.shade} stopOpacity={0.35} />
-            </LinearGradient>
-          </Defs>
-          <Rect width="100%" height="100%" fill="url(#screen-shade)" />
-        </Svg>
-      </Animated.View>
+      {IS_IOS ? null : (
+        <Animated.View
+          pointerEvents="none"
+          className="absolute inset-x-0 bottom-0"
+          style={{ height: insets.bottom + SHADE, opacity: follow }}
+        >
+          <Svg width="100%" height="100%">
+            <Defs>
+              <LinearGradient id="screen-shade" x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0" stopColor={theme.shade} stopOpacity={0} />
+                <Stop offset="1" stopColor={theme.shade} stopOpacity={0.35} />
+              </LinearGradient>
+            </Defs>
+            <Rect width="100%" height="100%" fill="url(#screen-shade)" />
+          </Svg>
+        </Animated.View>
+      )}
 
       <Animated.View
         pointerEvents="box-none"
@@ -162,19 +228,16 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
       >
         <Animated.View pointerEvents="box-none" style={dropping}>
           <GestureDetector gesture={swipe}>
-            <View
-              pointerEvents={away ? 'none' : 'auto'}
-              className="flex-row items-stretch overflow-hidden rounded-lg border border-border"
-              style={{ backgroundColor: theme.card }}
-            >
+            <IslandShell away={away}>
               <Animated.View
                 pointerEvents="none"
                 style={{
                   position: 'absolute',
-                  top: 0,
-                  bottom: 0,
-                  left: 0,
+                  top: PILL_PAD,
+                  bottom: PILL_PAD,
+                  left: PILL_PAD,
                   width: CELL,
+                  borderRadius: IS_IOS ? PILL_RADIUS : 0,
                   backgroundColor: `${theme.primary}1F`,
                   transform: [{ translateX: marking }],
                 }}
@@ -218,7 +281,7 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
                   </TapTarget>
                 );
               })}
-            </View>
+            </IslandShell>
           </GestureDetector>
         </Animated.View>
       </Animated.View>

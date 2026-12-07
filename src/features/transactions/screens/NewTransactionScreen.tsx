@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { ScrollViewInstance } from 'react-native';
 
-import { IconButton } from '@/components/ui/IconButton';
+import { HeaderActions } from '@/components/navigation/HeaderActions';
 import { Screen } from '@/components/layout/Screen';
 import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { useToast } from '@/components/overlays/Toast';
@@ -147,12 +147,18 @@ const NewTransactionScreen = () => {
       bodyRef={body}
       title={t('transactions.new')}
       action={
-        <IconButton
-          icon="Check"
-          label={t('common.save')}
-          tone={theme.income}
-          size={22}
-          onPress={() => void submitRef.current?.()}
+        <HeaderActions
+          items={[
+            {
+              key: 'save',
+              icon: 'Check',
+              sf: 'checkmark',
+              label: t('common.save'),
+              tone: theme.income,
+              size: 22,
+              onPress: () => void submitRef.current?.(),
+            },
+          ]}
         />
       }
     >

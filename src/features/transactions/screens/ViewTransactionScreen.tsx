@@ -9,7 +9,7 @@ import { Stack } from '@/components/layout/Stack';
 import { Confirm } from '@/components/overlays/Confirm';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Card } from '@/components/ui/Card';
-import { IconButton } from '@/components/ui/IconButton';
+import { HeaderActions } from '@/components/navigation/HeaderActions';
 import { DetailList } from '@/features/transactions/components/DetailList';
 import { BoughtItemsCard } from '@/features/transactions/components/BoughtItemsCard';
 import { PickerSheet } from '@/components/choice/PickerSheet';
@@ -66,27 +66,32 @@ const ViewActions = ({
   const theme = useTheme();
 
   return (
-    <View className="flex-row items-center gap-2">
-      <IconButton
-        icon="Pencil"
-        label={t('common.edit')}
-        tone={theme.mutedForeground}
-        onPress={() => {
-          if (row.type === 'correction') onCorrect();
-          else {
-            holdRow(row.id, rows, tagRows ?? null);
-            router.push(`/transaction/edit/${row.id}`);
-          }
-        }}
-      />
-
-      <IconButton
-        icon="Trash2"
-        label={t('common.delete')}
-        tone={theme.destructive}
-        onPress={onRemove}
-      />
-    </View>
+    <HeaderActions
+      items={[
+        {
+          key: 'edit',
+          icon: 'Pencil',
+          sf: 'pencil',
+          label: t('common.edit'),
+          tone: theme.mutedForeground,
+          onPress: () => {
+            if (row.type === 'correction') onCorrect();
+            else {
+              holdRow(row.id, rows, tagRows ?? null);
+              router.push(`/transaction/edit/${row.id}`);
+            }
+          },
+        },
+        {
+          key: 'delete',
+          icon: 'Trash2',
+          sf: 'trash',
+          label: t('common.delete'),
+          tone: theme.destructive,
+          onPress: onRemove,
+        },
+      ]}
+    />
   );
 };
 

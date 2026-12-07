@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 
-import { buildLine, shownVersion } from '@/features/settings/domain/build-line';
+import {
+  buildLine,
+  configuredFacts,
+  numberedVersion,
+  shownVersion,
+} from '@/features/settings/domain/build-line';
 
 const facts = (abis: readonly string[], split = false, debuggable = false) => ({
   abis,
@@ -60,5 +65,22 @@ describe('the version shown to the user', () => {
 
   it('has a last resort when nothing is known', () => {
     expect(shownVersion(null, undefined)).toBe('1.0.0');
+  });
+});
+
+describe('numberedVersion', () => {
+  it('puts the build number after the three-part version', () => {
+    expect(numberedVersion('1.12.0dev', 42)).toBe('1.12.0.42dev');
+  });
+
+  it('keeps the version when there is no build number', () => {
+    expect(numberedVersion('1.12.0dev', undefined)).toBe('1.12.0dev');
+  });
+});
+
+describe('configuredFacts', () => {
+  it('is empty without a build number and a release otherwise', () => {
+    expect(configuredFacts('1.12.0dev', undefined)).toBeNull();
+    expect(configuredFacts('1.12.0dev', '7')?.version).toBe('1.12.0.7dev');
   });
 });

@@ -42,7 +42,7 @@ import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 import { PhotoButton } from '@/features/attachments/components/PhotoButton';
 import { Confirm } from '@/components/overlays/Confirm';
-import { IconButton } from '@/components/ui/IconButton';
+import { HeaderActions } from '@/components/navigation/HeaderActions';
 import {
   AssistantSheet,
   FormActionRow,
@@ -218,15 +218,19 @@ const EditTransactionScreen = () => {
       bodyRef={body}
       title={t('transactions.edit')}
       action={
-        <View className="flex-row items-center gap-2">
-          <IconButton
-            icon="Check"
-            label={t('common.save')}
-            tone={theme.income}
-            size={22}
-            onPress={() => void submitRef.current?.()}
-          />
-        </View>
+        <HeaderActions
+          items={[
+            {
+              key: 'save',
+              icon: 'Check',
+              sf: 'checkmark',
+              label: t('common.save'),
+              tone: theme.income,
+              size: 22,
+              onPress: () => void submitRef.current?.(),
+            },
+          ]}
+        />
       }
     >
       <Confirm

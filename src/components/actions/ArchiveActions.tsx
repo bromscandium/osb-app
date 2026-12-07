@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 
+import {
+  HeaderActions,
+  type HeaderActionItem,
+} from '@/components/navigation/HeaderActions';
 import { Confirm } from '@/components/overlays/Confirm';
-import { IconButton } from '@/components/ui/IconButton';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -25,25 +27,42 @@ export const ArchiveActions = ({
   const theme = useTheme();
   const [asking, setAsking] = useState(false);
 
-  return (
-    <View className="flex-row items-center gap-1">
-      {archived && onRemove ? (
-        <IconButton
-          icon="Trash2"
-          label={t('common.delete')}
-          tone={theme.destructive}
-          onPress={onRemove}
-        />
-      ) : null}
+  const items: HeaderActionItem[] = [];
 
-      {onArchive ? (
-        <IconButton
-          icon={archived ? 'ArchiveRestore' : 'Archive'}
-          label={archived ? t('common.restore') : (archiveLabel ?? '')}
-          tone={theme.mutedForeground}
-          onPress={() => setAsking(true)}
-        />
-      ) : null}
+  if (archived && onRemove) {
+    items.push({
+      key: 'delete',
+      icon: 'Trash2',
+      sf: 'trash',
+      label: t('common.delete'),
+      tone: theme.destructive,
+      onPress: onRemove,
+    });
+  }
+
+  if (onArchive) {
+    items.push({
+      key: 'archive',
+      icon: archived ? 'ArchiveRestore' : 'Archive',
+      sf: archived ? 'arrow.uturn.backward' : 'archivebox',
+      label: archived ? t('common.restore') : (archiveLabel ?? ''),
+      tone: theme.mutedForeground,
+      onPress: () => setAsking(true),
+    });
+  }
+
+  items.push({
+    key: 'save',
+    icon: 'Check',
+    sf: 'checkmark',
+    label: t('common.save'),
+    tone: theme.primary,
+    onPress: onSave,
+  });
+
+  return (
+    <>
+      <HeaderActions gap="tight" items={items} />
 
       <Confirm
         visible={asking}
@@ -53,13 +72,6 @@ export const ArchiveActions = ({
           onArchive?.();
         }}
       />
-
-      <IconButton
-        icon="Check"
-        label={t('common.save')}
-        tone={theme.primary}
-        onPress={onSave}
-      />
-    </View>
+    </>
   );
 };

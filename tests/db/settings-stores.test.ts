@@ -9,7 +9,8 @@ const mirrored = mockSettingsMirror();
 mockSecrets();
 
 void mock.module('@modules/osb-icons', () => ({
-  wearIcon: () => null,
+  wearIcon: () => 'MainActivityIconDefault',
+  hasIconSwitch: true,
 }));
 
 const { useNavigationStore } = await import('@/store/navigation');

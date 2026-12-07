@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Text as RNText } from 'react-native';
+import { Platform, Text as RNText } from 'react-native';
 
 import { useTheme, type Palette } from '@/lib/theme';
 import { scaledFont } from '@/lib/theme/typography';
@@ -78,7 +78,7 @@ export const Text = ({
     <RNText
       allowFontScaling={fromSystem}
       style={[
-        scaledFont(variant ?? 'body', scale),
+        scaledFont(variant ?? 'body', scale, Platform.OS),
         { color: toneColor(palette, resolvedTone) },
         style,
       ]}

@@ -16,6 +16,7 @@ import {
 } from '@/lib/db/client';
 import { ensureLookupData } from '@/lib/db/repositories/defaults';
 import { refreshSettingsMirror } from '@/lib/db/repositories/settings';
+import { announceChange } from '@/lib/db/changes';
 import { erasableTables } from '@/lib/db/tables';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 import { forgetOpenedLedger } from './restore-file';
@@ -78,6 +79,10 @@ const moveFiles = async (
   }
 };
 
+const announceTables = (): void => {
+  for (const table of erasableTables()) announceChange(table);
+};
+
 const dropFiles = (directory: Directory, name: string): void => {
   for (const file of databaseFiles(directory, name)) {
     if (file.exists) file.delete();
@@ -89,6 +94,7 @@ const bringUp = async (): Promise<void> => {
   await step('migrate', () => migrate(db, migrations));
   await step('arm', armLedger);
   await step('mirror', refreshSettingsMirror);
+  announceTables();
 };
 
 const rollBack = async (directory: Directory): Promise<void> => {
@@ -97,6 +103,7 @@ const rollBack = async (directory: Directory): Promise<void> => {
   await moveFiles(directory, PREVIOUS, DATABASE_NAME);
   openLedger();
   armLedger();
+  announceTables();
 };
 
 const install = async (picked: File): Promise<void> => {

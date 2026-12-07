@@ -1,0 +1,80 @@
+name: ios-ipa
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop, feature/ios-port]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    name: Unsigned IPA
+    runs-on: macos-26
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Number the build
+        run: |
+          bun -e '
+            const file = "app.json";
+            const json = JSON.parse(await Bun.file(file).text());
+            const run = process.env.GITHUB_RUN_NUMBER;
+            json.expo.extra.build = run;
+            json.expo.ios = { ...json.expo.ios, buildNumber: run };
+            await Bun.write(file, JSON.stringify(json, null, 2));
+          '
+
+      - name: Prebuild
+        run: bunx expo prebuild --platform ios --no-install
+
+      - name: Pods
+        working-directory: ios
+        run: pod install
+
+      - name: Build
+        run: |
+          xcodebuild \
+            -workspace ios/OSB.xcworkspace \
+            -scheme OSB \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package
+        run: |
+          name=$(bun -e '
+            const e = require("./app.json").expo;
+            const [, base, tail] = /^(\d+\.\d+\.\d+)(.*)$/.exec(e.version);
+            console.log("osb-app-" + base + "." + e.extra.build + tail + "-" + e.extra.codename + "-ios-unsigned.ipa");
+          ')
+          echo "IPA=$name" >> "$GITHUB_ENV"
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/OSB.app Payload/
+          zip -qr "$name" Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned
+          path: ${{ env.IPA }}
+          retention-days: 14

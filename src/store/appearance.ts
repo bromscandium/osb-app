@@ -219,10 +219,11 @@ export const useAppearanceStore = create<AppearanceState>((set, get) => ({
   setAppIcon: async (appIcon) => {
     if (get().changingIcon) return;
 
-    set({ appIcon, changingIcon: true });
+    set({ changingIcon: true });
 
     try {
-      applyAppIcon(appIcon);
+      if (!(await applyAppIcon(appIcon))) return;
+      set({ appIcon });
       await writeSetting(KEYS.appIcon, appIcon);
     } finally {
       set({ changingIcon: false });

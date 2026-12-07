@@ -1,4 +1,4 @@
-import { TextInput } from 'react-native';
+import { Platform, TextInput } from 'react-native';
 
 import { useTheme } from '@/lib/theme';
 import { scaledFont } from '@/lib/theme/typography';
@@ -21,7 +21,7 @@ export const Input = ({ className, style, multiline, ...props }: Props) => {
       cursorColor={palette.primary}
       multiline={multiline}
       style={[
-        scaledFont('body', scale),
+        scaledFont('body', scale, Platform.OS),
         { includeFontPadding: false },
         { color: palette.foreground },
         {

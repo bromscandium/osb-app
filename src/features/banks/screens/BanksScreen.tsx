@@ -17,11 +17,12 @@ import {
 } from '@/features/banks/domain/institutions';
 import { BankLinks } from '@/features/notifications/components/BankLinks';
 import { NoticeCatcher } from '@/features/notifications/components/NoticeCatcher';
+import { readsOtherApps } from '@/lib/platform';
 import { connectionListQuery } from '@/lib/db/repositories/connections';
 
 const useReadiness = (ids: readonly string[]) => {
-  const [linksReady, setLinksReady] = useState(false);
-  const [noticesReady, setNoticesReady] = useState(false);
+  const [linksReady, setLinksReady] = useState(!readsOtherApps);
+  const [noticesReady, setNoticesReady] = useState(!readsOtherApps);
   const [cardsReady, setCardsReady] = useState<ReadonlySet<string>>(new Set());
 
   const markLinks = useCallback(() => setLinksReady(true), []);
@@ -40,7 +41,9 @@ const useReadiness = (ids: readonly string[]) => {
 
 const BanksScreen = () => {
   const { t } = useTranslation();
-  const [tab, setTab] = useState(NOTICES_TAB);
+  const [tab, setTab] = useState(
+    readsOtherApps ? NOTICES_TAB : (apiInstitutions[0]?.id ?? NOTICES_TAB),
+  );
 
   const { data: connections, ready } = useLiveQuery(connectionListQuery());
   const rows = connections ?? [];
@@ -94,14 +97,16 @@ const BanksScreen = () => {
           value={tab}
           onChange={setTab}
           tabs={[
-            { value: NOTICES_TAB, label: t('notifications.title') },
+            ...(readsOtherApps
+              ? [{ value: NOTICES_TAB, label: t('notifications.title') }]
+              : []),
             ...apiInstitutions.map((institution) => ({
               value: institution.id,
               label: institution.name,
             })),
           ]}
         >
-          {[noticesPage, ...bankPages]}
+          {readsOtherApps ? [noticesPage, ...bankPages] : bankPages}
         </SlideTabs>
       </View>
     </DrawerScreen>

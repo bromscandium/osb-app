@@ -1,5 +1,14 @@
-import { wearIcon } from '@modules/osb-icons';
-import { aliasFor } from './app-icons';
+import { hasIconSwitch, wearIcon } from '@modules/osb-icons';
 
-export const applyAppIcon = (name: string): boolean =>
-  wearIcon(aliasFor(name)) !== null;
+import { aliasFor, appIconFor } from './app-icons';
+
+const applyOnApple = (name: string): Promise<boolean> =>
+  import('expo-alternate-app-icons')
+    .then((icons) => icons.setAlternateAppIcon(appIconFor(name).alternate))
+    .then(() => true)
+    .catch(() => false);
+
+export const applyAppIcon = (name: string): Promise<boolean> =>
+  hasIconSwitch
+    ? Promise.resolve(wearIcon(aliasFor(name)) !== null)
+    : applyOnApple(name);
