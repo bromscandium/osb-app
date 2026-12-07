@@ -1,5 +1,10 @@
 import { useId } from 'react';
-import { ScrollView, View, type ScrollViewInstance } from 'react-native';
+import {
+  Platform,
+  ScrollView,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useIsFocused } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,6 +20,7 @@ import {
 import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { BackButton } from '@/components/navigation/BackButton';
+import { NativeHeader } from '@/components/navigation/NativeHeader';
 import { ToolBar } from '@/components/layout/ToolBar';
 import { LAYOUT, SPACE } from '@/config/spacing';
 import { useBackSlide } from '@/features/navigation/hooks/useBackSlide';
@@ -38,6 +44,12 @@ interface Props {
 }
 
 const DEFAULT_EDGES = { top: true, bottom: true };
+
+const topFor = (
+  edge: boolean,
+  title: string | undefined,
+  inset: number,
+): number => (edge && !(Platform.OS === 'ios' && title) ? inset : 0);
 
 const bottomFor = (
   floating: number,
@@ -119,6 +131,30 @@ const Header = ({
   );
 };
 
+const ScreenHeaderSlot = ({
+  back,
+  onBack,
+  leading,
+  title,
+  action,
+}: Pick<Props, 'back' | 'onBack' | 'leading' | 'title' | 'action'>) => {
+  if (!title) return null;
+
+  if (Platform.OS === 'ios') {
+    return <NativeHeader title={title} onBack={onBack} action={action} />;
+  }
+
+  return (
+    <Header
+      back={back}
+      onBack={onBack}
+      leading={leading}
+      title={title}
+      action={action}
+    />
+  );
+};
+
 const Footer = ({
   paddingBottom,
   children,
@@ -159,7 +195,7 @@ const ScreenBody = ({
 
   const chrome = useBottomSpace() ?? 0;
 
-  const paddingTop = resolved.top ? insets.top : 0;
+  const paddingTop = topFor(resolved.top, title, insets.top);
   const paddingBottom = bottomFor(
     floating,
     resolved.bottom,
@@ -170,17 +206,15 @@ const ScreenBody = ({
   return (
     <Animated.View
       className="flex-1 bg-background"
-      style={[{ paddingTop }, sliding]}
+      style={[{ paddingTop }, Platform.OS === 'ios' ? undefined : sliding]}
     >
-      {title ? (
-        <Header
-          back={back}
-          onBack={onBack}
-          leading={leading}
-          title={title}
-          action={action}
-        />
-      ) : null}
+      <ScreenHeaderSlot
+        back={back}
+        onBack={onBack}
+        leading={leading}
+        title={title}
+        action={action}
+      />
 
       {headerBelow ? <ToolBar>{headerBelow}</ToolBar> : null}
 

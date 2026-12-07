@@ -1,12 +1,14 @@
+import { router } from 'expo-router';
 import { TopTabs } from 'expo-router/js-top-tabs';
 import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { useEffect, useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
 import { BottomTabBar } from '@/components/navigation/BottomTabBar';
 import { FolderStrip } from '@/components/navigation/FolderStrip';
+import { NativeTabShell } from '@/components/navigation/NativeTabShell';
 import { TabChrome } from '@/components/navigation/TabChrome';
 import { ISLAND_GAP, tabBarHeight } from '@/config/layout';
 import {
@@ -127,8 +129,10 @@ const TabsLayout = () => {
 
     started = true;
 
-    if (startNode === 'assistant')
-      useTabsStore.getState().jumpTo(ASSISTANT_NODE);
+    if (startNode === 'assistant') {
+      if (Platform.OS === 'ios') router.replace('/(tabs)/assistant');
+      else useTabsStore.getState().jumpTo(ASSISTANT_NODE);
+    }
   }, [hydrated, startNode]);
 
   const folders = useMemo(
@@ -147,6 +151,10 @@ const TabsLayout = () => {
     () => ALL_TAB_NAMES.filter((name) => !folders.includes(name)),
     [folders],
   );
+
+  if (Platform.OS === 'ios') {
+    return <NativeTabShell folders={folders} showIsland={showIsland} />;
+  }
 
   return (
     <BottomSpaceProvider

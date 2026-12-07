@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { FOLDER_CHIPS_HEIGHT } from '@/components/navigation/FolderChips';
 import { ToolBar } from '@/components/layout/ToolBar';
@@ -14,8 +14,9 @@ export const FolderBar = ({ children }: Props) => {
   const scale = useUiScale();
   const several = useNavigationStore(
     (state) =>
+      Platform.OS !== 'ios' &&
       state.visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name)).length >
-      1,
+        1,
   );
 
   return (

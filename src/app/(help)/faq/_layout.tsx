@@ -1,16 +1,5 @@
-import { Stack } from 'expo-router/js-stack';
+import { PlatformStack } from '@/components/navigation/PlatformStack';
 
-import { SCREEN_GESTURE } from '@/config/navigation';
-
-const FaqLayout = () => {
-  return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        ...SCREEN_GESTURE,
-      }}
-    />
-  );
-};
+const FaqLayout = () => <PlatformStack />;
 
 export default FaqLayout;
