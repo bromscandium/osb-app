@@ -89,6 +89,7 @@ export const useLockState = (): LockState => {
           void promptOnce(t('security.unlockReason')).then((passed) => {
             if (!passed) return;
 
+            leftAt = null;
             openedInThisRun = true;
             setLocked(false);
           });
@@ -105,6 +106,7 @@ export const useLockState = (): LockState => {
     if (!settings?.biometricsEnabled) return;
 
     if (await promptOnce(t('security.unlockReason'))) {
+      leftAt = null;
       openedInThisRun = true;
       setLocked(false);
     }
@@ -129,14 +131,19 @@ export const useLockState = (): LockState => {
     const onChange = (state: AppStateStatus) => {
       if (prompting) return;
 
-      if (state !== 'active') {
+      if (state === 'background') {
         leftAt = Date.now();
         return;
       }
 
+      if (state !== 'active') return;
+
+      const awaySince = leftAt;
+      leftAt = null;
+
       if (!settings?.lockEnabled || !settings.hasSecret) return;
 
-      if (!lockedAfter(leftAt, Date.now(), settings.lockAfter)) return;
+      if (!lockedAfter(awaySince, Date.now(), settings.lockAfter)) return;
 
       openedInThisRun = false;
       setLocked(true);
@@ -146,6 +153,7 @@ export const useLockState = (): LockState => {
       void promptOnce(t('security.unlockReason')).then((passed) => {
         if (!passed) return;
 
+        leftAt = null;
         openedInThisRun = true;
         setLocked(false);
       });
@@ -187,6 +195,7 @@ export const useLockState = (): LockState => {
     if (accepted) {
       await rememberSecretLength(secret.length);
 
+      leftAt = null;
       openedInThisRun = true;
       setError(false);
       setWait(0);

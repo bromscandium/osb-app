@@ -141,7 +141,9 @@ const ScreenHeaderSlot = ({
   if (!title) return null;
 
   if (Platform.OS === 'ios') {
-    return <NativeHeader title={title} onBack={onBack} action={action} />;
+    return (
+      <NativeHeader back={back} title={title} onBack={onBack} action={action} />
+    );
   }
 
   return (

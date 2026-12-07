@@ -13,3 +13,4 @@ export const tabBarHeight = (fontScale: number, lineHeight: number): number =>
   );
 
 export const ISLAND_GAP = 40;
+export const IOS_ISLAND_GAP = 16;
