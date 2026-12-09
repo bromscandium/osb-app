@@ -27,6 +27,14 @@ import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 
 const FILL = { flex: 1 } as const;
+const HIDDEN = { flex: 1, opacity: 0 } as const;
+const COVER = {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+} as const;
 
 const GROUP_LABELS = {
   asset: 'accounts.assets',
@@ -43,6 +51,8 @@ const AccountsScreen = () => {
   const router = useRouter();
   const locale = i18n.language;
   const settled = useSettled();
+  const [drawnFor, setDrawnFor] = useState<boolean | null>(null);
+  const drawn = drawnFor === showArchived;
 
   const { data } = useLiveData(
     () => accountListQuery(),
@@ -142,6 +152,8 @@ const AccountsScreen = () => {
           />
         ) : (
           <ScreenSectionList
+            style={drawn ? FILL : HIDDEN}
+            onContentSizeChange={() => setDrawnFor(showArchived)}
             sections={sections}
             keyExtractor={(item) => item.id}
             stickySectionHeadersEnabled={false}
@@ -209,6 +221,12 @@ const AccountsScreen = () => {
             )}
           />
         )}
+
+        {data !== undefined && rows.length > 0 && !drawn ? (
+          <View style={COVER}>
+            <LoadingState />
+          </View>
+        ) : null}
       </FadeIn>
     </Screen>
   );

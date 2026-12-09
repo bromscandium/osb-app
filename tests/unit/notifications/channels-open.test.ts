@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, mock } from 'bun:test';
 
 import type { ChannelSetup } from '@/lib/notify/local';
+import { retiredChannelIds } from '@/features/notifications/domain/channels';
 
 const platform = { OS: 'android' };
 const made: { id: string; name: string; importance: number }[] = [];
@@ -29,8 +30,14 @@ void mock.module('expo-notifications', () => ({
 const { openChannels } = await import('@/lib/notify/local');
 
 const setups = [
-  { id: 'reminders', name: 'Reminders', description: 'r', loudness: 'high' },
-  { id: 'sync', name: 'Banks', description: 'b', loudness: 'low' },
+  {
+    id: 'budget_near_tuned',
+    name: 'Budget nearly spent',
+    description: 'r',
+    loudness: 'high',
+    sound: 'budget_near.wav',
+  },
+  { id: 'sync', name: 'Banks', description: 'b', loudness: 'low', sound: null },
 ] satisfies ChannelSetup[];
 
 beforeEach(() => {
@@ -46,10 +53,10 @@ describe('openChannels', () => {
     expect(await openChannels(setups)).toBe(true);
 
     expect(made).toEqual([
-      { id: 'reminders', name: 'Reminders', importance: 4 },
+      { id: 'budget_near_tuned', name: 'Budget nearly spent', importance: 4 },
       { id: 'sync', name: 'Banks', importance: 2 },
     ]);
-    expect(dropped).toEqual(['osb']);
+    expect(dropped).toEqual([...retiredChannelIds]);
   });
 
   it('reopens the remembered channels when given none', async () => {
@@ -58,7 +65,10 @@ describe('openChannels', () => {
 
     await openChannels([]);
 
-    expect(made.map((channel) => channel.id)).toEqual(['reminders', 'sync']);
+    expect(made.map((channel) => channel.id)).toEqual([
+      'budget_near_tuned',
+      'sync',
+    ]);
   });
 
   it('reports a channel the system refuses', async () => {

@@ -29,7 +29,8 @@
     "archive": "Archiválás",
     "notImplemented": "Még nincs kész",
     "showAll": "Összes megjelenítése",
-    "clear": "Törlés"
+    "clear": "Törlés",
+    "loadFailed": "Nem sikerült betölteni"
   },
   "tabs": {
     "transactions": "Tranzakciók",
@@ -181,7 +182,9 @@
     "receiptShoot": "Fotó készítése",
     "receiptPick": "Fotó kiválasztása",
     "itemsTotal": "Tételek összesen",
-    "fee": "Díj"
+    "fee": "Díj",
+    "scanReceipts": "Fotók beolvasása blokkként",
+    "assistantDigest": "Napi összefoglaló a csevegésben"
   },
   "accounts": {
     "title": "Számlák",
@@ -197,7 +200,6 @@
     "currency": "Pénznem",
     "openingBalance": "Nyitó egyenleg",
     "hidden": "Elrejtés a listákból",
-    "hiddenHint": "Az összesítésekbe továbbra is beleszámít, csak alapból nem látszik.",
     "notFound": "Ez a számla már nem létezik",
     "archive": "Számla archiválása",
     "errors": {
@@ -413,13 +415,13 @@
     "errorRateLimited": "A bank szünetet kér. Próbáld egy perc múlva.",
     "errorMalformed": "A bank olvashatatlan választ adott",
     "errorUnsupported": "Ezt a kapcsolat nem tudja",
+    "errorUnavailable": "A bank most nem válaszol. Próbálja újra később.",
     "manageHint": "Az itt hozzáadott kapcsolat a Bankok alatt jelenik meg, ahol a számlái összekapcsolódnak és szinkronizálódnak.",
     "linked": "Számla összekapcsolva",
     "linkFailed": "A számlát nem sikerült összekapcsolni",
     "loadAccounts": "Számlák betöltése",
-    "banksTab": "Bankok",
-    "cryptosTab": "Kriptók",
-    "draftFirst": "Mentés piszkozatként"
+    "draftFirst": "Mentés piszkozatként",
+    "notConnected": "Nincs csatlakoztatva"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",
@@ -553,14 +555,13 @@
     "saved": "A tétel elmentve",
     "mode": "Mód",
     "clearChat": "Csevegés törlése",
-    "clearChatHint": "Minden üzenet eltűnik. A csevegés egy nap tétlenség után magától is törlődik.",
+    "clearChatHint": "Minden üzenet eltűnik.",
     "cited": "Tranzakciók",
     "showAllCited_one": "{{count}} tranzakció megjelenítése",
     "showAllCited_other": "Mind a {{count}} tranzakció megjelenítése",
     "greeting": "Szia, az asszisztensed vagyok. Kérdezz a pénzedről.",
     "ask": "Kérdezd az asszisztenst",
     "placeholder": "Írj valamit",
-    "setup": "Beállítás",
     "dictate": "Mondd hangosan",
     "listening": "Hallgatom",
     "micRefused": "A mikrofon nem engedélyezett",
@@ -570,7 +571,16 @@
     "allowOnce": "Csak most",
     "alwaysAuto": "Mindig",
     "missing": "Hiányzik: {{fields}}",
-    "allowed": "Engedélyezve"
+    "allowed": "Engedélyezve",
+    "errors": {
+      "credentials": "A szolgáltató elutasította a kulcsot.",
+      "rateLimited": "Ennek a kulcsnak a kerete egyelőre elfogyott. Próbálja újra később.",
+      "unsupported": "Nincs ilyen modell. Ellenőrizze a nevét.",
+      "network": "Nem sikerült elérni a szolgáltatót.",
+      "malformed": "A modell olvashatatlan választ adott.",
+      "unavailable": "A modell most túlterhelt. Próbálja újra később.",
+      "noneAnswered": "Sem a {{model}}, sem a {{fallback}} nem válaszolt. Próbálja újra később."
+    }
   },
   "security": {
     "appLock": "Alkalmazászár",
@@ -761,7 +771,11 @@
     "updated": "Az árfolyamok frissültek",
     "unavailable": "Az árfolyamokat nem sikerült frissíteni",
     "never": "Sosem frissült",
-    "lastUpdated": "Frissítve {{when}}"
+    "lastUpdated": "Frissítve {{when}}",
+    "ownSource": "Árfolyam-URL",
+    "ownFound_one": "{{count}} árfolyam található",
+    "ownFound_other": "{{count}} árfolyam található",
+    "ownInvalid": "Ez a cím nem ad vissza árfolyamot."
   },
   "currency": {
     "title": "Pénznem",
@@ -804,8 +818,8 @@
       },
       "kept": {
         "title": "Mit őrzünk meg és mennyi ideig",
-        "summary": "A beszélgetés a telefonon marad, és magától törlődik.",
-        "body": "## Hol lakik a beszélgetés\n\nEzen a telefonon, az alkalmazás saját tárhelyén, a főkönyv mellett. Nincs szinkronizálva sehová, és nem része az exportált biztonsági mentésnek.\n\n---\n\n## Mennyi ideig marad meg\n\n- Megmarad, ha elhagyod a képernyőt vagy bezárod az alkalmazást, így visszatérhetsz egy válaszhoz.\n- Magától törlődik, ha egy nap eltelik anélkül, hogy használnád.\n\nBármikor saját magad is törölheted:\n\n1. A csevegés fejlécében lévő kukával.\n2. A beállítások fül alján lévő gombbal.\n\nMindkettő azonnal eltávolít minden üzenetet.\n\n---\n\n## Mit őriz meg a szolgáltató\n\nEz kettőtök dolga, és érdemes elolvasni a feltételeiket.\n\n> Amit ez az alkalmazás ellenőriz, az az elküldött adatok köre, amely a „Mit láthat az asszisztens” résznél van leírva. Hogy mi történik velük utána, az az ő szabályzatuk, nem a miénk.\n\n---\n\n## Piszkozatok\n\nEgy tranzakció, amelyet az asszisztens javasolt, de te soha nem mentettél el, a beszélgetés része, nem a főkönyvé. A csevegés törlése ezt is eltávolítja. Ez soha nem volt tranzakció."
+        "summary": "A beszélgetés a telefonon marad, amíg nem törli.",
+        "body": "## Hol lakik a beszélgetés\n\nEzen a telefonon, az alkalmazás saját tárhelyén, a főkönyv mellett. Nincs szinkronizálva sehová, és nem része az exportált biztonsági mentésnek.\n\n---\n\n## Mennyi ideig marad meg\n\n- Megmarad, ha elhagyod a képernyőt vagy bezárod az alkalmazást, így visszatérhetsz egy válaszhoz.\n\nBármikor saját magad is törölheted:\n\n1. A csevegés fejlécében lévő kukával.\n2. A beállítások fül alján lévő gombbal.\n\nMindkettő azonnal eltávolít minden üzenetet.\n\n---\n\n## Mit őriz meg a szolgáltató\n\nEz kettőtök dolga, és érdemes elolvasni a feltételeiket.\n\n> Amit ez az alkalmazás ellenőriz, az az elküldött adatok köre, amely a „Mit láthat az asszisztens” résznél van leírva. Hogy mi történik velük utána, az az ő szabályzatuk, nem a miénk.\n\n---\n\n## Piszkozatok\n\nEgy tranzakció, amelyet az asszisztens javasolt, de te soha nem mentettél el, a beszélgetés része, nem a főkönyvé. A csevegés törlése ezt is eltávolítja. Ez soha nem volt tranzakció."
       },
       "wrong": {
         "title": "Ha hibázik",
@@ -914,6 +928,11 @@
         "title": "Miért őrzi meg egy tranzakció az árfolyamát",
         "summary": "A múltbeli adatok nem változnak meg a mai árfolyam változásával.",
         "body": "Amikor egy másik pénznemben végzett tranzakciót ment, aznapi árfolyama bekerül és úgy marad.\n\n---\n\n## Amit ez megelőz\n\nEnélkül a külföldön vásárolt kávé ára minden alkalommal más lenne, amikor megnyitja az alkalmazást – nem azért, mert bármi történt, hanem mert egy táblázat megváltozott. A tavalyi jelentés minden reggel más lenne, és egyetlen száma sem lenne összevethető a nyugtával.\n\n## Amit a rendszer tárol\n\nMinden tétellel három dolog utazik:\n\n1. Az összeg abban a pénznemben, amelyben fizetett.\n2. Az összeg, ami ténylegesen levonódott a számláról, ha a számla más pénznemű.\n3. Az alapvalutára vonatkozó árfolyam a rögzítés pillanatában.\n\n## Mikor kell újraszámolni\n\nSzerkessze a tranzakciót. Az árfolyama egy mező, mint bármelyik másik, és mindkét iránya olvasható – az egyik pénznem mennyibe kerül a másikban, és fordítva.\n\n> Egy kártyás fizetést napokkal később elszámoló bank gyakran más árfolyamot használ, mint a vásárlás napja. A számláról ténylegesen levont összeget kell megadni."
+      },
+      "own": {
+        "title": "Saját árfolyamforrás",
+        "summary": "Bármely cím, amely árfolyamlistával válaszol, táplálhatja az alkalmazást.",
+        "body": "Az árfolyamok alapból egy ingyenes nyilvános forrásból jönnek. A **Pénznemek** alatt, minden lap alján, megadhatsz kulcsot egy jobbhoz, vagy saját címet.\n\n---\n\n## Kulcsok\n\n- **Pénznemek** — egy ExchangeRate-API-kulcs megemeli a korlátokat és a frissességet.\n- **Kripto** — egy CoinGecko-kulcs.\n- **Fémek** — egy Metals-API-kulcs. Fémek csak ezzel jelennek meg.\n\nKulcs hozzáadása vagy cseréje megtartja az összes meglévő árfolyamot. A frissítés hozzáad és frissít, de semmit nem vesz el.\n\n## Saját cím\n\nÍrd be a címet úgy, hogy az alapdeviza helyén `{base}` álljon, például `https://example.com/latest/{base}`. Az alkalmazás `{base}` helyére az alapdevizádat írja, és beolvassa a választ.\n\nA válasz akkor elfogadott, ha JSON, és az árfolyamlista `rates`, `conversion_rates` vagy `data` alatt van: minden kód két–tíz betű vagy számjegy, betűvel kezdve, és minden árfolyam pozitív szám. Egy `base` vagy `base_code` mező megmondja, milyen devizában vannak az árfolyamok, és ezeket a tiédre számolja át.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nEgy máshol nem létező kód, mint a `MYCOIN`, önálló devizává válik, számlán használható.\n\n> Az **Ellenőrzés** egyszer lekéri a címet, és megmondja, hány árfolyamot talált."
       }
     },
     "data": {
@@ -1088,13 +1107,10 @@
   },
   "apiKeys": {
     "banking": "Bank",
-    "ai": "AI-szolgáltatók",
     "rates": "Árfolyamok és kripto",
     "metals": "Fémek",
-    "aiHint": "Add meg annak a szolgáltatónak a kulcsát, amelyiket használod. A modellt az asszisztensben választod.",
     "ratesHint": "Az árfolyamok kulcs nélkül is működnek. A sajátod megemeli a korlátokat.",
     "metalsHint": "Kulcs nélkül nem jelennek meg fémek.",
-    "providerHint": "A kulcs az eszköz tárolójában marad.",
     "fiatHint": "Devizaárfolyamok.",
     "cryptoHint": "Kriptoárfolyamok.",
     "check": "Ellenőrzés",
@@ -1103,23 +1119,18 @@
     "keyInvalid": "A kulcsot elutasították",
     "keyUnknown": "Nem sikerült ellenőrizni",
     "currencies": "Pénznemek",
-    "aiShort": "AI",
     "attempts": "Kísérlet",
     "eraseAfter": "Törlés hibás kísérletek után"
   },
   "notifications": {
     "title": "Értesítések",
-    "tabSystem": "Értesítések",
-    "tabInApp": "Az alkalmazásban",
+    "tabSystem": "Telefon",
+    "tabInApp": "Alkalmazás",
     "budgetNear": "A keret majdnem kimerült",
-    "budgetNearHint": "Amikor egy keret eléri a kilenc tizedét.",
     "budgetOver": "A keret túllépve",
-    "budgetOverHint": "Amikor egy keret túllépi a határát.",
     "recurringDue": "Ismétlődő fizetés esedékes",
-    "recurringDueHint": "Minden kézzel rögzített fizetésnek saját emlékeztetője van – egy nappal előtte 12:00-kor, hacsak a szerkesztőjében másként nem állítja be.",
     "recurringDueBody": "A(z) {{name}} esedékes",
     "draftsWaiting": "Piszkozatok várnak",
-    "draftsWaitingHint": "Néhány tétel még piszkozat.",
     "draftsCount_one": "{{count}} piszkozat vár kitöltésre.",
     "draftsCount_other": "{{count}} piszkozat vár kitöltésre.",
     "systemHint": "Az Android küldi, akkor is érkezik, ha az alkalmazás zárva van.",
@@ -1128,15 +1139,21 @@
     "atTime": "Ekkor",
     "daysBefore": "Hány nappal előtte",
     "allow": "Engedélyezés",
-    "channelLimits": "Korlátok",
-    "channelLimitsHint": "Egy keret, amelyet már túlléptél.",
-    "channelReminders": "Emlékeztetők",
-    "channelRemindersHint": "Fizetések, váró piszkozatok.",
+    "channelBudgetNear": "A keret majdnem kimerült",
+    "channelBudgetNearHint": "Amikor egy keret eléri a kilenc tizedét.",
+    "channelBudgetOver": "A keret túllépve",
+    "channelBudgetOverHint": "Amikor egy keret túllépi a határát.",
+    "channelRecurringDue": "Ismétlődő fizetés esedékes",
+    "channelRecurringDueHint": "Minden kézzel rögzített fizetésnek saját emlékeztetője van – egy nappal előtte 12:00-kor, hacsak a szerkesztőjében másként nem állítja be.",
+    "channelDraftsWaiting": "Piszkozatok várnak",
+    "channelDraftsWaitingHint": "Néhány tétel még piszkozat.",
     "channelSync": "Szinkronizálás",
     "channelSyncHint": "Amit a bank magától írt a könyvbe.",
     "confirmations": "Visszajelzések mutatása az appban",
-    "confirmationsHint": "A hibák mindig megjelennek.",
-    "general": "Általános"
+    "general": "Általános",
+    "dailyDigest": "Napi összefoglaló",
+    "channelDailyDigest": "Napi összefoglaló",
+    "channelDailyDigestHint": "Tegnap, holnap és piszkozatok 9:00-kor."
   },
   "notices": {
     "title": "Banki értesítések",
@@ -1170,6 +1187,12 @@
     "work": "Munka",
     "brands": "Márkák",
     "currency": "Devizák",
-    "things": "Egyéb"
+    "things": "Egyéb",
+    "phone": "A telefonon",
+    "rescan": "Telefon újraolvasása"
+  },
+  "digest": {
+    "yesterday": "Tegnap",
+    "tomorrow": "Holnap"
   }
 }

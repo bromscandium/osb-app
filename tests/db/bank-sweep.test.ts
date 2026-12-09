@@ -17,7 +17,8 @@ const { sweepConnections, LAST_SWEEP_KEY } =
 const { sweepOnOpen } = await import('@/features/banks/domain/open-sweep');
 const { readSetting, writeSetting } =
   await import('@/lib/db/repositories/settings');
-const { readChoice, setChoice } = await import('@/features/ai/domain/choice');
+const { readChoice, setChoice, setVendorModel } =
+  await import('@/features/ai/domain/choice');
 
 const NOW = new Date('2026-03-10T12:00:00.000Z');
 
@@ -109,18 +110,19 @@ describe('readChoice', () => {
   it('has no choice without a known vendor', async () => {
     expect(await readChoice()).toBeNull();
 
-    await setChoice('nobody', 'm');
+    await setChoice('nobody');
     expect(await readChoice()).toBeNull();
   });
 
-  it('keeps a known model and falls back to the first one', async () => {
-    await setChoice('openai', 'gpt-5.6-luna');
-    expect(await readChoice()).toMatchObject({ model: 'gpt-5.6-luna' });
+  it('keeps any typed model and falls back to the first one', async () => {
+    await setChoice('openai');
+    await setVendorModel('openai', 'gpt-6-luna');
+    expect(await readChoice()).toMatchObject({ model: 'gpt-6-luna' });
 
-    await setChoice('gemini', 'retired-model');
+    await setChoice('gemini');
     const choice = await readChoice();
     expect(choice?.vendor.id).toBe('gemini');
-    expect(choice?.model).toBe('gemini-3.5-flash-lite');
+    expect(choice?.model).toBe('gemini-4-hydrogen');
   });
 });
 

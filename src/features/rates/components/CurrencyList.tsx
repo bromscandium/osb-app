@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { CurrencyMark } from '@/components/icons/currency/CurrencyMark';
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
@@ -9,6 +10,8 @@ import {
   shownRate,
   type RateDirection,
 } from '@/features/rates/domain/direction';
+import { Text } from '@/components/ui/Text';
+import { LAYOUT } from '@/config/spacing';
 import { useVisibleCount } from '@/hooks/useVisibleCount';
 import { useTheme } from '@/lib/theme';
 
@@ -20,6 +23,7 @@ export interface CurrencyEntry {
 
 interface Props {
   rows: readonly CurrencyEntry[];
+  frequent?: readonly CurrencyEntry[];
   baseCurrency: string;
   direction: RateDirection;
   emptyTitle: string;
@@ -32,6 +36,7 @@ const readable = (rate: number): string =>
 
 export const CurrencyList = ({
   rows,
+  frequent = [],
   baseCurrency,
   direction,
   emptyTitle,
@@ -43,6 +48,27 @@ export const CurrencyList = ({
 
   const { shown, showMore } = useVisibleCount(countKey);
 
+  const row = (item: CurrencyEntry) => (
+    <SelectRow
+      key={item.code}
+      name={item.code}
+      leading={<CurrencyMark code={item.code} color={theme.primary} />}
+      trailing={
+        item.rate === undefined
+          ? null
+          : readable(shownRate(item.rate, direction))
+      }
+      selected={item.code === baseCurrency}
+      onPress={() => onPick(item.code)}
+    />
+  );
+
+  const caption = (title: string) => (
+    <Text variant="caption" className={`pt-3 ${LAYOUT.screenX}`}>
+      {title}
+    </Text>
+  );
+
   return (
     <ScreenFlatList
       data={rows.slice(0, shown)}
@@ -51,19 +77,16 @@ export const CurrencyList = ({
       onEndReachedThreshold={0.4}
       onEndReached={showMore}
       ListFooterComponent={<ListFooterLoader visible={rows.length > shown} />}
-      renderItem={({ item }) => (
-        <SelectRow
-          name={item.code}
-          leading={<CurrencyMark code={item.code} color={theme.primary} />}
-          trailing={
-            item.rate === undefined
-              ? null
-              : readable(shownRate(item.rate, direction))
-          }
-          selected={item.code === baseCurrency}
-          onPress={() => onPick(item.code)}
-        />
-      )}
+      ListHeaderComponent={
+        frequent.length > 0 && rows.length > 0 ? (
+          <View>
+            {caption(t('currency.frequent'))}
+            {frequent.map(row)}
+            {caption(t('common.all'))}
+          </View>
+        ) : undefined
+      }
+      renderItem={({ item }) => row(item)}
       ListEmptyComponent={<EmptyState icon="Coins" title={emptyTitle} />}
       accessibilityLabel={t('currency.title')}
     />

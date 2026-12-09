@@ -49,6 +49,7 @@ export interface Ledger {
 }
 
 const MOST_ROWS = 20;
+const MOST_CITED = 50;
 const DAY_MS = 86_400_000;
 
 const CAPPED =
@@ -65,6 +66,11 @@ const within = (row: CategoryRow, call: ToolCall): boolean => {
 
   return true;
 };
+
+export const thisMonthUnlessSet = (call: ToolCall, today: string): ToolCall =>
+  call.from || call.to
+    ? call
+    : { ...call, from: `${today.slice(0, 7)}-01`, to: today };
 
 const spending = (row: CategoryRow): boolean => row.type === 'expense';
 
@@ -150,19 +156,13 @@ const searched = (
   settings: ToolSettings,
 ): ToolAnswer => {
   const needle = (call.text ?? '').toLocaleLowerCase();
-
-  if (!needle) {
-    return {
-      text: 'searchTransactions needs a text to look for.',
-      cited: [],
-    };
-  }
+  const span = needle ? call : thisMonthUnlessSet(call, settings.today);
 
   const matching = ledger.rows.filter(
     (row) =>
-      within(row, call) &&
+      within(row, span) &&
       onAccount(row, call) &&
-      haystack(row).includes(needle),
+      (!needle || haystack(row).includes(needle)),
   );
 
   const found = matching.map((row) => ({
@@ -175,7 +175,7 @@ const searched = (
 
   return {
     text: [
-      `Found ${found.length} matching "${call.text}", totalling ${money(total, settings.baseCurrency)}.`,
+      `Found ${found.length} ${needle ? `matching "${call.text}"` : 'transactions'}, totalling ${money(total, settings.baseCurrency)}.`,
       ...(ledger.capped ? [CAPPED] : []),
       ...found
         .slice(0, MOST_ROWS)
@@ -184,7 +184,7 @@ const searched = (
             `${row.when} ${row.name}: ${money(row.value, settings.baseCurrency)}`,
         ),
     ].join('\n'),
-    cited: matching.map((row) => row.id),
+    cited: matching.slice(0, MOST_CITED).map((row) => row.id),
   };
 };
 

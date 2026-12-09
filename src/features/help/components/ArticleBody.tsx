@@ -12,7 +12,7 @@ const Rich = ({ text }: { text: string }) => (
   <>
     {spansIn(text).map((span, at) =>
       span.strong ? (
-        <Text key={at} variant="label">
+        <Text key={at} className="font-bold">
           {span.text}
         </Text>
       ) : (

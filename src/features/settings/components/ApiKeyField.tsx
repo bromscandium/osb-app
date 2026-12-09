@@ -16,6 +16,7 @@ import { readKey, writeApiKey } from '@/features/settings/domain/key-store';
 
 interface Props {
   slot: KeySlot;
+  bare?: boolean;
 }
 
 const TONE = {
@@ -30,7 +31,7 @@ const MESSAGE = {
   unknown: 'apiKeys.keyUnknown',
 } as const;
 
-export const ApiKeyField = ({ slot }: Props) => {
+export const ApiKeyField = ({ slot, bare = false }: Props) => {
   const { t } = useTranslation();
   const toast = useToast();
 
@@ -67,6 +68,32 @@ export const ApiKeyField = ({ slot }: Props) => {
     }
   };
 
+  const row = (
+    <View className="flex-row items-stretch gap-2">
+      <View className="flex-1">
+        <SecretField
+          revealLabel={t('security.reveal')}
+          hideLabel={t('security.hide')}
+          value={value}
+          onChangeText={setValue}
+          onBlur={() => void store()}
+          placeholder={t('apiKeys.keyPlaceholder')}
+        />
+      </View>
+
+      {canCheck(slot.id) ? (
+        <Button
+          variant="outline"
+          disabled={checking || value.trim().length === 0}
+          label={t('apiKeys.check')}
+          onPress={() => void verify()}
+        />
+      ) : null}
+    </View>
+  );
+
+  if (bare) return row;
+
   return (
     <Card className="mb-4">
       <Stack gap="field">
@@ -78,27 +105,7 @@ export const ApiKeyField = ({ slot }: Props) => {
             <Icon name="CircleCheck" size={16} color={theme.income} />
           ) : null}
         </View>
-        <View className="flex-row items-stretch gap-2">
-          <View className="flex-1">
-            <SecretField
-              revealLabel={t('security.reveal')}
-              hideLabel={t('security.hide')}
-              value={value}
-              onChangeText={setValue}
-              onBlur={() => void store()}
-              placeholder={t('apiKeys.keyPlaceholder')}
-            />
-          </View>
-
-          {canCheck(slot.id) ? (
-            <Button
-              variant="outline"
-              disabled={checking || value.trim().length === 0}
-              label={t('apiKeys.check')}
-              onPress={() => void verify()}
-            />
-          ) : null}
-        </View>
+        {row}
       </Stack>
     </Card>
   );

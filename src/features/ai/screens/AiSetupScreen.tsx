@@ -10,7 +10,7 @@ const AiSetupScreen = () => {
   const { t } = useTranslation();
 
   return (
-    <Screen scroll back title={t('ai.setup')}>
+    <Screen scroll back title={t('settings.ai')}>
       <Stack>
         <VendorSection />
         <AssistantPrefs />

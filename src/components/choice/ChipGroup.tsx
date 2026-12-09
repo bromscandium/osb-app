@@ -4,7 +4,6 @@ import { Pressable, View } from 'react-native';
 
 import { Stack } from '@/components/layout/Stack';
 
-import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
@@ -88,7 +87,7 @@ export const ChipGroup = <T extends string>({
               {badges || option.icon || option.color ? (
                 <EntityBadge
                   name={option.label}
-                  icon={asIconName(option.icon ?? null)}
+                  icon={option.icon ?? null}
                   color={option.color ?? null}
                   fallback="Shapes"
                   size={22}

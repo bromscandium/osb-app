@@ -12,7 +12,12 @@ import {
   folders,
   wipeDisk,
 } from '../unit/data/fake-files';
-import { createTestDb, seedMinimal, mockSettingsMirror } from './helpers';
+import {
+  createTestDb,
+  mockNotices,
+  mockSettingsMirror,
+  seedMinimal,
+} from './helpers';
 
 const { db } = createTestDb();
 const snapshot = { fails: false };
@@ -28,6 +33,8 @@ void mock.module('@/lib/db/client', () => ({
 }));
 
 mockSettingsMirror();
+
+mockNotices();
 
 void mock.module('expo-file-system', fakeFileSystem);
 void mock.module('expo-image-picker', () => ({}));

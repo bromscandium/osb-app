@@ -40,7 +40,12 @@ export interface DateRange {
 }
 
 export type ProviderFailure =
-  'credentials' | 'network' | 'rateLimited' | 'unsupported' | 'malformed';
+  | 'credentials'
+  | 'network'
+  | 'rateLimited'
+  | 'unsupported'
+  | 'malformed'
+  | 'unavailable';
 
 export interface PartialStatement {
   rows: ExternalTx[];

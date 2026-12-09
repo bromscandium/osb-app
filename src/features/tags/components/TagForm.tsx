@@ -4,12 +4,6 @@ import { View } from 'react-native';
 
 import { ColorField } from '@/components/fields/ColorField';
 import { Field } from '@/components/fields/Field';
-import { IconField } from '@/components/fields/IconField';
-import {
-  CATEGORY_ICON_NAMES,
-  iconChoices,
-  type IconName,
-} from '@/components/icons/names';
 import { Stack } from '@/components/layout/Stack';
 import { FormActions } from '@/components/rows/FormActions';
 import { Section } from '@/components/rows/Section';
@@ -23,7 +17,6 @@ import type { TagValues } from '@/lib/db/repositories/tags';
 export interface TagFormState {
   archived: boolean;
   name: string;
-  icon: IconName | null;
   color: string | null;
 }
 
@@ -54,7 +47,6 @@ export const TagForm = ({
   );
 
   const color = isEntityColor(form.color) ? form.color : suggested;
-  const icon = form.icon ?? CATEGORY_ICON_NAMES[0] ?? 'Tags';
 
   const submit = async () => {
     if (!form.name.trim()) {
@@ -62,7 +54,7 @@ export const TagForm = ({
       return;
     }
 
-    await onSubmit({ name: form.name, icon, color });
+    await onSubmit({ name: form.name, color });
   };
 
   return (
@@ -78,18 +70,6 @@ export const TagForm = ({
               setError('');
             }}
             error={error}
-          />
-
-          <IconField
-            searchPlaceholder={t('common.search')}
-            label={t('common.icon')}
-            quiet
-            options={iconChoices(CATEGORY_ICON_NAMES)}
-            value={icon}
-            color={color}
-            onChange={(value) =>
-              setForm((current) => ({ ...current, icon: value }))
-            }
           />
 
           <View className="border-t border-border" />

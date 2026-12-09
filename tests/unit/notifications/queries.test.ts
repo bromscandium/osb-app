@@ -14,7 +14,9 @@ const declared = (): string[] => {
   const xml = readFileSync(MANIFEST, 'utf8');
   const block = /<queries>([\s\S]*?)<\/queries>/.exec(xml)?.[1] ?? '';
 
-  return [...block.matchAll(/android:name="([^"]+)"/g)].map((one) => one[1]!);
+  return [...block.matchAll(/<package android:name="([^"]+)"/g)].map(
+    (one) => one[1]!,
+  );
 };
 
 const watched = [...new Set(noticeBanks.flatMap((bank) => [...bank.packages]))];

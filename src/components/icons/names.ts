@@ -44,6 +44,7 @@ export const ICON_NAMES = [
   'Ban',
   'BadgeCheck',
   'Check',
+  'Circle',
   'CircleCheck',
   'Paperclip',
   'Copy',
@@ -277,6 +278,7 @@ export const asIconName = (value: string | null): IconName | null =>
 
 export const UI_ICON_NAMES: LucideIconName[] = [
   'Ban',
+  'Circle',
   'BadgeCheck',
   'Check',
   'CircleCheck',

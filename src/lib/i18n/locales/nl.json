@@ -29,7 +29,8 @@
     "archive": "Archiveren",
     "notImplemented": "Nog niet gebouwd",
     "showAll": "Alles tonen",
-    "clear": "Wissen"
+    "clear": "Wissen",
+    "loadFailed": "Kon niet worden geladen"
   },
   "tabs": {
     "transactions": "Boekingen",
@@ -181,7 +182,9 @@
     "receiptShoot": "Foto maken",
     "receiptPick": "Foto kiezen",
     "itemsTotal": "Totaal artikelen",
-    "fee": "Kosten"
+    "fee": "Kosten",
+    "scanReceipts": "Foto’s als bonnetjes lezen",
+    "assistantDigest": "Dagoverzicht in de chat"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -197,7 +200,6 @@
     "currency": "Valuta",
     "openingBalance": "Beginsaldo",
     "hidden": "Verbergen in lijsten",
-    "hiddenHint": "Telt nog steeds mee in totalen, wordt alleen niet standaard getoond.",
     "notFound": "Deze rekening bestaat niet meer",
     "archive": "Rekening archiveren",
     "errors": {
@@ -413,13 +415,13 @@
     "errorRateLimited": "De bank vraagt om een pauze. Probeer het over een minuut.",
     "errorMalformed": "De bank antwoordde met iets onleesbaars",
     "errorUnsupported": "Deze verbinding kan dat niet",
+    "errorUnavailable": "De bank reageert nu niet. Probeer het later opnieuw.",
     "manageHint": "Een hier toegevoegde verbinding verschijnt onder Banken, waar de rekeningen worden gekoppeld en gesynchroniseerd.",
     "linked": "Rekening gekoppeld",
     "linkFailed": "Kon deze rekening niet koppelen",
     "loadAccounts": "Rekeningen laden",
-    "banksTab": "Banken",
-    "cryptosTab": "Crypto's",
-    "draftFirst": "Opslaan als concept"
+    "draftFirst": "Opslaan als concept",
+    "notConnected": "Niet verbonden"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",
@@ -553,14 +555,13 @@
     "saved": "Transactie opgeslagen",
     "mode": "Modus",
     "clearChat": "Chat wissen",
-    "clearChatHint": "Alle berichten verdwijnen. De chat wist zichzelf ook na een dag zonder gebruik.",
+    "clearChatHint": "Alle berichten verdwijnen.",
     "cited": "Transacties",
     "showAllCited_one": "{{count}} transactie tonen",
     "showAllCited_other": "Alle {{count}} transacties tonen",
     "greeting": "Hoi, ik ben je assistent. Vraag me iets over je geld.",
     "ask": "Vraag de assistent",
     "placeholder": "Typ iets",
-    "setup": "Instellen",
     "dictate": "Zeg het hardop",
     "listening": "Ik luister",
     "micRefused": "De microfoon is niet toegestaan",
@@ -570,7 +571,16 @@
     "allowOnce": "Alleen nu",
     "alwaysAuto": "Altijd",
     "missing": "Ontbreekt nog: {{fields}}",
-    "allowed": "Toegestaan"
+    "allowed": "Toegestaan",
+    "errors": {
+      "credentials": "De aanbieder heeft de sleutel geweigerd.",
+      "rateLimited": "De limiet van deze sleutel is voorlopig op. Probeer het later opnieuw.",
+      "unsupported": "Dat model bestaat niet. Controleer de naam.",
+      "network": "De aanbieder was niet bereikbaar.",
+      "malformed": "Het model antwoordde iets onleesbaars.",
+      "unavailable": "Het model is nu overbelast. Probeer het later opnieuw.",
+      "noneAnswered": "Noch {{model}} noch {{fallback}} gaf antwoord. Probeer het later opnieuw."
+    }
   },
   "security": {
     "appLock": "Appvergrendeling",
@@ -761,7 +771,11 @@
     "updated": "Wisselkoersen bijgewerkt",
     "unavailable": "Wisselkoersen konden niet worden bijgewerkt",
     "never": "Nooit bijgewerkt",
-    "lastUpdated": "Bijgewerkt {{when}}"
+    "lastUpdated": "Bijgewerkt {{when}}",
+    "ownSource": "Koers-URL",
+    "ownFound_one": "{{count}} koers gevonden",
+    "ownFound_other": "{{count}} koersen gevonden",
+    "ownInvalid": "Dit adres geeft geen koersen terug."
   },
   "currency": {
     "title": "Valuta",
@@ -804,8 +818,8 @@
       },
       "kept": {
         "title": "Wat wordt bewaard en hoe lang",
-        "summary": "Het gesprek blijft op de telefoon en wordt automatisch gewist.",
-        "body": "## Waar het gesprek zich bevindt\n\nOp deze telefoon, in de eigen opslag van de app, naast het grootboek. Het wordt nergens gesynchroniseerd en maakt geen deel uit van een geëxporteerde reservekopie.\n\n---\n\n## Hoe lang het blijft\n\n- Het blijft behouden als je het scherm verlaat of de app sluit, zodat je kunt terugkeren naar een antwoord.\n\n- Het wordt gewist zodra er een dag voorbij is zonder dat je de app hebt gebruikt.\n\nJe kunt het op elk moment zelf wissen:\n\n1. De prullenbak in de koptekst van de chat.\n2. De knop onderaan het instellingentabblad.\n\nBeide verwijderen elk bericht onmiddellijk.\n\n---\n\n## Wat de aanbieder bewaart\n\nDat is iets tussen jou en hen, en het is raadzaam om hun voorwaarden te lezen.\n\n> Wat deze app beheerst is wat er wordt verzonden, zoals beschreven in \"Wat de assistent kan zien\". Wat er daarna mee gebeurt is hun beleid, niet het onze.\n\n---\n\n## Concepten\n\nEen transactie die de assistent voorstelde maar die je nooit hebt opgeslagen maakt deel uit van het gesprek, niet van het grootboek. Het wissen van de chat verwijdert dit. Het is nooit een transactie geweest."
+        "summary": "Het gesprek blijft op de telefoon tot u het wist.",
+        "body": "## Waar het gesprek zich bevindt\n\nOp deze telefoon, in de eigen opslag van de app, naast het grootboek. Het wordt nergens gesynchroniseerd en maakt geen deel uit van een geëxporteerde reservekopie.\n\n---\n\n## Hoe lang het blijft\n\n- Het blijft behouden als je het scherm verlaat of de app sluit, zodat je kunt terugkeren naar een antwoord.\n\n\nJe kunt het op elk moment zelf wissen:\n\n1. De prullenbak in de koptekst van de chat.\n2. De knop onderaan het instellingentabblad.\n\nBeide verwijderen elk bericht onmiddellijk.\n\n---\n\n## Wat de aanbieder bewaart\n\nDat is iets tussen jou en hen, en het is raadzaam om hun voorwaarden te lezen.\n\n> Wat deze app beheerst is wat er wordt verzonden, zoals beschreven in \"Wat de assistent kan zien\". Wat er daarna mee gebeurt is hun beleid, niet het onze.\n\n---\n\n## Concepten\n\nEen transactie die de assistent voorstelde maar die je nooit hebt opgeslagen maakt deel uit van het gesprek, niet van het grootboek. Het wissen van de chat verwijdert dit. Het is nooit een transactie geweest."
       },
       "wrong": {
         "title": "Wanneer het misgaat",
@@ -914,6 +928,11 @@
         "title": "Waarom een transactie haar koers behoudt",
         "summary": "De geschiedenis verandert niet wanneer de koers van vandaag dat wel doet.",
         "body": "Wanneer een transactie in een andere valuta wordt opgeslagen, wordt de koers van die dag erin vastgelegd en blijft daar staan.\n\n---\n\n## Wat dat voorkomt\n\nWaar dat niet het geval zou zijn, zou een in het buitenland gekochte koffie in maart elke keer dat je de app opende een ander bedrag kosten — niet omdat er iets gebeurde, maar omdat een tabel verschoof. Een rapport van vorig jaar zou elke ochtend een ander rapport zijn, en geen enkel cijfer daarin zou tegen een bon kunnen worden gecontroleerd.\n\n## Wat er wordt opgeslagen\n\nDrie dingen reizen met elke rij mee:\n\n1. Het bedrag, in de valuta waarin het is betaald.\n2. Het bedrag dat daadwerkelijk van de rekening is afgeschreven, wanneer de rekening een andere valuta aanhoudt.\n3. De koers naar de basisvaluta op het moment van vastleggen.\n\n## Wanneer je het moet herberekenen\n\nBewerk de transactie. De koers is een veld zoals elk ander, en beide richtingen ervan zijn afleesbaar — hoeveel van de ene valuta de andere kost, en vice versa.\n\n> Een bank die een betaling met een pinpas dagen later verwerkt, gebruikt vaak een andere koers dan op de dag van aankoop. Het bedrag dat daadwerkelijk van de rekening is gegaan, is het bedrag dat moet worden ingevoerd."
+      },
+      "own": {
+        "title": "Eigen koersbron",
+        "summary": "Elk adres dat antwoordt met een lijst koersen kan de app voeden.",
+        "body": "Koersen komen standaard uit een gratis openbare bron. Onder **Valuta**, onderaan elk tabblad, kun je een sleutel voor een betere toevoegen of een eigen adres opgeven.\n\n---\n\n## Sleutels\n\n- **Valuta** — een ExchangeRate-API-sleutel verhoogt de limieten en de versheid.\n- **Crypto** — een CoinGecko-sleutel.\n- **Metalen** — een Metals-API-sleutel. Metalen verschijnen alleen daarmee.\n\nEen sleutel toevoegen of wijzigen behoudt alle koersen die je al hebt. Vernieuwen voegt toe en werkt bij; het haalt niets weg.\n\n## Een eigen adres\n\nSchrijf het adres met `{base}` op de plek van de basisvaluta, bijvoorbeeld `https://example.com/latest/{base}`. De app vervangt `{base}` door je basisvaluta en leest het antwoord.\n\nHet antwoord wordt geaccepteerd als het JSON is met een lijst koersen onder `rates`, `conversion_rates` of `data`: elke code is twee tot tien letters of cijfers en begint met een letter, en elke koers is een positief getal. Een veld `base` of `base_code` vertelt de app in welke valuta de koersen staan, en ze worden omgerekend naar de jouwe.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nEen code die nergens anders bestaat, zoals `MYCOIN`, wordt een eigen valuta, klaar voor gebruik op een rekening.\n\n> **Controleren** haalt het adres één keer op en zegt hoeveel koersen er gevonden zijn."
       }
     },
     "data": {
@@ -1088,13 +1107,10 @@
   },
   "apiKeys": {
     "banking": "Bankieren",
-    "ai": "AI-aanbieders",
     "rates": "Koersen en crypto",
     "metals": "Metalen",
-    "aiHint": "Voeg de sleutel toe van de aanbieder die je gebruikt. Het model kies je in de assistent.",
     "ratesHint": "Koersen werken zonder sleutel. Je eigen sleutel verhoogt de limieten.",
     "metalsHint": "Zonder sleutel worden geen metalen getoond.",
-    "providerHint": "De sleutel blijft in de sleutelopslag van het toestel.",
     "fiatHint": "Valutakoersen.",
     "cryptoHint": "Cryptokoersen.",
     "check": "Controleren",
@@ -1103,23 +1119,18 @@
     "keyInvalid": "De sleutel werd geweigerd",
     "keyUnknown": "Kon niet controleren",
     "currencies": "Valuta",
-    "aiShort": "AI",
     "attempts": "Pogingen",
     "eraseAfter": "Wissen na foute pogingen"
   },
   "notifications": {
     "title": "Meldingen",
-    "tabSystem": "Meldingen",
-    "tabInApp": "In de app",
+    "tabSystem": "Telefoon",
+    "tabInApp": "Applicatie",
     "budgetNear": "Budget bijna bereikt",
-    "budgetNearHint": "Wanneer een budget negen tiende van zijn limiet overschrijdt.",
     "budgetOver": "Budget overschreden",
-    "budgetOverHint": "Wanneer een budget zijn limiet overschrijdt.",
     "recurringDue": "Terugkerende betaling verschuldigd",
-    "recurringDueHint": "Elke betaling die je handmatig plaatst heeft een eigen herinnering: een dag van tevoren om 12:00, tenzij anders ingesteld in de editor.",
     "recurringDueBody": "{{name}} is verschuldigd",
     "draftsWaiting": "Concepten wachten",
-    "draftsWaitingHint": "Sommige boekingen zijn nog concept.",
     "draftsCount_one": "{{count}} concept wacht om ingevuld te worden.",
     "draftsCount_other": "{{count}} concepten wachten om ingevuld te worden.",
     "systemHint": "Verzonden door Android, komt aan met de app gesloten.",
@@ -1128,15 +1139,21 @@
     "atTime": "Om",
     "daysBefore": "Dagen ervoor",
     "allow": "Toestaan",
-    "channelLimits": "Limieten",
-    "channelLimitsHint": "Een budget dat je al bent gepasseerd.",
-    "channelReminders": "Herinneringen",
-    "channelRemindersHint": "Betalingen, wachtende concepten.",
+    "channelBudgetNear": "Budget bijna bereikt",
+    "channelBudgetNearHint": "Wanneer een budget negen tiende van zijn limiet overschrijdt.",
+    "channelBudgetOver": "Budget overschreden",
+    "channelBudgetOverHint": "Wanneer een budget zijn limiet overschrijdt.",
+    "channelRecurringDue": "Terugkerende betaling verschuldigd",
+    "channelRecurringDueHint": "Elke betaling die je handmatig plaatst heeft een eigen herinnering: een dag van tevoren om 12:00, tenzij anders ingesteld in de editor.",
+    "channelDraftsWaiting": "Concepten wachten",
+    "channelDraftsWaitingHint": "Sommige boekingen zijn nog concept.",
     "channelSync": "Synchronisatie",
     "channelSyncHint": "Wat een bank zelf in het boek schreef.",
     "confirmations": "Bevestigingen in de app tonen",
-    "confirmationsHint": "Fouten worden altijd getoond.",
-    "general": "Algemeen"
+    "general": "Algemeen",
+    "dailyDigest": "Dagoverzicht",
+    "channelDailyDigest": "Dagoverzicht",
+    "channelDailyDigestHint": "Gisteren, morgen en concepten om 9:00."
   },
   "notices": {
     "title": "Bankmeldingen",
@@ -1170,6 +1187,12 @@
     "work": "Werk",
     "brands": "Merken",
     "currency": "Valuta",
-    "things": "Overig"
+    "things": "Overig",
+    "phone": "Op de telefoon",
+    "rescan": "Telefoon opnieuw doorzoeken"
+  },
+  "digest": {
+    "yesterday": "Gisteren",
+    "tomorrow": "Morgen"
   }
 }

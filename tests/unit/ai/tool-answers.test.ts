@@ -88,10 +88,25 @@ describe('searchTransactions', () => {
     expect(answer).toContain('Found 1');
   });
 
-  it('says what it needs when given nothing to find', () => {
-    expect(toolText(call({}), ledger({ rows }), settings)).toContain(
-      'needs a text',
+  it('counts every transaction in the period when given no word', () => {
+    expect(
+      toolText(
+        call({ from: '2026-08-01', to: '2026-08-31' }),
+        ledger({ rows }),
+        settings,
+      ),
+    ).toContain(`Found ${rows.length} transactions`);
+  });
+
+  it('answers zero for a month with no transactions, not a failure', () => {
+    const answer = runTool(
+      call({ from: '2026-03-01', to: '2026-03-31' }),
+      ledger({ rows }),
+      settings,
     );
+
+    expect(answer.text).toContain('Found 0 transactions');
+    expect(answer.cited).toEqual([]);
   });
 });
 

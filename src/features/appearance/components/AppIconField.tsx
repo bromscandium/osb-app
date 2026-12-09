@@ -4,7 +4,6 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { Loader } from '@/components/feedback/Loader';
 import { BrandMark } from '@/components/navigation/BrandMark';
-import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/cn';
@@ -74,15 +73,6 @@ export const AppIconField = ({ value, busy, onChange }: Props) => {
                 </View>
               ) : null}
             </View>
-
-            <Text
-              variant="caption"
-              numberOfLines={2}
-              className="w-full text-center"
-              tone={active ? 'primary' : 'muted'}
-            >
-              {t(option.labelKey)}
-            </Text>
           </Pressable>
         );
       })}

@@ -2,6 +2,7 @@ import { File, Paths } from 'expo-file-system';
 
 import { attachmentDirectory } from '@/features/attachments/domain/store';
 import { isPhoto } from '@/features/attachments/domain/names';
+import { PHONE_ICON_FOLDER, phoneIconFolder } from '@/lib/phone-icons';
 import { isSealedName, openWithPassword } from './backup-crypto';
 import { LEDGER_FILE } from './backup-name';
 import { isZip } from './zip-magic';
@@ -16,14 +17,15 @@ export const unpackPhotos = async (archive: Uint8Array): Promise<number> => {
 
   for (const [path, bytes] of Object.entries(unzipSync(archive))) {
     const name = path.split('/').pop() ?? '';
-    if (!isPhoto(name)) continue;
+    const icon = path.startsWith(`${PHONE_ICON_FOLDER}/`);
+    if (!icon && !isPhoto(name)) continue;
 
-    const file = new File(target, name);
+    const file = new File(icon ? phoneIconFolder() : target, name);
     if (file.exists) file.delete();
 
     file.create();
     file.writeSync(bytes);
-    unpacked += 1;
+    if (!icon) unpacked += 1;
   }
 
   return unpacked;

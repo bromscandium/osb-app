@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSquare } from '@/hooks/useSquare';
+import { Image } from 'expo-image';
+import { appIcon } from '@modules/osb-notices';
+import { withTries } from '@/lib/async/tries';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { PickerSheet } from '@/components/choice/PickerSheet';
-import { Segmented } from '@/components/choice/Segmented';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Text } from '@/components/ui/Text';
@@ -23,13 +26,8 @@ import {
   linksFor,
   type NoticeLink,
 } from '@/features/notifications/domain/links';
-import {
-  holdingOf,
-  institutions,
-  type Holding,
-} from '@/features/banks/domain/institutions';
+import { institutions } from '@/features/banks/domain/institutions';
 import { noticeBanks } from '@/lib/providers/notices/banks';
-import type { TranslationKey } from '@/lib/i18n/keys';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveQuery } from '@/lib/db/live';
 
@@ -39,18 +37,18 @@ const institutionFor = (packageName: string): string | null =>
   noticeBanks.find((template) => template.packages.includes(packageName))
     ?.institutionId ?? null;
 
-interface Kind {
-  holds: Holding;
-  labelKey: TranslationKey;
-}
+const ROUNDED = { borderRadius: 8 } as const;
 
-const KINDS: readonly Kind[] = [
-  { holds: 'bank', labelKey: 'connections.banksTab' },
-  { holds: 'crypto', labelKey: 'connections.cryptosTab' },
-];
+const picturesFrom = (
+  drawn: readonly (readonly [string, string | null])[],
+): Record<string, string> =>
+  Object.fromEntries(
+    drawn.filter((pair): pair is readonly [string, string] => pair[1] !== null),
+  );
 
 interface BankRowProps {
   packageName: string;
+  picture: string | null;
   linked: string;
   own: boolean;
   divided: boolean;
@@ -60,6 +58,7 @@ interface BankRowProps {
 
 const BankRow = ({
   packageName,
+  picture,
   linked,
   own,
   divided,
@@ -71,19 +70,28 @@ const BankRow = ({
   const id = institutionFor(packageName);
   const bank = institutions.find((one) => one.id === id) ?? null;
   const name = bank?.name ?? packageName;
+  const square = useSquare();
 
   return (
     <SelectRow
       name={name}
       subtitle={packageName}
       leading={
-        <EntityBadge
-          name={name}
-          icon={asIconName(bank?.icon ?? null)}
-          color={null}
-          fallback="Landmark"
-          size={32}
-        />
+        picture ? (
+          <Image
+            source={{ uri: `data:image/png;base64,${picture}` }}
+            style={[square(32), ROUNDED]}
+            accessibilityIgnoresInvertColors
+          />
+        ) : (
+          <EntityBadge
+            name={name}
+            icon={asIconName(bank?.icon ?? null)}
+            color={null}
+            fallback="Landmark"
+            size={32}
+          />
+        )
       }
       trailing={linked.length > 0 ? linked : null}
       tag={own ? t('notices.custom') : null}
@@ -112,19 +120,39 @@ interface Props {
 export const BankLinks = ({ onReady }: Props) => {
   const { t } = useTranslation();
   const [apps, setApps] = useState<string[] | null>(null);
-  const [links, setLinks] = useState<NoticeLink[]>([]);
+  const [links, setLinks] = useState<NoticeLink[] | null>(null);
   const [picking, setPicking] = useState<string | null>(null);
   const [own, setOwn] = useState<string[]>([]);
-  const [holds, setHolds] = useState<Holding>('bank');
+  const [pictures, setPictures] = useState<Record<string, string>>({});
   const { data: accounts } = useLiveQuery(accountListQuery());
 
-  const look = useCallback(() => {
-    void ownPackages().then((own) => {
-      setOwn(own);
-      setApps([...new Set([...installedBanks(), ...own])]);
-    });
+  const [failed, setFailed] = useState(false);
 
-    void noticeLinks().then(setLinks);
+  const look = useCallback(() => {
+    void withTries(async () => {
+      const mine = await ownPackages();
+
+      const found = [...new Set([...installedBanks(), ...mine])];
+      const drawn = await Promise.all(
+        found.map(async (name) => [name, await appIcon(name)] as const),
+      );
+
+      return {
+        mine,
+        found,
+        drawn,
+        linked: await noticeLinks(),
+      };
+    }).then(
+      ({ mine, found, drawn, linked }) => {
+        setOwn(mine);
+        setPictures(picturesFrom(drawn));
+        setApps(found);
+        setLinks(linked);
+        setFailed(false);
+      },
+      () => setFailed(true),
+    );
   }, []);
 
   useEffect(() => {
@@ -134,20 +162,19 @@ export const BankLinks = ({ onReady }: Props) => {
   }, [look]);
 
   useEffect(() => {
-    if (apps !== null) onReady();
-  }, [apps, onReady]);
+    if (failed || (apps !== null && links !== null && accounts)) onReady();
+  }, [failed, apps, links, accounts, onReady]);
 
-  const held = (kind: Holding): string[] =>
-    (apps ?? []).filter(
-      (packageName) => holdingOf(institutionFor(packageName)) === kind,
+  if (failed && apps === null)
+    return (
+      <Section title={t('notices.apps')}>
+        <Text variant="caption" tone="destructive">
+          {t('common.loadFailed')}
+        </Text>
+      </Section>
     );
 
-  const there = KINDS.filter((kind) => held(kind.holds).length > 0);
-  const showing = there.some((kind) => kind.holds === holds)
-    ? holds
-    : (there[0]?.holds ?? 'bank');
-
-  const mine = held(showing);
+  const mine = apps ?? [];
 
   const named = (id: string | null): string | null =>
     (accounts ?? []).find((account) => account.id === id)?.name ?? null;
@@ -165,7 +192,7 @@ export const BankLinks = ({ onReady }: Props) => {
       return;
     }
 
-    const already = linksFor(links, picking).some(
+    const already = linksFor(links ?? [], picking).some(
       (one) => one.accountId === accountId,
     );
 
@@ -181,17 +208,6 @@ export const BankLinks = ({ onReady }: Props) => {
 
   return (
     <Section title={t('notices.apps')}>
-      {there.length > 1 ? (
-        <Segmented
-          value={showing}
-          onChange={setHolds}
-          options={there.map((kind) => ({
-            value: kind.holds,
-            label: t(kind.labelKey),
-          }))}
-        />
-      ) : null}
-
       {mine.length === 0 ? (
         <Text variant="caption">{t('notices.noApps')}</Text>
       ) : (
@@ -200,7 +216,8 @@ export const BankLinks = ({ onReady }: Props) => {
             <BankRow
               key={packageName}
               packageName={packageName}
-              linked={linksFor(links, packageName)
+              picture={pictures[packageName] ?? null}
+              linked={linksFor(links ?? [], packageName)
                 .map((one) => named(one.accountId))
                 .filter(Boolean)
                 .join(' · ')}

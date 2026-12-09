@@ -43,7 +43,10 @@ import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 import { PhotoButton } from '@/features/attachments/components/PhotoButton';
 import { Confirm } from '@/components/overlays/Confirm';
 import { IconButton } from '@/components/ui/IconButton';
-import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
+import {
+  AssistantSheet,
+  FormActionRow,
+} from '@/features/transactions/components/AssistantSheet';
 import type { ReceiptItem } from '@/features/ai/domain/receipt';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
@@ -131,14 +134,6 @@ const useEditedRows = (id: string) => {
   };
 };
 
-interface BelowProps {
-  assistant: boolean;
-  composer: React.ReactNode;
-}
-
-const EditBelow = ({ assistant, composer }: BelowProps) =>
-  assistant ? composer : undefined;
-
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
   const submitRef = useRef<(() => Promise<void>) | null>(null);
@@ -154,10 +149,6 @@ const EditTransactionScreen = () => {
     null,
   );
   const body = useRef<ScrollViewInstance | null>(null);
-
-  const reachComposer = useCallback(() => {
-    setTimeout(() => body.current?.scrollToEnd({ animated: true }), 260);
-  }, []);
 
   const [dirty, setDirty] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -274,30 +265,30 @@ const EditTransactionScreen = () => {
         bindAppend={(run) => {
           appendRef.current = run;
         }}
-        below={
-          <EditBelow
-            assistant={prefs.assistantButton}
-            composer={
-              <AssistantComposer
-                onFocus={reachComposer}
-                context={context}
-                past={past ?? []}
-                listensFirst={prefs.assistantVoiceFirst}
-                onFilled={(draft) => {
-                  fillRef.current?.(draft);
-
-                  if (prefs.assistantAutoSave) void submitRef.current?.();
-                }}
+        after={
+          <FormActionRow
+            photo={
+              <PhotoButton
+                photos={photos.photos}
+                onAdd={photos.add}
+                onRemove={photos.remove}
+                onRead={(receipt) => appendRef.current?.(receipt.items)}
               />
             }
-          />
-        }
-        after={
-          <PhotoButton
-            photos={photos.photos}
-            onAdd={photos.add}
-            onRemove={photos.remove}
-            onRead={(receipt) => appendRef.current?.(receipt.items)}
+            assistant={
+              prefs.assistantButton ? (
+                <AssistantSheet
+                  context={context}
+                  past={past ?? []}
+                  listensFirst={prefs.assistantVoiceFirst}
+                  onFilled={(draft) => {
+                    fillRef.current?.(draft);
+
+                    if (prefs.assistantAutoSave) void submitRef.current?.();
+                  }}
+                />
+              ) : null
+            }
           />
         }
         onSubmitSplit={async (values, itemsLine, chosen, status) => {

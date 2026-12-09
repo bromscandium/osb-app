@@ -29,7 +29,8 @@
     "archive": "Arhivează",
     "notImplemented": "Încă nefăcut",
     "showAll": "Arată tot",
-    "clear": "Șterge"
+    "clear": "Șterge",
+    "loadFailed": "Nu s-a putut încărca"
   },
   "tabs": {
     "transactions": "Tranzacții",
@@ -183,7 +184,9 @@
     "receiptShoot": "Fă o poză",
     "receiptPick": "Alege o poză",
     "itemsTotal": "Total articole",
-    "fee": "Comision"
+    "fee": "Comision",
+    "scanReceipts": "Citește fotografiile ca bonuri",
+    "assistantDigest": "Rezumat zilnic în chat"
   },
   "accounts": {
     "title": "Conturi",
@@ -199,7 +202,6 @@
     "currency": "Monedă",
     "openingBalance": "Sold inițial",
     "hidden": "Ascunde din liste",
-    "hiddenHint": "Se numără în continuare la totaluri, doar că nu apare implicit.",
     "notFound": "Acest cont nu mai există",
     "archive": "Arhivează contul",
     "errors": {
@@ -418,13 +420,13 @@
     "errorRateLimited": "Banca cere o pauză. Încearcă peste un minut.",
     "errorMalformed": "Banca a răspuns cu ceva ilizibil",
     "errorUnsupported": "Această conexiune nu poate face asta",
+    "errorUnavailable": "Banca nu răspunde acum. Încercați mai târziu.",
     "manageHint": "O conexiune adăugată aici apare în Bănci, unde conturile ei se leagă și se sincronizează.",
     "linked": "Cont conectat",
     "linkFailed": "Contul nu a putut fi conectat",
     "loadAccounts": "Încarcă conturile",
-    "banksTab": "Bănci",
-    "cryptosTab": "Cripto",
-    "draftFirst": "Salvează ca ciornă"
+    "draftFirst": "Salvează ca ciornă",
+    "notConnected": "Neconectat"
   },
   "appearance": {
     "empty": "Urmează tema sistemului",
@@ -558,7 +560,7 @@
     "saved": "Tranzacție salvată",
     "mode": "Mod",
     "clearChat": "Golește conversația",
-    "clearChatHint": "Toate mesajele dispar. Conversația se golește și singură după o zi de neutilizare.",
+    "clearChatHint": "Toate mesajele dispar.",
     "cited": "Tranzacții",
     "showAllCited_one": "Arată {{count}} tranzacție",
     "showAllCited_few": "Arată toate cele {{count}} tranzacții",
@@ -566,7 +568,6 @@
     "greeting": "Salut, sunt asistentul tău. Întreabă-mă despre banii tăi.",
     "ask": "Întreabă asistentul",
     "placeholder": "Scrie ceva",
-    "setup": "Configurare",
     "dictate": "Spune cu voce tare",
     "listening": "Ascult",
     "micRefused": "Microfonul nu este permis",
@@ -576,7 +577,16 @@
     "allowOnce": "Doar acum",
     "alwaysAuto": "Mereu",
     "missing": "Lipsesc: {{fields}}",
-    "allowed": "Permis"
+    "allowed": "Permis",
+    "errors": {
+      "credentials": "Furnizorul a refuzat cheia.",
+      "rateLimited": "Limita acestei chei s-a epuizat deocamdată. Încercați mai târziu.",
+      "unsupported": "Nu există un astfel de model. Verificați-i numele.",
+      "network": "Furnizorul nu a putut fi contactat.",
+      "malformed": "Modelul a răspuns ceva ilizibil.",
+      "unavailable": "Modelul este suprasolicitat acum. Încercați mai târziu.",
+      "noneAnswered": "Nici {{model}}, nici {{fallback}} nu a răspuns. Încercați mai târziu."
+    }
   },
   "security": {
     "appLock": "Blocarea aplicației",
@@ -771,7 +781,12 @@
     "updated": "Cursuri valutare actualizate",
     "unavailable": "Cursurile valutare nu au putut fi actualizate",
     "never": "Niciodată actualizate",
-    "lastUpdated": "Actualizate {{when}}"
+    "lastUpdated": "Actualizate {{when}}",
+    "ownSource": "URL cursuri",
+    "ownFound_one": "{{count}} curs găsit",
+    "ownFound_few": "{{count}} cursuri găsite",
+    "ownFound_other": "{{count}} de cursuri găsite",
+    "ownInvalid": "Această adresă nu returnează cursuri."
   },
   "currency": {
     "title": "Monedă",
@@ -814,8 +829,8 @@
       },
       "kept": {
         "title": "Ce se păstrează și pentru cât timp",
-        "summary": "Conversația rămâne pe telefon și se șterge singură.",
-        "body": "## Unde se află conversația\n\nPe acest telefon, în stocarea proprie a aplicației, alături de registru. Nu este sincronizată nicăieri și nu face parte dintr-o copie de siguranță pe care o exporți.\n\n---\n\n## Cât timp rămâne\n\n- Rămâne salvată dacă ieși din ecran sau închizi aplicația, ca să poți revizui un răspuns.\n\n- Se șterge singură după ce a trecut o zi fără să o folosești.\n\nPoți șterge conversația singur oricând:\n\n1. Folosind coșul de gunoi din antetul chatului.\n2. Folosind butonul de la baza filei de configurare.\n\nAmbele metode elimină fiecare mesaj imediat.\n\n---\n\n## Ce păstrează furnizorul\n\nAcest aspect privește relația ta cu furnizorul și merită să citești termenii acestuia.\n\n> Ceea ce controlează această aplicație este ceea ce trimite, aspect descris în secțiunea „Ce poate vedea asistentul”. Ce se întâmplă cu datele ulterior depinde de politica lor, nu de a noastră.\n\n---\n\n## Ciorne\n\nO tranzacție propusă de asistent pe care nu ai salvat-o niciodată face parte din conversație, nu din registru. Ștergerea chatului o elimină. Aceasta nu a fost niciodată o tranzacție."
+        "summary": "Conversația rămâne pe telefon până când o ștergi.",
+        "body": "## Unde se află conversația\n\nPe acest telefon, în stocarea proprie a aplicației, alături de registru. Nu este sincronizată nicăieri și nu face parte dintr-o copie de siguranță pe care o exporți.\n\n---\n\n## Cât timp rămâne\n\n- Rămâne salvată dacă ieși din ecran sau închizi aplicația, ca să poți revizui un răspuns.\n\n\nPoți șterge conversația singur oricând:\n\n1. Folosind coșul de gunoi din antetul chatului.\n2. Folosind butonul de la baza filei de configurare.\n\nAmbele metode elimină fiecare mesaj imediat.\n\n---\n\n## Ce păstrează furnizorul\n\nAcest aspect privește relația ta cu furnizorul și merită să citești termenii acestuia.\n\n> Ceea ce controlează această aplicație este ceea ce trimite, aspect descris în secțiunea „Ce poate vedea asistentul”. Ce se întâmplă cu datele ulterior depinde de politica lor, nu de a noastră.\n\n---\n\n## Ciorne\n\nO tranzacție propusă de asistent pe care nu ai salvat-o niciodată face parte din conversație, nu din registru. Ștergerea chatului o elimină. Aceasta nu a fost niciodată o tranzacție."
       },
       "wrong": {
         "title": "Când apar erori",
@@ -924,6 +939,11 @@
         "title": "De ce o tranzacție își păstrează cursul",
         "summary": "Istoricul nu se modifică atunci când cursul de astăzi o face.",
         "body": "Când este salvată o tranzacție în altă monedă, cursul din acea zi este înregistrat în ea și rămâne neschimbat.\n\n---\n\n## Ce previne acest lucru\n\nFără el, o cafea cumpărată în străinătate în martie ar costa o sumă diferită de fiecare dată când deschideți aplicația — nu pentru că s-a întâmplat ceva, ci pentru că s-a modificat un tabel. Un raport de anul trecut ar fi un raport diferit în fiecare dimineață, iar nicio cifră din el nu ar putea fi verificată pe baza unui bon.\n\n## Ce se stochează\n\nTrei elemente însoțesc fiecare înregistrare:\n\n1. suma, în moneda în care s-a efectuat plata;\n2. suma care a ieșit efectiv din cont, atunci când contul folosește o altă monedă;\n3. cursul de schimb raportat la moneda de bază de la momentul înregistrării.\n\n## Când este necesară recalcularea\n\nEditați tranzacția. Cursul său este un câmp ca oricare altul, iar ambele sensuri ale acestuia pot fi citite — cât costă o monedă în unități din cealaltă și invers.\n\n> O bancă ce decontează o plată cu cardul zile mai târziu folosește adesea un curs diferit față de ziua achiziției. Suma care a ieșit efectiv din cont este cea care trebuie introdusă."
+      },
+      "own": {
+        "title": "Sursa ta de cursuri",
+        "summary": "Orice adresă care răspunde cu o listă de cursuri poate alimenta aplicația.",
+        "body": "Implicit, cursurile vin dintr-o sursă publică gratuită. La **Monede**, în partea de jos a fiecărei file, poți adăuga o cheie pentru una mai bună sau poți da o adresă proprie.\n\n---\n\n## Chei\n\n- **Monede** — o cheie ExchangeRate-API mărește limitele și prospețimea.\n- **Cripto** — o cheie CoinGecko.\n- **Metale** — o cheie Metals-API. Metalele apar doar cu ea.\n\nAdăugarea sau schimbarea unei chei păstrează toate cursurile pe care le ai deja. O reîmprospătare adaugă și actualizează; nu ia nimic.\n\n## O adresă proprie\n\nScrie adresa cu `{base}` în locul monedei de bază, de exemplu `https://example.com/latest/{base}`. Aplicația înlocuiește `{base}` cu moneda ta de bază și citește răspunsul.\n\nRăspunsul e acceptat când este JSON cu o listă de cursuri sub `rates`, `conversion_rates` sau `data`: fiecare cod are între două și zece litere sau cifre și începe cu o literă, iar fiecare curs este un număr pozitiv. Un câmp `base` sau `base_code` spune aplicației în ce monedă sunt date cursurile, iar ele sunt convertite în a ta.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nUn cod care nu există altundeva, ca `MYCOIN`, devine o monedă de sine stătătoare, gata de folosit pe un cont.\n\n> **Verifică** accesează adresa o dată și spune câte cursuri a găsit."
       }
     },
     "data": {
@@ -1100,13 +1120,10 @@
   },
   "apiKeys": {
     "banking": "Bancar",
-    "ai": "Furnizori AI",
     "rates": "Cursuri și cripto",
     "metals": "Metale",
-    "aiHint": "Adaugă cheia furnizorului pe care îl folosești. Modelul se alege în asistent.",
     "ratesHint": "Cursurile merg și fără cheie. A ta ridică limitele.",
     "metalsHint": "Fără cheie nu se afișează metale.",
-    "providerHint": "Cheia rămâne în seiful dispozitivului.",
     "fiatHint": "Cursuri valutare.",
     "cryptoHint": "Cursuri cripto.",
     "check": "Verifică",
@@ -1115,23 +1132,18 @@
     "keyInvalid": "Cheia a fost refuzată",
     "keyUnknown": "Nu s-a putut verifica",
     "currencies": "Valute",
-    "aiShort": "AI",
     "attempts": "Încercări",
     "eraseAfter": "Șterge după încercări greșite"
   },
   "notifications": {
     "title": "Notificări",
-    "tabSystem": "Notificări",
-    "tabInApp": "În aplicație",
+    "tabSystem": "Telefon",
+    "tabInApp": "Aplicație",
     "budgetNear": "Buget aproape epuizat",
-    "budgetNearHint": "Când un buget depășește nouă zecimi din limită.",
     "budgetOver": "Buget depășit",
-    "budgetOverHint": "Când un buget depășește limita.",
     "recurringDue": "Plată recurentă scadentă",
-    "recurringDueHint": "Fiecare plată introdusă manual are propriul memento — cu o zi înainte, la 12:00, dacă nu setați altfel în editorul ei.",
     "recurringDueBody": "{{name}} are scadența",
     "draftsWaiting": "Ciornele așteaptă",
-    "draftsWaitingHint": "O parte dintre înregistrări sunt încă ciorne.",
     "draftsCount_one": "{{count}} ciornă așteaptă să fie completată.",
     "draftsCount_few": "{{count}} ciorne așteaptă să fie completate.",
     "draftsCount_other": "{{count}} de ciorne așteaptă să fie completate.",
@@ -1141,15 +1153,21 @@
     "atTime": "La ora",
     "daysBefore": "Cu câte zile înainte",
     "allow": "Permite",
-    "channelLimits": "Limite",
-    "channelLimitsHint": "Un buget pe care deja l-ai depășit.",
-    "channelReminders": "Memento-uri",
-    "channelRemindersHint": "Plăți, ciorne în așteptare.",
+    "channelBudgetNear": "Buget aproape epuizat",
+    "channelBudgetNearHint": "Când un buget depășește nouă zecimi din limită.",
+    "channelBudgetOver": "Buget depășit",
+    "channelBudgetOverHint": "Când un buget depășește limita.",
+    "channelRecurringDue": "Plată recurentă scadentă",
+    "channelRecurringDueHint": "Fiecare plată introdusă manual are propriul memento — cu o zi înainte, la 12:00, dacă nu setați altfel în editorul ei.",
+    "channelDraftsWaiting": "Ciornele așteaptă",
+    "channelDraftsWaitingHint": "O parte dintre înregistrări sunt încă ciorne.",
     "channelSync": "Sincronizare",
     "channelSyncHint": "Ce a scris banca în registru singură.",
     "confirmations": "Arată confirmările în aplicație",
-    "confirmationsHint": "Erorile sunt arătate întotdeauna.",
-    "general": "General"
+    "general": "General",
+    "dailyDigest": "Rezumat zilnic",
+    "channelDailyDigest": "Rezumat zilnic",
+    "channelDailyDigestHint": "Ieri, mâine și ciorne la 9:00."
   },
   "notices": {
     "title": "Notificări bancare",
@@ -1183,6 +1201,12 @@
     "work": "Muncă",
     "brands": "Mărci",
     "currency": "Valute",
-    "things": "Altele"
+    "things": "Altele",
+    "phone": "Pe telefon",
+    "rescan": "Scanează din nou telefonul"
+  },
+  "digest": {
+    "yesterday": "Ieri",
+    "tomorrow": "Mâine"
   }
 }

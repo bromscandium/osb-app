@@ -31,10 +31,12 @@ const CRYPTO_ENDPOINT = 'https://api.coingecko.com/api/v3/simple/price';
 
 export const fetchCryptoRates = async (
   base: string,
+  key: string | null = null,
 ): Promise<Record<string, number>> => {
   const ids = TRACKED_CRYPTO.map((asset) => asset.id).join(',');
   const response = await fetch(
     `${CRYPTO_ENDPOINT}?ids=${ids}&vs_currencies=${base.toLowerCase()}`,
+    key ? { headers: { 'x-cg-demo-api-key': key } } : undefined,
   );
 
   if (!response.ok) throw new Error(`Crypto rates unavailable`);

@@ -2,7 +2,7 @@
   "expo": {
     "name": "OSB",
     "slug": "osbapp",
-    "version": "1.11.0dev",
+    "version": "1.12.0dev",
     "orientation": "portrait",
     "scheme": "osb",
     "userInterfaceStyle": "automatic",
@@ -258,12 +258,20 @@
       "./plugins/with-headless-tasks",
       "./plugins/with-release-size",
       "./plugins/with-keep-rules",
+      "./plugins/with-kept-sounds",
       "./plugins/with-build-number",
       [
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#2DD4BF"
+          "color": "#2DD4BF",
+          "sounds": [
+            "./sounds/budget_near.wav",
+            "./sounds/budget_over.wav",
+            "./sounds/recurring_due.wav",
+            "./sounds/drafts_waiting.wav",
+            "./sounds/daily_digest.wav"
+          ]
         }
       ],
       "expo-background-task",

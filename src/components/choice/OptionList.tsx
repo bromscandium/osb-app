@@ -59,7 +59,7 @@ const OptionLeading = <T extends string>({ option }: { option: Option<T> }) => {
       {badge ? (
         <EntityBadge
           name={option.label}
-          icon={asIconName(option.icon ?? null)}
+          icon={option.icon ?? null}
           color={option.color ?? null}
           fallback="Shapes"
           size={26}

@@ -4,7 +4,6 @@ import { Pressable, View } from 'react-native';
 
 import type { OptionSection } from '@/components/choice/OptionList';
 import { PickerSheet } from '@/components/choice/PickerSheet';
-import { asIconName } from '@/components/icons/names';
 import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { IconButton } from '@/components/ui/IconButton';
@@ -76,7 +75,7 @@ const PartChoice = ({
   >
     <EntityBadge
       name={option?.label ?? label}
-      icon={asIconName(option?.icon ?? null)}
+      icon={option?.icon ?? null}
       color={option?.color ?? null}
       fallback={fallback}
       size={26}

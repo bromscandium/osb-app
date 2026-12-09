@@ -1,3 +1,5 @@
+import type { ToolParameters } from '@/lib/ai/types';
+
 export const toolNames = [
   'searchTransactions',
   'largestTransactions',
@@ -22,21 +24,55 @@ export interface ToolSpec {
   name: ToolName;
   purpose: string;
   params: string;
+  parameters: ToolParameters;
 }
+
+const DAY = {
+  type: 'string',
+  description: 'A day as YYYY-MM-DD.',
+} as const;
+
+const ACCOUNT = {
+  type: 'string',
+  description: 'An account name, to look at that account alone.',
+} as const;
+
+const PERIOD = { from: DAY, to: DAY } as const;
+
+const shape = (
+  properties: ToolParameters['properties'],
+  required: readonly string[] = [],
+): ToolParameters => ({
+  type: 'object',
+  properties,
+  ...(required.length > 0 ? { required } : {}),
+});
 
 export const TOOLS: readonly ToolSpec[] = [
   {
     name: 'searchTransactions',
     purpose:
-      'Find transactions whose payee, note or category contains a word. Returns each one and their total.',
+      'Find transactions whose payee, note or category contains a word, or every transaction in the period when no word is given. Returns how many, each one and their total.',
     params:
       '{"text": "pizza", "from": "2026-01-01", "to": "2026-12-31", "account": "Monobank"}',
+    parameters: shape(
+      {
+        text: {
+          type: 'string',
+          description: 'A word from a payee, note or category.',
+        },
+        ...PERIOD,
+        account: ACCOUNT,
+      },
+      ['from', 'to'],
+    ),
   },
   {
     name: 'largestTransactions',
     purpose:
       'The biggest single purchases, largest first. Takes no word to match, so use it whenever the question is about the largest, dearest or biggest spending itself.',
     params: '{"from": "2026-01-01", "to": "2026-12-31", "account": "Cash"}',
+    parameters: shape({ ...PERIOD, account: ACCOUNT }, ['from', 'to']),
   },
   {
     name: 'spendingBy',
@@ -44,54 +80,98 @@ export const TOOLS: readonly ToolSpec[] = [
       'Total spending grouped by category, account, payee or tag, largest first.',
     params:
       '{"groupBy": "payee", "from": "2026-08-01", "to": "2026-08-31", "account": "Cash"}',
+    parameters: shape(
+      {
+        groupBy: { type: 'string', enum: [...groupings] },
+        ...PERIOD,
+        account: ACCOUNT,
+      },
+      ['groupBy', 'from', 'to'],
+    ),
   },
   {
     name: 'accountBalances',
     purpose: 'What every account holds right now, in its own currency.',
     params: '{}',
+    parameters: shape({}),
   },
   {
     name: 'budgetStatus',
     purpose:
       'Every budget: its limit, what is spent against it and what is left.',
     params: '{}',
+    parameters: shape({}),
   },
   {
     name: 'comparePeriods',
     purpose:
       'Spending over a period against the period of the same length before it.',
     params: '{"from": "2026-08-01", "to": "2026-08-31"}',
+    parameters: shape(PERIOD, ['from', 'to']),
   },
   {
     name: 'upcoming',
     purpose: 'Recurring payments due within so many days.',
     params: '{"days": 7}',
+    parameters: shape(
+      { days: { type: 'integer', description: 'How many days ahead.' } },
+      ['days'],
+    ),
   },
   {
     name: 'netWorth',
     purpose: 'What everything was worth at the end of each month.',
     params: '{"from": "2026-01-01", "to": "2026-12-31"}',
+    parameters: shape(PERIOD, ['from', 'to']),
   },
   {
     name: 'cashFlow',
     purpose: 'Money in against money out, month by month.',
     params: '{"from": "2026-01-01", "to": "2026-12-31"}',
+    parameters: shape(PERIOD, ['from', 'to']),
   },
   {
     name: 'exchangeRate',
     purpose: 'What one currency is worth in another right now.',
     params: '{"text": "UAH"}',
+    parameters: shape(
+      { text: { type: 'string', description: 'A currency code such as UAH.' } },
+      ['text'],
+    ),
   },
   {
     name: 'categorise',
     purpose:
       'Move every transaction matching a word into a category. Ask before doing it.',
     params: '{"text": "silpo", "category": "Groceries"}',
+    parameters: shape(
+      {
+        text: {
+          type: 'string',
+          description: 'The word the transactions share.',
+        },
+        category: {
+          type: 'string',
+          description: 'The category name to move them into.',
+        },
+      },
+      ['text', 'category'],
+    ),
   },
   {
     name: 'setBudget',
     purpose: 'Set a monthly limit on a category. Ask before doing it.',
     params: '{"category": "Groceries", "amount": 400}',
+    parameters: shape(
+      {
+        category: { type: 'string' },
+        amount: {
+          type: 'number',
+          description: 'The monthly limit in the base currency.',
+        },
+      },
+      ['category', 'amount'],
+    ),
   },
 ];
 
@@ -117,6 +197,11 @@ const isName = (value: unknown): value is ToolName =>
 
 const asText = (value: unknown): string | null =>
   typeof value === 'string' && value.trim().length > 0 ? value.trim() : null;
+
+const asAnswer = (value: unknown): string | null =>
+  typeof value === 'number' && Number.isFinite(value)
+    ? String(value)
+    : asText(value);
 
 const asGrouping = (value: unknown): Grouping =>
   typeof value === 'string' && (groupings as readonly string[]).includes(value)
@@ -155,7 +240,7 @@ export const readReply = (reply: string): Reply => {
   }
 
   const record = held as Record<string, unknown>;
-  const answer = asText(record.answer);
+  const answer = asAnswer(record.answer);
 
   if (answer) return { kind: 'answer', text: answer };
 
@@ -190,15 +275,11 @@ export const readReply = (reply: string): Reply => {
 
 export const toolRules = (): string =>
   [
-    'You may ask for data before answering. To ask, reply with only JSON:',
-    '{"ask": "<name>", ...arguments}',
-    'When you have enough, reply with only JSON: {"answer": "<your answer>"}',
-    'Each reply is one or the other. Every figure you write came from a tool.',
-    'Read each question on its own terms. Take the word you search for from',
-    'the question in front of you. A question that points back — "and of',
-    'those", "that purchase" — keeps the earlier word; a question that names',
-    'nothing to search for wants a tool that needs no word.',
+    'To call a tool, reply with only this JSON: {"ask": "<name>", ...arguments}.',
+    'When you have the figures, reply with only this JSON: {"answer": "<your answer>"}.',
+    'Each reply holds exactly one of the two.',
+    'Take the search word from the question in front of you. When the question points back to an earlier one ("and of those", "that purchase"), keep the earlier word.',
     '',
-    'Names you may ask for:',
-    ...TOOLS.map((tool) => `${tool.name} ${tool.params} — ${tool.purpose}`),
+    'Tools:',
+    ...TOOLS.map((tool) => `${tool.name} ${tool.params}: ${tool.purpose}`),
   ].join('\n');

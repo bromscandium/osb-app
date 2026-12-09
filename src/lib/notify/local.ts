@@ -6,9 +6,11 @@ import {
   nextOccurrence,
   type NoticeTiming,
 } from '@/features/notifications/domain/schedule';
-import type { NoticeChannelId } from '@/features/notifications/domain/channels';
-
-const OLD_CHANNEL = 'osb';
+import {
+  retiredChannelIds,
+  soundFor,
+  type NoticeChannelId,
+} from '@/features/notifications/domain/channels';
 
 let asked: boolean | null = null;
 
@@ -17,6 +19,7 @@ export interface ChannelSetup {
   name: string;
   description: string;
   loudness: 'high' | 'default' | 'low';
+  sound: string | null;
 }
 
 const IMPORTANCE = {
@@ -39,14 +42,17 @@ export const openChannels = async (
         name: setup.name,
         description: setup.description,
         importance: IMPORTANCE[setup.loudness],
+        sound: setup.sound,
       });
     } catch {
       return false;
     }
   }
 
-  await Notifications.deleteNotificationChannelAsync(OLD_CHANNEL).catch(
-    () => undefined,
+  await Promise.all(
+    retiredChannelIds.map((id) =>
+      Notifications.deleteNotificationChannelAsync(id).catch(() => undefined),
+    ),
   );
 
   return true;
@@ -68,6 +74,15 @@ export interface Notice {
   body: string;
 }
 
+const contentOf = (
+  notice: Notice,
+  channelId: NoticeChannelId,
+): Notifications.NotificationContentInput => ({
+  title: notice.title,
+  body: notice.body,
+  sound: soundFor(channelId) ?? true,
+});
+
 export const presentNotice = async (
   notice: Notice,
   channelId: NoticeChannelId,
@@ -75,7 +90,7 @@ export const presentNotice = async (
   if (!(await allowed())) return false;
 
   await Notifications.scheduleNotificationAsync({
-    content: { title: notice.title, body: notice.body },
+    content: contentOf(notice, channelId),
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds: 1,
@@ -90,12 +105,14 @@ export const scheduleNotice = async (
   notice: Notice,
   when: Date,
   channelId: NoticeChannelId,
+  identifier?: string,
 ): Promise<string | null> => {
   if (when.getTime() <= Date.now()) return null;
   if (!(await allowed())) return null;
 
   return Notifications.scheduleNotificationAsync({
-    content: { title: notice.title, body: notice.body },
+    ...(identifier ? { identifier } : {}),
+    content: contentOf(notice, channelId),
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
       date: when,
@@ -132,7 +149,7 @@ export const scheduleEvery = async (
   if (timing.days <= 1) {
     return Notifications.scheduleNotificationAsync({
       identifier,
-      content: { title: notice.title, body: notice.body },
+      content: contentOf(notice, channelId),
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DAILY,
         hour: timing.hour,
@@ -144,7 +161,7 @@ export const scheduleEvery = async (
 
   return Notifications.scheduleNotificationAsync({
     identifier,
-    content: { title: notice.title, body: notice.body },
+    content: contentOf(notice, channelId),
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
       date: nextOccurrence(new Date(), timing),

@@ -3,57 +3,104 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { SlideTabs } from '@/components/choice/SlideTabs';
 import { Loader } from '@/components/feedback/Loader';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
+import { LAYOUT } from '@/config/spacing';
 import { ConnectionCard } from '@/features/banks/components/ConnectionCard';
-import { NoticeCatcher } from '@/features/notifications/components/NoticeCatcher';
+import { PendingBankCard } from '@/features/banks/components/PendingBankCard';
+import {
+  apiInstitutions,
+  NOTICES_TAB,
+} from '@/features/banks/domain/institutions';
 import { BankLinks } from '@/features/notifications/components/BankLinks';
+import { NoticeCatcher } from '@/features/notifications/components/NoticeCatcher';
 import { connectionListQuery } from '@/lib/db/repositories/connections';
 
-const BanksScreen = () => {
-  const { t } = useTranslation();
-
-  const { data: connections, ready } = useLiveQuery(connectionListQuery());
+const useReadiness = (ids: readonly string[]) => {
   const [linksReady, setLinksReady] = useState(false);
   const [noticesReady, setNoticesReady] = useState(false);
+  const [cardsReady, setCardsReady] = useState<ReadonlySet<string>>(new Set());
 
   const markLinks = useCallback(() => setLinksReady(true), []);
-  const [cardsReady, setCardsReady] = useState<ReadonlySet<string>>(new Set());
+  const markNotices = useCallback(() => setNoticesReady(true), []);
   const markCard = useCallback(
     (id: string) =>
       setCardsReady((held) => (held.has(id) ? held : new Set([...held, id]))),
     [],
   );
-  const markNotices = useCallback(() => setNoticesReady(true), []);
 
-  const loaded =
-    ready &&
-    linksReady &&
-    noticesReady &&
-    (connections ?? []).every((connection) => cardsReady.has(connection.id));
+  const done =
+    linksReady && noticesReady && ids.every((id) => cardsReady.has(id));
+
+  return { done, markLinks, markNotices, markCard };
+};
+
+const BanksScreen = () => {
+  const { t } = useTranslation();
+  const [tab, setTab] = useState(NOTICES_TAB);
+
+  const { data: connections, ready } = useLiveQuery(connectionListQuery());
+  const rows = connections ?? [];
+  const { done, markLinks, markNotices, markCard } = useReadiness(
+    rows.map((connection) => connection.id),
+  );
+  const loaded = ready && done;
+
+  const noticesPage = (
+    <ScrollArea key={NOTICES_TAB} contentContainerClassName={LAYOUT.screen}>
+      <Stack>
+        <BankLinks onReady={markLinks} />
+        <NoticeCatcher onReady={markNotices} />
+      </Stack>
+    </ScrollArea>
+  );
+
+  const bankPages = apiInstitutions.map((institution) => {
+    const connection = rows.find((row) => row.institutionId === institution.id);
+
+    return (
+      <ScrollArea
+        key={institution.id}
+        contentContainerClassName={LAYOUT.screen}
+      >
+        {connection ? (
+          <ConnectionCard connection={connection} onReady={markCard} />
+        ) : (
+          <PendingBankCard
+            institution={institution}
+            providerId={institution.providerId ?? ''}
+          />
+        )}
+      </ScrollArea>
+    );
+  });
 
   return (
-    <DrawerScreen scroll={loaded} title={t('tabs.banks')}>
+    <DrawerScreen padded={false} title={t('tabs.banks')}>
       {loaded ? null : (
-        <View className="flex-1 items-center justify-center py-10">
+        <View className="flex-1 items-center justify-center">
           <Loader />
         </View>
       )}
 
-      <Stack style={loaded ? undefined : { display: 'none' }}>
-        {(connections ?? []).map((connection) => (
-          <ConnectionCard
-            key={connection.id}
-            connection={connection}
-            onReady={markCard}
-          />
-        ))}
-
-        <BankLinks onReady={markLinks} />
-
-        <NoticeCatcher onReady={markNotices} />
-      </Stack>
+      <View className="flex-1" style={loaded ? undefined : { display: 'none' }}>
+        <SlideTabs
+          value={tab}
+          onChange={setTab}
+          tabs={[
+            { value: NOTICES_TAB, label: t('notifications.title') },
+            ...apiInstitutions.map((institution) => ({
+              value: institution.id,
+              label: institution.name,
+            })),
+          ]}
+        >
+          {[noticesPage, ...bankPages]}
+        </SlideTabs>
+      </View>
     </DrawerScreen>
   );
 };

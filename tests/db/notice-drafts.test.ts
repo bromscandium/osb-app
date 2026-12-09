@@ -5,6 +5,7 @@ import * as schema from '@/lib/db/schema';
 import { toMicros } from '@/lib/money';
 import {
   mockLedger,
+  mockNotices,
   mockSecrets,
   mockSettingsMirror,
   seedMinimal,
@@ -18,16 +19,7 @@ void mock.module('expo-localization', () => ({
   getLocales: () => [{ languageTag: 'en-US', languageCode: 'en' }],
 }));
 
-void mock.module('@modules/osb-notices', () => ({
-  drainNotices: () => Promise.resolve([]),
-  learningNotices: () => false,
-  learnNotices: () => false,
-  noticesAvailable: () => false,
-  noticesGranted: () => false,
-  openNoticeSettings: () => undefined,
-  watchNoticesFrom: () => undefined,
-  installedApps: () => [],
-}));
+mockNotices();
 
 const { draftFromNotices } =
   await import('@/features/notifications/domain/auto-draft');

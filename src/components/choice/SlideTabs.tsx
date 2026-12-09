@@ -12,8 +12,9 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
+import { TAB_HEIGHT } from '@/config/spacing';
+import { useUiScale } from '@/hooks/useSquare';
 
-const HEIGHT = 48;
 const SETTLE = { duration: 260, easing: Easing.out(Easing.cubic) };
 const SWIPE = 60;
 
@@ -38,6 +39,7 @@ export const SlideTabs = <T extends string>({
   children,
 }: Props<T>) => {
   const theme = useTheme();
+  const height = Math.round(TAB_HEIGHT * useUiScale());
   const { width } = useWindowDimensions();
 
   const at = Math.max(
@@ -101,7 +103,7 @@ export const SlideTabs = <T extends string>({
 
   return (
     <View className="flex-1">
-      <View className="border-y border-border" style={{ height: HEIGHT }}>
+      <View className="border-y border-border" style={{ height: height }}>
         <Reanimated.View
           pointerEvents="none"
           style={[
@@ -110,7 +112,7 @@ export const SlideTabs = <T extends string>({
               top: 0,
               left: 0,
               width: cell,
-              height: HEIGHT,
+              height,
               backgroundColor: `${theme.primary}1F`,
             },
             mark,
@@ -128,7 +130,7 @@ export const SlideTabs = <T extends string>({
                 accessibilityState={{ selected: chosen }}
                 onPress={() => onChange(tab.value)}
                 className="flex-1 justify-center px-1"
-                style={{ height: HEIGHT }}
+                style={{ height: height }}
               >
                 <Text
                   variant="label"

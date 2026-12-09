@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { Confirm } from '@/components/overlays/Confirm';
 import { IconButton } from '@/components/ui/IconButton';
 import { useTheme } from '@/lib/theme';
 
@@ -21,6 +23,7 @@ export const ArchiveActions = ({
 }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
+  const [asking, setAsking] = useState(false);
 
   return (
     <View className="flex-row items-center gap-1">
@@ -38,9 +41,18 @@ export const ArchiveActions = ({
           icon={archived ? 'ArchiveRestore' : 'Archive'}
           label={archived ? t('common.restore') : (archiveLabel ?? '')}
           tone={theme.mutedForeground}
-          onPress={onArchive}
+          onPress={() => setAsking(true)}
         />
       ) : null}
+
+      <Confirm
+        visible={asking}
+        onCancel={() => setAsking(false)}
+        onConfirm={() => {
+          setAsking(false);
+          onArchive?.();
+        }}
+      />
 
       <IconButton
         icon="Check"

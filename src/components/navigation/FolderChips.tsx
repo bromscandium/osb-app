@@ -1,3 +1,4 @@
+import { TAB_HEIGHT } from '@/config/spacing';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -21,7 +22,7 @@ import { useUiScale } from '@/hooks/useSquare';
 import { useLaidOutStore } from '@/store/laid-out';
 import type { Position } from '@/store/tabs';
 
-export const FOLDER_CHIPS_HEIGHT = 48;
+export const FOLDER_CHIPS_HEIGHT = TAB_HEIGHT;
 
 const CHIP_PADDING = 16;
 

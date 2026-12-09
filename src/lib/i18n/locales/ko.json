@@ -29,7 +29,8 @@
     "archive": "보관",
     "notImplemented": "아직 만들지 않았습니다",
     "showAll": "모두 보기",
-    "clear": "지우기"
+    "clear": "지우기",
+    "loadFailed": "불러오지 못했습니다"
   },
   "tabs": {
     "transactions": "거래",
@@ -179,7 +180,9 @@
     "receiptShoot": "사진 찍기",
     "receiptPick": "사진 선택",
     "itemsTotal": "항목 합계",
-    "fee": "수수료"
+    "fee": "수수료",
+    "scanReceipts": "사진을 영수증으로 읽기",
+    "assistantDigest": "채팅에 일일 요약"
   },
   "accounts": {
     "title": "계정",
@@ -195,7 +198,6 @@
     "currency": "통화",
     "openingBalance": "기초 잔액",
     "hidden": "목록에서 숨기기",
-    "hiddenHint": "합계에는 그대로 들어가고, 기본으로 보이지만 않습니다.",
     "notFound": "이 계정은 더 이상 없습니다",
     "archive": "계정 보관",
     "errors": {
@@ -408,13 +410,13 @@
     "errorRateLimited": "은행이 잠시 기다리라고 합니다. 1분 뒤에 다시 시도하세요.",
     "errorMalformed": "은행이 읽을 수 없는 것을 응답했습니다",
     "errorUnsupported": "이 연결은 그것을 할 수 없습니다",
+    "errorUnavailable": "은행이 지금 응답하지 않습니다. 나중에 다시 시도하세요.",
     "manageHint": "여기서 추가한 연결은 ‘은행’에 나타나며, 거기서 계좌를 연결하고 동기화합니다.",
     "linked": "계좌를 연결했습니다",
     "linkFailed": "이 계좌를 연결할 수 없습니다",
     "loadAccounts": "계좌 불러오기",
-    "banksTab": "은행",
-    "cryptosTab": "가상자산",
-    "draftFirst": "초안으로 저장"
+    "draftFirst": "초안으로 저장",
+    "notConnected": "연결되지 않음"
   },
   "appearance": {
     "empty": "시스템 테마를 따릅니다",
@@ -548,13 +550,12 @@
     "saved": "거래를 저장했습니다",
     "mode": "모드",
     "clearChat": "대화 지우기",
-    "clearChatHint": "모든 메시지가 사라집니다. 하루 동안 쓰지 않으면 대화는 스스로도 지워집니다.",
+    "clearChatHint": "모든 메시지가 사라집니다.",
     "cited": "거래",
     "showAllCited_other": "{{count}}건 모두 보기",
     "greeting": "안녕하세요, 저는 당신의 어시스턴트입니다. 돈에 대해 물어보세요.",
     "ask": "어시스턴트에게 묻기",
     "placeholder": "무언가 입력하세요",
-    "setup": "설정",
     "dictate": "음성으로 말하기",
     "listening": "듣는 중",
     "micRefused": "마이크가 허용되지 않았습니다",
@@ -564,7 +565,16 @@
     "allowOnce": "이번만",
     "alwaysAuto": "항상",
     "missing": "빠진 항목: {{fields}}",
-    "allowed": "허용됨"
+    "allowed": "허용됨",
+    "errors": {
+      "credentials": "제공자가 키를 거부했습니다.",
+      "rateLimited": "이 키의 한도를 지금은 모두 사용했습니다. 나중에 다시 시도하세요.",
+      "unsupported": "그런 모델이 없습니다. 이름을 확인하세요.",
+      "network": "제공자에 연결할 수 없습니다.",
+      "malformed": "모델이 읽을 수 없는 응답을 보냈습니다.",
+      "unavailable": "모델이 지금 과부하 상태입니다. 나중에 다시 시도하세요.",
+      "noneAnswered": "{{model}}와 {{fallback}} 모두 응답하지 않았습니다. 나중에 다시 시도하세요."
+    }
   },
   "security": {
     "appLock": "앱 잠금",
@@ -751,7 +761,10 @@
     "updated": "환율을 갱신했습니다",
     "unavailable": "환율을 갱신하지 못했습니다",
     "never": "한 번도 갱신하지 않았습니다",
-    "lastUpdated": "갱신 {{when}}"
+    "lastUpdated": "갱신 {{when}}",
+    "ownSource": "환율 URL",
+    "ownFound_other": "환율 {{count}}개를 찾았습니다",
+    "ownInvalid": "이 주소는 환율을 반환하지 않습니다."
   },
   "currency": {
     "title": "통화",
@@ -794,8 +807,8 @@
       },
       "kept": {
         "title": "보관되는 항목과 기간",
-        "summary": "대화는 휴대폰에 저장되며 자동으로 삭제됩니다.",
-        "body": "## 대화가 저장되는 곳\n\n이 휴대폰의 앱 자체 저장소에 장부와 함께 저장됩니다. 어디에도 동기화되지 않으며, 내보낸 백업에 포함되지 않습니다.\n\n---\n\n## 보관 기간\n\n- 화면을 벗어나거나 앱을 종료해도 유지되므로 나중에 답변을 다시 확인할 수 있습니다.\n- 사용하지 않고 하루가 지나면 자동으로 삭제됩니다.\n\n언제든지 직접 삭제할 수 있습니다:\n\n1. 채팅 상단 헤더의 휴지통 아이콘.\n2. 설정 탭 하단의 버튼.\n\n두 방법 모두 모든 메시지를 즉시 삭제합니다.\n\n---\n\n## 제공업체가 보관하는 정보\n\n이는 귀사와 해당 업체 간의 문제이며, 이용약관을 읽어보는 것이 좋습니다.\n\n> 이 앱이 제어하는 것은 \"어시스턴트가 볼 수 있는 항목\"에 설명된 대로 전송되는 내용뿐입니다. 그 이후의 처리 방식은 당사가 아닌 해당 업체의 정책에 따릅니다.\n\n---\n\n## 임시 초안\n\n어시스턴트가 제안했으나 저장하지 않은 거래는 장부가 아닌 대화의 일부입니다. 채팅을 지우면 함께 삭제되며, 애초에 거래로 기록된 적이 없습니다."
+        "summary": "대화는 지우기 전까지 휴대폰에 남아 있습니다.",
+        "body": "## 대화가 저장되는 곳\n\n이 휴대폰의 앱 자체 저장소에 장부와 함께 저장됩니다. 어디에도 동기화되지 않으며, 내보낸 백업에 포함되지 않습니다.\n\n---\n\n## 보관 기간\n\n- 화면을 벗어나거나 앱을 종료해도 유지되므로 나중에 답변을 다시 확인할 수 있습니다.\n\n언제든지 직접 삭제할 수 있습니다:\n\n1. 채팅 상단 헤더의 휴지통 아이콘.\n2. 설정 탭 하단의 버튼.\n\n두 방법 모두 모든 메시지를 즉시 삭제합니다.\n\n---\n\n## 제공업체가 보관하는 정보\n\n이는 귀사와 해당 업체 간의 문제이며, 이용약관을 읽어보는 것이 좋습니다.\n\n> 이 앱이 제어하는 것은 \"어시스턴트가 볼 수 있는 항목\"에 설명된 대로 전송되는 내용뿐입니다. 그 이후의 처리 방식은 당사가 아닌 해당 업체의 정책에 따릅니다.\n\n---\n\n## 임시 초안\n\n어시스턴트가 제안했으나 저장하지 않은 거래는 장부가 아닌 대화의 일부입니다. 채팅을 지우면 함께 삭제되며, 애초에 거래로 기록된 적이 없습니다."
       },
       "wrong": {
         "title": "오답이 발생할 때",
@@ -904,6 +917,11 @@
         "title": "거래가 환율을 유지하는 이유",
         "summary": "오늘의 환율이 변해도 과거의 기록은 움직이지 않습니다.",
         "body": "다른 통화의 거래가 저장되면 당일의 환율이 기록되어 유지됩니다.\n\n---\n\n## 방지되는 상황\n\n이 기능이 없으면 3월에 해외에서 산 커피의 가격이 앱을 열 때마다 달라지게 됩니다. 실제 변동이 있어서가 아니라 환율 표가 바뀌었기 때문입니다. 작년 보고서는 매일 아침 내용이 달라질 것이며, 보고서의 어떤 수치도 영수증과 대조할 수 없게 됩니다.\n\n## 저장되는 내용\n\n각 항목에는 다음 세 가지가 함께 저장됩니다:\n\n1. 결제된 통화 기준의 금액.\n2. 계좌의 통화가 다를 경우 실제로 계좌에서 출금된 금액.\n3. 기록 시점의 기준 통화 환율.\n\n## 재계산이 필요한 경우\n\n거래를 수정하세요. 환율은 다른 필드와 마찬가지로 수정할 수 있으며, 두 통화 간의 교환 비율을 양방향으로 확인할 수 있습니다.\n\n> 카드 결제를 며칠 뒤에 매입하는 은행은 구매 당일과 다른 환율을 적용하는 경우가 많습니다. 실제로 계좌에서 출금된 금액을 입력해야 합니다."
+      },
+      "own": {
+        "title": "직접 지정하는 환율 출처",
+        "summary": "환율 목록으로 응답하는 주소라면 어떤 것이든 앱에 쓸 수 있습니다.",
+        "body": "환율은 기본적으로 무료 공개 출처에서 가져옵니다. **통화**의 각 탭 맨 아래에서 더 나은 출처의 키를 추가하거나 직접 주소를 지정할 수 있습니다.\n\n---\n\n## 키\n\n- **통화** — ExchangeRate-API 키는 한도와 최신성을 높입니다.\n- **가상자산** — CoinGecko 키.\n- **귀금속** — Metals-API 키. 귀금속은 이 키가 있을 때만 나타납니다.\n\n키를 추가하거나 바꿔도 이미 있는 환율은 모두 유지됩니다. 새로 고침은 추가하고 갱신할 뿐, 아무것도 지우지 않습니다.\n\n## 직접 지정한 주소\n\n기준 통화 자리에 `{base}`를 넣어 주소를 적습니다. 예: `https://example.com/latest/{base}`. 앱이 `{base}`를 기준 통화로 바꾸고 응답을 읽습니다.\n\n응답은 `rates`, `conversion_rates` 또는 `data` 아래에 환율 목록이 있는 JSON일 때 받아들여집니다. 각 코드는 문자로 시작하는 2~10자의 문자나 숫자이고, 각 환율은 양수입니다. `base` 또는 `base_code` 필드는 환율이 어느 통화 기준인지 알려 주며, 환율은 사용자의 통화로 환산됩니다.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\n`MYCOIN`처럼 다른 곳에 없는 코드는 독립된 통화가 되어 계좌에서 바로 쓸 수 있습니다.\n\n> **확인**은 주소를 한 번 불러와 찾은 환율 수를 알려 줍니다."
       }
     },
     "data": {
@@ -1076,13 +1094,10 @@
   },
   "apiKeys": {
     "banking": "뱅킹",
-    "ai": "AI 공급자",
     "rates": "환율과 암호화폐",
     "metals": "금속",
-    "aiHint": "사용하는 공급자의 키를 추가하세요. 모델은 어시스턴트에서 고릅니다.",
     "ratesHint": "환율은 키 없이도 동작합니다. 본인 키를 넣으면 한도가 올라갑니다.",
     "metalsHint": "키가 없으면 금속은 표시되지 않습니다.",
-    "providerHint": "키는 기기 키스토어에 남습니다.",
     "fiatHint": "통화 환율.",
     "cryptoHint": "암호화폐 시세.",
     "check": "확인",
@@ -1091,23 +1106,18 @@
     "keyInvalid": "키가 거부되었습니다",
     "keyUnknown": "확인하지 못했습니다",
     "currencies": "통화",
-    "aiShort": "AI",
     "attempts": "횟수",
     "eraseAfter": "틀리면 지우기"
   },
   "notifications": {
     "title": "알림",
-    "tabSystem": "알림",
-    "tabInApp": "앱 내 알림",
+    "tabSystem": "휴대폰",
+    "tabInApp": "앱",
     "budgetNear": "예산 소진 임박",
-    "budgetNearHint": "예산 한도의 90%를 초과했을 때 알려줍니다.",
     "budgetOver": "예산 초과",
-    "budgetOverHint": "예산 한도를 초과했을 때 알려줍니다.",
     "recurringDue": "반복 결제 예정",
-    "recurringDueHint": "수동으로 입력하는 결제마다 자체 알림이 있습니다. 편집 화면에서 바꾸지 않으면 하루 전 12:00에 알려줍니다.",
     "recurringDueBody": "{{name}} 결제일입니다",
     "draftsWaiting": "초안이 기다리고 있습니다",
-    "draftsWaitingHint": "일부 기록이 아직 초안입니다.",
     "draftsCount_other": "임시 거래 {{count}}건이 입력을 기다리고 있습니다.",
     "systemHint": "Android를 통해 전송되며 앱이 닫혀 있어도 수신됩니다.",
     "inAppHint": "앱이 열려 있는 동안 토스트 메시지로 표시됩니다.",
@@ -1115,15 +1125,21 @@
     "atTime": "시각",
     "daysBefore": "며칠 전",
     "allow": "허용",
-    "channelLimits": "한도",
-    "channelLimitsHint": "이미 초과한 예산.",
-    "channelReminders": "알림",
-    "channelRemindersHint": "결제, 대기 중인 초안.",
+    "channelBudgetNear": "예산 소진 임박",
+    "channelBudgetNearHint": "예산 한도의 90%를 초과했을 때 알려줍니다.",
+    "channelBudgetOver": "예산 초과",
+    "channelBudgetOverHint": "예산 한도를 초과했을 때 알려줍니다.",
+    "channelRecurringDue": "반복 결제 예정",
+    "channelRecurringDueHint": "수동으로 입력하는 결제마다 자체 알림이 있습니다. 편집 화면에서 바꾸지 않으면 하루 전 12:00에 알려줍니다.",
+    "channelDraftsWaiting": "초안이 기다리고 있습니다",
+    "channelDraftsWaitingHint": "일부 기록이 아직 초안입니다.",
     "channelSync": "동기화",
     "channelSyncHint": "은행이 스스로 장부에 적은 것.",
     "confirmations": "앱 안에서 확인 표시",
-    "confirmationsHint": "오류는 항상 표시됩니다.",
-    "general": "일반"
+    "general": "일반",
+    "dailyDigest": "일일 요약",
+    "channelDailyDigest": "일일 요약",
+    "channelDailyDigestHint": "어제, 내일, 임시 저장을 9:00에."
   },
   "notices": {
     "title": "은행 알림",
@@ -1157,6 +1173,12 @@
     "work": "일",
     "brands": "브랜드",
     "currency": "통화",
-    "things": "기타"
+    "things": "기타",
+    "phone": "휴대폰에서",
+    "rescan": "휴대폰 다시 검색"
+  },
+  "digest": {
+    "yesterday": "어제",
+    "tomorrow": "내일"
   }
 }

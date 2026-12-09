@@ -119,7 +119,7 @@ export const PickerSheet = <T extends string>({
                     ) : (
                       <EntityBadge
                         name={option.label}
-                        icon={asIconName(option.icon ?? null)}
+                        icon={option.icon ?? null}
                         color={option.color ?? null}
                         fallback={fallbackIcon}
                       />

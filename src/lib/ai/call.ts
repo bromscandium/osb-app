@@ -8,6 +8,7 @@ export const failureFor = (
   if (status === 401 || status === 403) return failed('credentials', reason);
   if (status === 429) return failed('rateLimited', reason);
   if (status === 404 || status === 400) return failed('unsupported', reason);
+  if (status >= 500) return failed('unavailable', reason);
 
   return failed('network', reason ?? String(status));
 };

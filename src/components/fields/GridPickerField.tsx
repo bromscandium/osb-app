@@ -5,7 +5,6 @@ import { useSquare } from '@/hooks/useSquare';
 
 import type { Option, OptionSection } from '@/components/choice/OptionList';
 import { PickerSheet } from '@/components/choice/PickerSheet';
-import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import type { IconName } from '@/components/icons/names';
@@ -67,7 +66,7 @@ const CompactTrigger = <T extends string>({
     >
       <EntityBadge
         name={selected?.label ?? label}
-        icon={asIconName(selected?.icon ?? null)}
+        icon={selected?.icon ?? null}
         color={selected?.color ?? null}
         fallback={fallbackIcon}
         size={26}

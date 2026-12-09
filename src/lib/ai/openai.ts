@@ -1,11 +1,14 @@
 import { postJson, textAt } from './call';
 import type { AiVendor } from './types';
+import { openaiTurns } from './openai-turns';
 
 export const openai: AiVendor = {
   id: 'openai',
   displayName: 'OpenAI',
   keySlot: 'ai.openai',
-  models: ['gpt-5.6-luna'],
+  models: ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6-sol', 'gpt-5.6-luna'],
+  fallback: 'gpt-5.6-luna',
+  converse: openaiTurns,
 
   ask: async (key, model, request) => {
     const result = await postJson(

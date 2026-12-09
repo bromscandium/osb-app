@@ -29,7 +29,8 @@
     "archive": "Archivieren",
     "notImplemented": "Noch nicht gebaut",
     "showAll": "Alle anzeigen",
-    "clear": "Löschen"
+    "clear": "Löschen",
+    "loadFailed": "Konnte nicht geladen werden"
   },
   "tabs": {
     "transactions": "Buchungen",
@@ -181,7 +182,9 @@
     "receiptShoot": "Foto aufnehmen",
     "receiptPick": "Foto auswählen",
     "itemsTotal": "Summe der Posten",
-    "fee": "Gebühr"
+    "fee": "Gebühr",
+    "scanReceipts": "Fotos als Belege auslesen",
+    "assistantDigest": "Tagesübersicht im Chat"
   },
   "accounts": {
     "title": "Konten",
@@ -197,7 +200,6 @@
     "currency": "Währung",
     "openingBalance": "Anfangsbestand",
     "hidden": "In Listen ausblenden",
-    "hiddenHint": "Zählt weiter zu den Summen, wird nur nicht standardmäßig angezeigt.",
     "notFound": "Dieses Konto gibt es nicht mehr",
     "archive": "Konto archivieren",
     "errors": {
@@ -413,13 +415,13 @@
     "errorRateLimited": "Die Bank bittet um eine Pause. In einer Minute noch einmal.",
     "errorMalformed": "Die Bank hat etwas Unlesbares geantwortet",
     "errorUnsupported": "Diese Verbindung kann das nicht",
+    "errorUnavailable": "Die Bank antwortet gerade nicht. Später noch einmal versuchen.",
     "manageHint": "Eine hier hinzugefügte Verbindung erscheint unter Banken, wo ihre Konten verknüpft und abgeglichen werden.",
     "linked": "Konto verknüpft",
     "linkFailed": "Konto konnte nicht verknüpft werden",
     "loadAccounts": "Konten laden",
-    "banksTab": "Banken",
-    "cryptosTab": "Kryptos",
-    "draftFirst": "Als Entwurf speichern"
+    "draftFirst": "Als Entwurf speichern",
+    "notConnected": "Nicht verbunden"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",
@@ -553,14 +555,13 @@
     "saved": "Buchung gespeichert",
     "mode": "Modus",
     "clearChat": "Chat leeren",
-    "clearChatHint": "Alle Nachrichten verschwinden. Der Chat leert sich außerdem nach einem Tag ohne Nutzung.",
+    "clearChatHint": "Alle Nachrichten verschwinden.",
     "cited": "Transaktionen",
     "showAllCited_one": "{{count}} Transaktion anzeigen",
     "showAllCited_other": "Alle {{count}} Transaktionen anzeigen",
     "greeting": "Hallo, ich bin dein Assistent. Frag mich nach deinem Geld.",
     "ask": "Den Assistenten fragen",
     "placeholder": "Schreib etwas",
-    "setup": "Einrichtung",
     "dictate": "Sprechen",
     "listening": "Ich höre zu",
     "micRefused": "Mikrofon nicht erlaubt",
@@ -570,7 +571,16 @@
     "allowOnce": "Nur dieses Mal",
     "alwaysAuto": "Immer",
     "missing": "Es fehlt: {{fields}}",
-    "allowed": "Erlaubt"
+    "allowed": "Erlaubt",
+    "errors": {
+      "credentials": "Der Anbieter hat den Schlüssel abgelehnt.",
+      "rateLimited": "Das Limit dieses Schlüssels ist vorerst aufgebraucht. Später noch einmal versuchen.",
+      "unsupported": "Dieses Modell gibt es nicht. Bitte den Namen prüfen.",
+      "network": "Der Anbieter war nicht erreichbar.",
+      "malformed": "Das Modell hat etwas Unlesbares geantwortet.",
+      "unavailable": "Das Modell ist gerade überlastet. Später noch einmal versuchen.",
+      "noneAnswered": "Weder {{model}} noch {{fallback}} hat geantwortet. Später noch einmal versuchen."
+    }
   },
   "security": {
     "appLock": "App-Sperre",
@@ -761,7 +771,11 @@
     "updated": "Wechselkurse aktualisiert",
     "unavailable": "Wechselkurse ließen sich nicht aktualisieren",
     "never": "Nie aktualisiert",
-    "lastUpdated": "Aktualisiert {{when}}"
+    "lastUpdated": "Aktualisiert {{when}}",
+    "ownSource": "Kurs-URL",
+    "ownFound_one": "{{count}} Kurs gefunden",
+    "ownFound_other": "{{count}} Kurse gefunden",
+    "ownInvalid": "Diese Adresse liefert keine Kurse."
   },
   "currency": {
     "title": "Währung",
@@ -804,8 +818,8 @@
       },
       "kept": {
         "title": "Was aufbewahrt wird und wie lange",
-        "summary": "Das Gespräch bleibt auf dem Telefon und löscht sich selbst.",
-        "body": "## Wo das Gespräch verbleibt\n\nAuf diesem Telefon, im eigenen Speicher der App, zusammen mit dem Kontenbuch. Es wird nirgendwo synchronisiert und ist nicht Teil eines von Ihnen exportierten Backups.\n\n---\n\n## Wie lange es bleibt\n\n- Es bleibt erhalten, wenn Sie den Bildschirm verlassen und die App schließen, sodass Sie zu einer Antwort zurückkehren können.\n\n- Es löscht sich selbst, sobald ein Tag vergangen ist, an dem Sie es nicht genutzt haben.\n\nSie können es jederzeit selbst löschen:\n\n1. Der Papierkorb im Kopfbereich des Chats.\n2. Die Schaltfläche unten im Einrichtungstab.\n\nBeide entfernen jede Nachricht sofort.\n\n---\n\n## Was der Anbieter behält\n\nDas ist Sache zwischen Ihnen und ihm, und es lohnt sich, dessen Bedingungen zu lesen.\n\n> Was diese App kontrolliert, ist das, was sie sendet, wie unter „Was der Assistent sehen kann“ beschrieben. Was danach damit passiert, ist deren Richtlinie, nicht unsere.\n\n---\n\n## Entwürfe\n\nEine Transaktion, die der Assistent vorgeschlagen, die Sie aber nie gespeichert haben, ist Teil des Gesprächs, nicht des Kontenbuchs. Das Löschen des Chats entfernt sie. Sie war nie eine Transaktion."
+        "summary": "Das Gespräch bleibt auf dem Telefon, bis Sie es löschen.",
+        "body": "## Wo das Gespräch verbleibt\n\nAuf diesem Telefon, im eigenen Speicher der App, zusammen mit dem Kontenbuch. Es wird nirgendwo synchronisiert und ist nicht Teil eines von Ihnen exportierten Backups.\n\n---\n\n## Wie lange es bleibt\n\n- Es bleibt erhalten, wenn Sie den Bildschirm verlassen und die App schließen, sodass Sie zu einer Antwort zurückkehren können.\n\n\nSie können es jederzeit selbst löschen:\n\n1. Der Papierkorb im Kopfbereich des Chats.\n2. Die Schaltfläche unten im Einrichtungstab.\n\nBeide entfernen jede Nachricht sofort.\n\n---\n\n## Was der Anbieter behält\n\nDas ist Sache zwischen Ihnen und ihm, und es lohnt sich, dessen Bedingungen zu lesen.\n\n> Was diese App kontrolliert, ist das, was sie sendet, wie unter „Was der Assistent sehen kann“ beschrieben. Was danach damit passiert, ist deren Richtlinie, nicht unsere.\n\n---\n\n## Entwürfe\n\nEine Transaktion, die der Assistent vorgeschlagen, die Sie aber nie gespeichert haben, ist Teil des Gesprächs, nicht des Kontenbuchs. Das Löschen des Chats entfernt sie. Sie war nie eine Transaktion."
       },
       "wrong": {
         "title": "Wenn etwas schiefgeht",
@@ -914,6 +928,11 @@
         "title": "Warum eine Transaktion ihren Kurs behält",
         "summary": "Die Historie verändert sich nicht, wenn sich der heutige Kurs ändert.",
         "body": "Wenn eine Transaktion in einer anderen Währung gespeichert wird, wird der Kurs dieses Tages in der Transaktion hinterlegt und bleibt dort.\n\n---\n\n## Was dadurch verhindert wird\n\nOhne diese Funktion würde ein im März im Ausland gekaufter Kaffee bei jedem Öffnen der App einen anderen Betrag kosten – nicht weil etwas passiert ist, sondern weil sich eine Kurstabelle geändert hat. Ein Bericht aus dem letzten Jahr sähe jeden Morgen anders aus, und kein Betrag darin ließe sich mit einem Beleg abgleichen.\n\n## Was gespeichert wird\n\nZu jedem Datensatz gehören drei Angaben:\n\n1. Der Betrag in der Währung, in der bezahlt wurde.\n2. Der Betrag, der tatsächlich vom Konto abgebucht wurde, sofern das Konto eine andere Währung führt.\n3. Der Kurs zur Basiswährung zum Zeitpunkt der Erfassung.\n\n## Wann eine Neuberechnung erforderlich ist\n\nBearbeiten Sie die Transaktion. Ihr Kurs ist ein Feld wie jedes andere, und beide Richtungen sind einsehbar – wie viel eine Währung in der anderen kostet und umgekehrt.\n\n> Eine Bank, die eine Kartenzahlung erst Tage später abrechnet, verwendet oft einen anderen Kurs als am Tag des Kaufs. Der Betrag, der tatsächlich vom Konto abgegangen ist, sollte eingetragen werden."
+      },
+      "own": {
+        "title": "Eigene Kursquelle",
+        "summary": "Jede Adresse, die mit einer Liste von Kursen antwortet, kann die App versorgen.",
+        "body": "Kurse kommen standardmäßig aus einer kostenlosen öffentlichen Quelle. Unter **Währungen**, unten auf jedem Tab, können Sie einen Schlüssel für eine bessere hinzufügen oder eine eigene Adresse angeben.\n\n---\n\n## Schlüssel\n\n- **Währungen** — ein ExchangeRate-API-Schlüssel erhöht Limits und Aktualität.\n- **Krypto** — ein CoinGecko-Schlüssel.\n- **Metalle** — ein Metals-API-Schlüssel. Metalle erscheinen nur damit.\n\nEinen Schlüssel hinzuzufügen oder zu ändern behält alle vorhandenen Kurse. Eine Aktualisierung ergänzt und aktualisiert, entfernt aber nichts.\n\n## Eine eigene Adresse\n\nSchreiben Sie die Adresse mit `{base}` an der Stelle der Basiswährung, zum Beispiel `https://example.com/latest/{base}`. Die App ersetzt `{base}` durch Ihre Basiswährung und liest die Antwort.\n\nDie Antwort wird angenommen, wenn sie JSON mit einer Liste von Kursen unter `rates`, `conversion_rates` oder `data` ist: Jeder Code besteht aus zwei bis zehn Buchstaben oder Ziffern und beginnt mit einem Buchstaben, jeder Kurs ist eine positive Zahl. Ein Feld `base` oder `base_code` sagt der App, in welcher Währung die Kurse notiert sind; sie werden in Ihre umgerechnet.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nEin Code, den es sonst nirgends gibt, wie `MYCOIN`, wird zu einer eigenen Währung, bereit für ein Konto.\n\n> **Prüfen** ruft die Adresse einmal ab und sagt, wie viele Kurse gefunden wurden."
       }
     },
     "data": {
@@ -1088,13 +1107,10 @@
   },
   "apiKeys": {
     "banking": "Banking",
-    "ai": "KI-Anbieter",
     "rates": "Kurse und Krypto",
     "metals": "Metalle",
-    "aiHint": "Füge den Schlüssel des Anbieters hinzu, den du nutzt. Das Modell wählst du im Assistenten.",
     "ratesHint": "Kurse funktionieren auch ohne Schlüssel. Ein eigener Schlüssel hebt die Limits.",
     "metalsHint": "Ohne Schlüssel werden keine Metalle angezeigt.",
-    "providerHint": "Der Schlüssel bleibt im Gerätespeicher.",
     "fiatHint": "Währungskurse.",
     "cryptoHint": "Kryptokurse.",
     "check": "Prüfen",
@@ -1103,23 +1119,18 @@
     "keyInvalid": "Der Schlüssel wurde abgelehnt",
     "keyUnknown": "Konnte nicht geprüft werden",
     "currencies": "Währungen",
-    "aiShort": "KI",
     "attempts": "Versuche",
     "eraseAfter": "Nach Fehlversuchen löschen"
   },
   "notifications": {
     "title": "Benachrichtigungen",
-    "tabSystem": "Benachrichtigungen",
-    "tabInApp": "In der App",
+    "tabSystem": "Telefon",
+    "tabInApp": "Anwendung",
     "budgetNear": "Budget fast aufgebraucht",
-    "budgetNearHint": "Wenn ein Budget neun Zehntel seines Limits erreicht.",
     "budgetOver": "Budget überschritten",
-    "budgetOverHint": "Wenn ein Budget sein Limit überschreitet.",
     "recurringDue": "Wiederkehrende Zahlung fällig",
-    "recurringDueHint": "Jede manuell gebuchte Zahlung hat ihre eigene Erinnerung – einen Tag vorher um 12:00, sofern in ihrem Editor nichts anderes eingestellt ist.",
     "recurringDueBody": "{{name}} ist fällig",
     "draftsWaiting": "Entwürfe warten",
-    "draftsWaitingHint": "Einige Einträge sind noch Entwürfe.",
     "draftsCount_one": "{{count}} Entwurf wartet darauf, ausgefüllt zu werden.",
     "draftsCount_other": "{{count}} Entwürfe warten darauf, ausgefüllt zu werden.",
     "systemHint": "Von Android gesendet, erscheint auch bei geschlossener App.",
@@ -1128,15 +1139,21 @@
     "atTime": "Um",
     "daysBefore": "Tage vorher",
     "allow": "Erlauben",
-    "channelLimits": "Limits",
-    "channelLimitsHint": "Ein Budget, das Sie bereits überschritten haben.",
-    "channelReminders": "Erinnerungen",
-    "channelRemindersHint": "Fällige Zahlungen, wartende Entwürfe.",
+    "channelBudgetNear": "Budget fast aufgebraucht",
+    "channelBudgetNearHint": "Wenn ein Budget neun Zehntel seines Limits erreicht.",
+    "channelBudgetOver": "Budget überschritten",
+    "channelBudgetOverHint": "Wenn ein Budget sein Limit überschreitet.",
+    "channelRecurringDue": "Wiederkehrende Zahlung fällig",
+    "channelRecurringDueHint": "Jede manuell gebuchte Zahlung hat ihre eigene Erinnerung – einen Tag vorher um 12:00, sofern in ihrem Editor nichts anderes eingestellt ist.",
+    "channelDraftsWaiting": "Entwürfe warten",
+    "channelDraftsWaitingHint": "Einige Einträge sind noch Entwürfe.",
     "channelSync": "Synchronisierung",
     "channelSyncHint": "Was eine Bank selbst ins Buch geschrieben hat.",
     "confirmations": "Bestätigungen in der App zeigen",
-    "confirmationsHint": "Fehler werden immer gezeigt.",
-    "general": "Allgemein"
+    "general": "Allgemein",
+    "dailyDigest": "Tagesübersicht",
+    "channelDailyDigest": "Tagesübersicht",
+    "channelDailyDigestHint": "Gestern, morgen und Entwürfe um 9:00."
   },
   "notices": {
     "title": "Bankmeldungen",
@@ -1170,6 +1187,12 @@
     "work": "Arbeit",
     "brands": "Marken",
     "currency": "Währungen",
-    "things": "Sonstiges"
+    "things": "Sonstiges",
+    "phone": "Auf dem Telefon",
+    "rescan": "Telefon erneut durchsuchen"
+  },
+  "digest": {
+    "yesterday": "Gestern",
+    "tomorrow": "Morgen"
   }
 }

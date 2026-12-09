@@ -67,8 +67,3 @@ export const AUTO_RULE = [
   'If it is a transaction, answer with the JSON object and nothing else.',
   'If it is a question, answer it in prose from the summary.',
 ].join(' ');
-
-export const STALE_AFTER_MS = 86_400_000;
-
-export const isStale = (lastAt: string | null, now: Date): boolean =>
-  lastAt !== null && now.getTime() - Date.parse(lastAt) > STALE_AFTER_MS;

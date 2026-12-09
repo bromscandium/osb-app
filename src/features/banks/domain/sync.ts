@@ -41,6 +41,7 @@ export const FAILURE_LABELS: Record<ProviderFailure, TranslationKey> = {
   rateLimited: 'connections.errorRateLimited',
   malformed: 'connections.errorMalformed',
   unsupported: 'connections.errorUnsupported',
+  unavailable: 'connections.errorUnavailable',
 };
 
 export interface SyncSettings {

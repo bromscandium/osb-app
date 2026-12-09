@@ -60,7 +60,6 @@ const TagsScreen = () => {
               list="tags"
               index={index}
               name={item.name}
-              icon={item.icon}
               color={item.color}
               fallback="Tags"
               onPress={() => router.push(`/tag/${item.id}`)}

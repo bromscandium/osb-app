@@ -31,6 +31,12 @@ const TransactionSettingsScreen = () => {
             value={prefs.fromLast}
             onValueChange={(value) => void change('fromLast', value)}
           />
+
+          <ToggleRow
+            label={t('transactions.scanReceipts')}
+            value={prefs.scanReceipts}
+            onValueChange={(value) => void change('scanReceipts', value)}
+          />
         </Section>
 
         <RefreshSection />

@@ -5,6 +5,7 @@ export const noticeKinds = [
   'budgetOver',
   'recurringDue',
   'draftsWaiting',
+  'dailyDigest',
 ] as const;
 
 export type NoticeKind = (typeof noticeKinds)[number];
@@ -15,7 +16,6 @@ export type NoticeChannel = (typeof noticeChannels)[number];
 export interface NoticeEntry {
   key: NoticeKind;
   labelKey: TranslationKey;
-  hintKey: TranslationKey;
   scheduled: boolean;
 }
 
@@ -23,34 +23,41 @@ export const noticeList: NoticeEntry[] = [
   {
     key: 'budgetNear',
     labelKey: 'notifications.budgetNear',
-    hintKey: 'notifications.budgetNearHint',
     scheduled: false,
   },
   {
     key: 'budgetOver',
     labelKey: 'notifications.budgetOver',
-    hintKey: 'notifications.budgetOverHint',
     scheduled: false,
   },
   {
     key: 'recurringDue',
     labelKey: 'notifications.recurringDue',
-    hintKey: 'notifications.recurringDueHint',
     scheduled: true,
   },
   {
     key: 'draftsWaiting',
     labelKey: 'notifications.draftsWaiting',
-    hintKey: 'notifications.draftsWaitingHint',
+    scheduled: true,
+  },
+  {
+    key: 'dailyDigest',
+    labelKey: 'notifications.dailyDigest',
     scheduled: true,
   },
 ];
 
 export type NoticePrefs = Record<NoticeKind, Record<NoticeChannel, boolean>>;
 
+const OFF_BY_DEFAULT: readonly NoticeKind[] = ['dailyDigest'];
+
 export const allowedByDefault = (): NoticePrefs =>
   Object.fromEntries(
-    noticeKinds.map((kind) => [kind, { system: true, inApp: true }]),
+    noticeKinds.map((kind) => {
+      const on = !OFF_BY_DEFAULT.includes(kind);
+
+      return [kind, { system: on, inApp: on }];
+    }),
   ) as NoticePrefs;
 
 type StoredPrefs = Partial<

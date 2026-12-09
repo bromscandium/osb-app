@@ -72,6 +72,7 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
       article('currency', 'base', 'Globe'),
       article('currency', 'rhythm', 'RefreshCw'),
       article('currency', 'frozen', 'Lock'),
+      article('currency', 'own', 'KeyRound'),
     ],
   },
   {

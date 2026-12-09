@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import type { EntryPart } from '@/features/ai/domain/entry';
@@ -53,7 +52,7 @@ const DraftPart = ({ part, face, currency, locale }: PartProps) => {
     <View className="flex-row items-center gap-3">
       <EntityBadge
         name={face.categoryName ?? t('transactions.category')}
-        icon={asIconName(face.categoryIcon)}
+        icon={face.categoryIcon}
         color={face.categoryColor}
         fallback="Shapes"
         size={26}

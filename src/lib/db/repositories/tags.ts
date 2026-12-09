@@ -9,7 +9,6 @@ export const tagListQuery = () =>
       id: tags.id,
       name: tags.name,
       color: tags.color,
-      icon: tags.icon,
       archived: tags.archived,
     })
     .from(tags)
@@ -18,7 +17,6 @@ export const tagListQuery = () =>
 export interface TagValues {
   name: string;
   color: string | null;
-  icon: string | null;
 }
 
 export const createTag = async (values: TagValues): Promise<string> => {
@@ -28,7 +26,6 @@ export const createTag = async (values: TagValues): Promise<string> => {
     id,
     name: values.name.trim(),
     color: values.color,
-    icon: values.icon,
   });
 
   return id;
@@ -40,7 +37,6 @@ export const updateTag = (id: string, values: TagValues): Promise<unknown> =>
     .set({
       name: values.name.trim(),
       color: values.color,
-      icon: values.icon,
     })
     .where(eq(tags.id, id));
 

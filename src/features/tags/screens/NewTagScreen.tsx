@@ -13,7 +13,7 @@ const NewTagScreen = () => {
     <Screen scroll back title={t('tags.new')}>
       <TagForm
         submitLabel={t('common.save')}
-        initial={{ archived: false, name: '', icon: null, color: null }}
+        initial={{ archived: false, name: '', color: null }}
         onSubmit={async (values) => {
           await createTag(values);
           router.back();

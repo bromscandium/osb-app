@@ -1,7 +1,6 @@
 import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
-import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { balanceTone } from '@/features/accounts/domain/balance-tone';
@@ -43,7 +42,7 @@ export const AmountBar = ({
       <View className="flex-row items-center gap-3">
         <EntityBadge
           name={name}
-          icon={asIconName(icon)}
+          icon={icon}
           color={color}
           fallback="Shapes"
           size={28}
