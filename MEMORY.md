@@ -1,1 +1,1 @@
-- [Шукати в інтернеті при повторній помилці](search-web-on-repeated-failure.md) — друга невдала спроба на тому самому симптомі = час гуглити й пропонувати, а не гадати
+- Search the web on repeated failures: if a second attempt hits the same symptom, look up the root cause instead of guessing.
